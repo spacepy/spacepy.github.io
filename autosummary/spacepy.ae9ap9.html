@@ -3,17 +3,17 @@
 <html lang="en" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>spacepy.ae9ap9 &#8212; SpacePy v0.7.0 Manual</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b76e3c8a" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=92e3d466" />
-    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+    <title>spacepy.ae9ap9 &#8212; SpacePy v0.8.0 Manual</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=21111a2e" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     
-    <script src="../_static/documentation_options.js?v=fe7df9b0"></script>
-    <script src="../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
         <script type="text/javascript" src="../_static/copybutton.js"></script>
     <link rel="icon" href="../_static/spacepy_favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -26,7 +26,7 @@
 <a href="../index.html"><img src="../_static/spacepy_logo.jpg" border="0" alt="spacepy_logo"/></a>
 </div>
 
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -97,7 +97,6 @@ targeted at the AE9/AP9 output. Additional functions for working with the data a
 <span class="sig-prename descclassname"><span class="pre">spacepy.ae9ap9.</span></span><span class="sig-name descname"><span class="pre">combinePercentiles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">files</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeframe</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'all'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/spacepy/ae9ap9.html#combinePercentiles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#spacepy.ae9ap9.combinePercentiles" title="Link to this definition">¶</a></dt>
 <dd><p>combine files at different percentiles into one file with the spectra at different
 percentiles for easy plotting and analysis</p>
-<p>NOTE: Requires pandas for any timeframe other than ‘all’</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
@@ -113,7 +112,7 @@ percentiles for easy plotting and analysis</p>
 </dd>
 <dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>timeframe</strong><span class="classifier">str</span></dt><dd><p>Timeframe to average the input spectra over (either ‘all’ or a pandas understoop resample() time</p>
+<dt><strong>timeframe</strong><span class="classifier">str</span></dt><dd><p>Timeframe to average the input spectra over, must be <code class="docutils literal notranslate"><span class="pre">all</span></code>.</p>
 </dd>
 <dt><strong>verbose</strong><span class="classifier">boolean</span></dt><dd><p>Print out information while reading the files</p>
 </dd>
@@ -127,14 +126,12 @@ percentiles for easy plotting and analysis</p>
 <span class="sig-prename descclassname"><span class="pre">spacepy.ae9ap9.</span></span><span class="sig-name descname"><span class="pre">parseHeader</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/spacepy/ae9ap9.html#parseHeader"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#spacepy.ae9ap9.parseHeader" title="Link to this definition">¶</a></dt>
 <dd><p>given an AE9AP9 output test file parse the header and return the information in a
 dictionary</p>
-<blockquote>
-<div><div class="versionchanged">
+<div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 0.3.0.</span></p>
 </div>
 <p>The underlying AE9AP9 model changed the ephem file format and this
 reader was updated to match. Reading the old format will issue
 DeprecationWarning.</p>
-</div></blockquote>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
@@ -176,8 +173,8 @@ DeprecationWarning.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">spacepy</span> <span class="kn">import</span> <span class="n">ae9ap9</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">ae9ap9</span><span class="o">.</span><span class="n">readFile</span><span class="p">(</span><span class="s1">&#39;ephem_sat.dat&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">tree</span><span class="p">(</span><span class="n">verbose</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">spacepy</span><span class="w"> </span><span class="kn">import</span> <span class="n">ae9ap9</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ae9ap9</span><span class="o">.</span><span class="n">readFile</span><span class="p">(</span><span class="s1">'ephem_sat.dat'</span><span class="p">)</span><span class="o">.</span><span class="n">tree</span><span class="p">(</span><span class="n">verbose</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="go">+</span>
 <span class="go">|____Epoch (spacepy.datamodel.dmarray (121,))</span>
 <span class="go">|____Coords (spacepy.datamodel.dmarray (121, 3))</span>
@@ -194,10 +191,10 @@ DeprecationWarning.</p>
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="../index.html">
-              <img class="logo" src="../_static/logo.png" alt="Logo"/>
+              <img class="logo" src="../_static/logo.png" alt="Logo of SpacePy"/>
             </a></p>
   <div>
     <h3><a href="../index.html">Table of Contents</a></h3>
@@ -242,7 +239,7 @@ DeprecationWarning.</p>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -268,7 +265,7 @@ DeprecationWarning.</p>
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2011-2024, The SpacePy Team.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.3.7.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
   </body>
 </html>

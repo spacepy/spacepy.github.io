@@ -3,17 +3,17 @@
 <html lang="en" data-content_root="./">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Documentation Standard &#8212; SpacePy v0.7.0 Manual</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b76e3c8a" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinxdoc.css?v=92e3d466" />
-    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=fd3f3429" />
+    <title>Documentation Standard &#8212; SpacePy v0.8.0 Manual</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinxdoc.css?v=21111a2e" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
     
-    <script src="_static/documentation_options.js?v=fe7df9b0"></script>
-    <script src="_static/doctools.js?v=9a2dae69"></script>
-    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/documentation_options.js?v=486e5634"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
         <script type="text/javascript" src="_static/copybutton.js"></script>
     <link rel="icon" href="_static/spacepy_favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
@@ -26,7 +26,7 @@
 <a href="index.html"><img src="_static/spacepy_logo.jpg" border="0" alt="spacepy_logo"/></a>
 </div>
 
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -62,17 +62,17 @@
 a a high degree of uniformity in the documentation across included modules.  If you are
 contributing to SpacePy, or hope to, please take the time to make your code compliant
 with the documentation standard.</p>
-<p>SpacePy uses <a class="reference external" href="http://sphinx.pocoo.org/">Sphinx</a> to generate its documentation. This allows most of the documentation
+<p>SpacePy uses <a class="reference external" href="https://www.sphinx-doc.org/">Sphinx</a> to generate its documentation. This allows most of the documentation
 to be built from docstrings in the code, with additional information being provided in
 reStructured Text files. This allows easy generation of high-quality, searchable HTML
 documentation.</p>
 <dl class="simple">
 <dt>In addition to Sphinx, SpacePy uses the following extensions:</dt><dd><ul class="simple">
 <li><p>‘sphinx.ext.autodoc’</p></li>
-<li><p>‘sphinx.ext.doctest’’</p></li>
+<li><p>‘sphinx.ext.doctest’</p></li>
 <li><p>‘sphinx.ext.intersphinx’</p></li>
 <li><p>‘sphinx.ext.todo’</p></li>
-<li><p>‘sphinx.ext.imgmath’ (falls back to ‘sphinx.ext.pngmath’ if imgmath is not available)</p></li>
+<li><p>‘sphinx.ext.imgmath’</p></li>
 <li><p>‘sphinx.ext.ifconfig’</p></li>
 <li><p>‘sphinx.ext.viewcode’</p></li>
 <li><p>‘numpydoc’</p></li>
@@ -132,8 +132,8 @@ code in the example and it should work as shown (doctest can help with this)</p>
 <h2>Function Example<a class="headerlink" href="#function-example" title="Link to this heading">¶</a></h2>
 <p>This code from toolbox shows what a function should look like in your code</p>
 <blockquote>
-<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">logspace</span><span class="p">(</span><span class="nb">min</span><span class="p">,</span> <span class="nb">max</span><span class="p">,</span> <span class="n">num</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">logspace</span><span class="p">(</span><span class="nb">min</span><span class="p">,</span> <span class="nb">max</span><span class="p">,</span> <span class="n">num</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Returns log spaced bins.  Same as numpy logspace except the min and max are the ,min and max</span>
 <span class="sd">    not log10(min) and log10(max)</span>
 
@@ -165,10 +165,10 @@ code in the example and it should work as shown (doctest can help with this)</p>
 <span class="sd">    &gt;&gt;&gt; import spacepy.toolbox as tb</span>
 <span class="sd">    &gt;&gt;&gt; tb.logspace(1, 100, 5)</span>
 <span class="sd">    array([   1.        ,    3.16227766,   10.        ,   31.6227766 ,  100.        ])</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">from</span> <span class="nn">numpy</span> <span class="kn">import</span> <span class="n">logspace</span><span class="p">,</span> <span class="n">log10</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">logspace</span><span class="p">,</span> <span class="n">log10</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">min</span><span class="p">,</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="p">):</span>
-        <span class="kn">from</span> <span class="nn">matplotlib.dates</span> <span class="kn">import</span> <span class="n">date2num</span><span class="p">,</span> <span class="n">num2date</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.dates</span><span class="w"> </span><span class="kn">import</span> <span class="n">date2num</span><span class="p">,</span> <span class="n">num2date</span>
         <span class="k">return</span> <span class="n">num2date</span><span class="p">(</span><span class="n">logspace</span><span class="p">(</span><span class="n">log10</span><span class="p">(</span><span class="n">date2num</span><span class="p">(</span><span class="nb">min</span><span class="p">)),</span> <span class="n">log10</span><span class="p">(</span><span class="n">date2num</span><span class="p">(</span><span class="nb">max</span><span class="p">)),</span> <span class="n">num</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">))</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">logspace</span><span class="p">(</span><span class="n">log10</span><span class="p">(</span><span class="nb">min</span><span class="p">),</span> <span class="n">log10</span><span class="p">(</span><span class="nb">max</span><span class="p">),</span> <span class="n">num</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
@@ -216,7 +216,7 @@ not log10(min) and log10(max)</p>
 <p class="rubric">Notes</p>
 <p>This function works on both numbers and datetime objects. Not leapsecond aware.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">spacepy.toolbox</span> <span class="k">as</span> <span class="nn">tb</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.toolbox</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tb</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">tb</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
 <span class="go">array([   1.        ,    3.16227766,   10.        ,   31.6227766 ,  100.        ])</span>
 </pre></div>
@@ -232,10 +232,10 @@ not log10(min) and log10(max)</p>
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="index.html">
-              <img class="logo" src="_static/logo.png" alt="Logo"/>
+              <img class="logo" src="_static/logo.png" alt="Logo of SpacePy"/>
             </a></p>
   <div>
     <h3><a href="index.html">Table of Contents</a></h3>
@@ -282,7 +282,7 @@ not log10(min) and log10(max)</p>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -307,7 +307,7 @@ not log10(min) and log10(max)</p>
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2011-2024, The SpacePy Team.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.3.7.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
   </body>
 </html>

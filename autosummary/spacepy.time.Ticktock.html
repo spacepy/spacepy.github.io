@@ -3,17 +3,17 @@
 <html lang="en" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>spacepy.time.Ticktock &#8212; SpacePy v0.7.0 Manual</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b76e3c8a" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=92e3d466" />
-    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+    <title>spacepy.time.Ticktock &#8212; SpacePy v0.8.0 Manual</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=21111a2e" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     
-    <script src="../_static/documentation_options.js?v=fe7df9b0"></script>
-    <script src="../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
         <script type="text/javascript" src="../_static/copybutton.js"></script>
     <link rel="icon" href="../_static/spacepy_favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -26,7 +26,7 @@
 <a href="../index.html"><img src="../_static/spacepy_logo.jpg" border="0" alt="spacepy_logo"/></a>
 </div>
 
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -62,7 +62,7 @@
 <h1>spacepy.time.Ticktock<a class="headerlink" href="#spacepy-time-ticktock" title="Link to this heading">¶</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="spacepy.time.Ticktock">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">spacepy.time.</span></span><span class="sig-name descname"><span class="pre">Ticktock</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/spacepy/time.html#Ticktock"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#spacepy.time.Ticktock" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spacepy.time.</span></span><span class="sig-name descname"><span class="pre">Ticktock</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/spacepy/time.html#Ticktock"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#spacepy.time.Ticktock" title="Link to this definition">¶</a></dt>
 <dd><p>Ticktock class holding various time coordinate systems
 (TAI, UTC, ISO, JD, MJD, GPS, UNX, RDT, CDF, DOY, eDOY, APT)</p>
 <p>Possible input data types:</p>
@@ -86,7 +86,7 @@
 </dd>
 <dt>CDF</dt><dd><p>CDF Epoch type: float milliseconds since 0000-1-1 ignoring leapseconds</p>
 </dd>
-<dt>APT</dt><dd><p>AstroPy <a class="reference external" href="https://docs.astropy.org/en/stable/api/astropy.time.Time.html#astropy.time.Time" title="(in Astropy v6.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Time</span></code></a>. Requires AstroPy 1.0.
+<dt>APT</dt><dd><p>AstroPy <a class="reference external" href="https://docs.astropy.org/en/stable/api/astropy.time.Time.html#astropy.time.Time" title="(in Astropy v8.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Time</span></code></a>. Requires AstroPy 1.0.
 (New in version 0.2.2.)</p>
 </dd>
 </dl>
@@ -116,7 +116,8 @@ for <code class="docutils literal notranslate"><span class="pre">RDT</span></cod
 </div>
 <p>The relationships between parameters and how they are calculated are
 listed in the <code class="docutils literal notranslate"><span class="pre">get</span></code> methods and illustrated below.</p>
-<a class="reference external image-reference" href="../_images/ticktock_relationships1.svg"><img alt="../_images/ticktock_relationships.svg" src="../_images/ticktock_relationships.svg" /></a>
+<a class="reference external image-reference" href="../_images/ticktock_relationships1.svg"><img alt="../_images/ticktock_relationships.svg" src="../_images/ticktock_relationships.svg" />
+</a>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
@@ -150,7 +151,7 @@ method. Default <code class="docutils literal notranslate"><span class="pre">'%Y
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datetime.datetime.strptime</span></code></a>, <a class="reference internal" href="#spacepy.time.Ticktock.isoformat" title="spacepy.time.Ticktock.isoformat"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isoformat</span></code></a></dt><dd></dd>
+<dt><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datetime.datetime.strptime</span></code></a>, <a class="reference internal" href="#spacepy.time.Ticktock.isoformat" title="spacepy.time.Ticktock.isoformat"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isoformat</span></code></a></dt><dd></dd>
 </dl>
 </div>
 <p class="rubric">Notes</p>
@@ -160,12 +161,12 @@ leap seconds. The time within a leap second is regarded as not happening.</p>
 CDF_TIME_TT2000. It similarly cannot represent leap seconds. Year
 0 is considered a leap year.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">([</span><span class="mf">2452331.0142361112</span><span class="p">,</span> <span class="mf">2452332.0142361112</span><span class="p">],</span> <span class="s1">&#39;JD&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">([</span><span class="mf">2452331.0142361112</span><span class="p">,</span> <span class="mf">2452332.0142361112</span><span class="p">],</span> <span class="s1">'JD'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="o">.</span><span class="n">ISO</span>
-<span class="go">dmarray([&#39;2002-02-25T12:20:30&#39;, &#39;2002-02-26T12:20:30&#39;], dtype=&#39;|S19&#39;)</span>
+<span class="go">dmarray(['2002-02-25T12:20:30', '2002-02-26T12:20:30'], dtype='|S19')</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="o">.</span><span class="n">DOY</span> <span class="c1"># Day of year</span>
 <span class="go">dmarray([ 56.,  57.])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">([</span><span class="s1">&#39;01-01-2013&#39;</span><span class="p">,</span> <span class="s1">&#39;20-03-2013&#39;</span><span class="p">],</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">&#39;</span><span class="si">%d</span><span class="s1">-%m-%Y&#39;</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">([</span><span class="s1">'01-01-2013'</span><span class="p">,</span> <span class="s1">'20-03-2013'</span><span class="p">],</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'</span><span class="si">%d</span><span class="s1">-%m-%Y'</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">y</span><span class="o">.</span><span class="n">UTC</span>
 <span class="go">dmarray([2013-01-01 00:00:00, 2013-03-20 00:00:00], dtype=object)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">y</span><span class="o">.</span><span class="n">DOY</span> <span class="c1"># Day of year</span>
@@ -290,7 +291,7 @@ previously was ‘mergesort’.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#spacepy.time.Ticktock.argsort" title="spacepy.time.Ticktock.argsort"><code class="xref py py-obj docutils literal notranslate"><span class="pre">argsort</span></code></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.argsort.html#numpy.argsort" title="(in NumPy v2.1)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">numpy.argsort</span></code></a></dt><dd></dd>
+<dt><a class="reference internal" href="#spacepy.time.Ticktock.argsort" title="spacepy.time.Ticktock.argsort"><code class="xref py py-obj docutils literal notranslate"><span class="pre">argsort</span></code></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.argsort.html#numpy.argsort" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">numpy.argsort</span></code></a></dt><dd></dd>
 </dl>
 </div>
 </dd></dl>
@@ -322,10 +323,10 @@ previously was ‘mergesort’.</p>
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">([</span><span class="s1">&#39;2002-02-02T12:00:00&#39;</span><span class="p">,</span> <span class="s1">&#39;2002-02-02T12:00:00&#39;</span><span class="p">],</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;TAI&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">([</span><span class="s1">'2002-02-02T12:00:00'</span><span class="p">,</span> <span class="s1">'2002-02-02T12:00:00'</span><span class="p">],</span> <span class="s1">'ISO'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">'TAI'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
-<span class="go">&lt;class &#39;time.Ticktock&#39;&gt;</span>
+<span class="go">&lt;class 'time.Ticktock'&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">s</span>
 <span class="go">Ticktock( [1391342432 1391342432] ), dtype=TAI</span>
 </pre></div>
@@ -361,13 +362,13 @@ will be created if necessary.</p>
 </div>
 <p>Requires AstroPy 1.0. The returned value will be on the <code class="docutils literal notranslate"><span class="pre">tai</span></code>
 scale in <code class="docutils literal notranslate"><span class="pre">gps</span></code> format (unless the <a class="reference internal" href="#spacepy.time.Ticktock" title="spacepy.time.Ticktock"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ticktock</span></code></a> was created
-from a <a class="reference external" href="https://docs.astropy.org/en/stable/api/astropy.time.Time.html#astropy.time.Time" title="(in Astropy v6.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Time</span></code></a> object, in which case it will
-be the original input.) See the <a class="reference external" href="https://docs.astropy.org/en/stable/time/ref_api.html#module-astropy.time" title="(in Astropy v6.1)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">astropy.time</span></code></a> docs for
+from a <a class="reference external" href="https://docs.astropy.org/en/stable/api/astropy.time.Time.html#astropy.time.Time" title="(in Astropy v8.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Time</span></code></a> object, in which case it will
+be the original input.) See the <a class="reference external" href="https://docs.astropy.org/en/stable/time/ref_api.html#module-astropy.time" title="(in Astropy v8.0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">astropy.time</span></code></a> docs for
 conversion to other scales and formats.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">&#39;2002-02-02T12:00:00&#39;</span><span class="p">,</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">'2002-02-02T12:00:00'</span><span class="p">,</span> <span class="s1">'ISO'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">APT</span>
-<span class="go">&lt;Time object: scale=&#39;tai&#39; format=&#39;gps&#39; value=696686413.0&gt;</span>
+<span class="go">&lt;Time object: scale='tai' format='gps' value=696686413.0&gt;</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -411,7 +412,7 @@ created if necessary.</p>
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">&#39;2002-02-02T12:00:00&#39;</span><span class="p">,</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">'2002-02-02T12:00:00'</span><span class="p">,</span> <span class="s1">'ISO'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">CDF</span>
 <span class="go">array([  6.31798704e+13])</span>
 </pre></div>
@@ -450,7 +451,7 @@ be created if necessary.</p>
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">&#39;2002-02-02T12:00:00&#39;</span><span class="p">,</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">'2002-02-02T12:00:00'</span><span class="p">,</span> <span class="s1">'ISO'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">DOY</span>
 <span class="go">array([ 33])</span>
 </pre></div>
@@ -482,7 +483,7 @@ i.e. there are no discontinuities.</p>
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">&#39;2002-02-02T12:00:00&#39;</span><span class="p">,</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">'2002-02-02T12:00:00'</span><span class="p">,</span> <span class="s1">'ISO'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">GPS</span>
 <span class="go">dmarray([6.96686413e+08])</span>
 </pre></div>
@@ -514,9 +515,9 @@ based on <code class="docutils literal notranslate"><span class="pre">TAI</span>
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">&#39;2002-02-02T12:00:00&#39;</span><span class="p">,</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">'2002-02-02T12:00:00'</span><span class="p">,</span> <span class="s1">'ISO'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">ISO</span>
-<span class="go">dmarray([&#39;2002-02-02T12:00:00&#39;])</span>
+<span class="go">dmarray(['2002-02-02T12:00:00'])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -556,12 +557,12 @@ created if necessary.</p>
 <p class="rubric">Notes</p>
 <p>This is based on the UTC day, defined as JD(UTC),
 per the recommendation
-of <a class="reference external" href="https://www.iers.org/IERS/EN/Science/Recommendations/resolutionB1.html">IAU General Assembly XXIII resolution B1</a>.
+of <a class="reference external" href="https://www.iers.org/fileadmin/SharedDocs/Publikationen/EN/IERS/resolutions/IAU/IAU1997_Resolutions.pdf">IAU General Assembly XXIII resolution B1</a>.
 Julian days with leapseconds are 86401 seconds long and each second
 is a smaller fraction of the day. Note this “stretching” is across
 the <em>Julian</em> Day, noon to noon.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">&#39;2002-02-02T12:00:00&#39;</span><span class="p">,</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">'2002-02-02T12:00:00'</span><span class="p">,</span> <span class="s1">'ISO'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">JD</span>
 <span class="go">array([ 2452308.])</span>
 </pre></div>
@@ -596,7 +597,7 @@ created if necessary.</p>
 <p class="rubric">Notes</p>
 <p>This is based on the UTC day, defined as JD(UTC) - 2 400 000.5,
 per the recommendation
-of <a class="reference external" href="https://www.iers.org/IERS/EN/Science/Recommendations/resolutionB1.html">IAU General Assembly XXIII resolution B1</a>.
+of <a class="reference external" href="https://www.iers.org/fileadmin/SharedDocs/Publikationen/EN/IERS/resolutions/IAU/IAU1997_Resolutions.pdf">IAU General Assembly XXIII resolution B1</a>.
 Julian days with leapseconds are 86401 seconds long and each second
 is a smaller fraction of the day. Note this “stretching” is across
 the <em>Julian</em> Day not the MJD, so it will affect the last half of
@@ -604,10 +605,10 @@ the MJD before the leap second and the first half of the following
 MJD, so that MJD is always JD - 2 400 000.5 This also means that
 the MJD following a leap second does not begin exactly at midnight.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">&#39;2002-02-02T12:00:00&#39;</span><span class="p">,</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">'2002-02-02T12:00:00'</span><span class="p">,</span> <span class="s1">'ISO'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">MJD</span>
 <span class="go">array([ 52307.5])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">&#39;2009-01-01T00:00:00&#39;</span><span class="p">,</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">'2009-01-01T00:00:00'</span><span class="p">,</span> <span class="s1">'ISO'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">MJD</span>
 <span class="go">array([ 54832.00000579])</span>
 </pre></div>
@@ -643,7 +644,7 @@ created if necessary.</p>
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">&#39;2002-02-02T12:00:00&#39;</span><span class="p">,</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">'2002-02-02T12:00:00'</span><span class="p">,</span> <span class="s1">'ISO'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">RDT</span>
 <span class="go">array([ 730883.5])</span>
 </pre></div>
@@ -692,7 +693,7 @@ and makes creating a formatted ISO string easy.</p>
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">&#39;2002-02-02T12:00:00&#39;</span><span class="p">,</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">'2002-02-02T12:00:00'</span><span class="p">,</span> <span class="s1">'ISO'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">TAI</span>
 <span class="go">array([1391342432])</span>
 </pre></div>
@@ -725,7 +726,7 @@ created if necessary.</p>
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">&#39;2002-02-02T12:00:00&#39;</span><span class="p">,</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">'2002-02-02T12:00:00'</span><span class="p">,</span> <span class="s1">'ISO'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">UNX</span>
 <span class="go">array([  1.01265120e+09])</span>
 </pre></div>
@@ -765,7 +766,7 @@ JD, MJD, RDT, CDF, UNX)).</p></li>
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">&#39;2002-02-02T12:00:00&#39;</span><span class="p">,</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">'2002-02-02T12:00:00'</span><span class="p">,</span> <span class="s1">'ISO'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">UTC</span>
 <span class="go">[datetime.datetime(2002, 2, 2, 12, 0)]</span>
 </pre></div>
@@ -804,7 +805,7 @@ be created if necessary.</p>
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">&#39;2002-02-02T12:00:00&#39;</span><span class="p">,</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">'2002-02-02T12:00:00'</span><span class="p">,</span> <span class="s1">'ISO'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">eDOY</span>
 <span class="go">array([ 32.5])</span>
 </pre></div>
@@ -835,7 +836,7 @@ which will be created if necessary.</p>
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">&#39;2002-02-02T12:00:00&#39;</span><span class="p">,</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">(</span><span class="s1">'2002-02-02T12:00:00'</span><span class="p">,</span> <span class="s1">'ISO'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">leaps</span>
 <span class="go">array([32])</span>
 </pre></div>
@@ -881,7 +882,7 @@ function will update the ISO attribute.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="spacepy.time.Ticktock.now">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">now</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/spacepy/time.html#Ticktock.now"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#spacepy.time.Ticktock.now" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">now</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/spacepy/time.html#Ticktock.now"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#spacepy.time.Ticktock.now" title="Link to this definition">¶</a></dt>
 <dd><p>Create Ticktock with the current UTC time.</p>
 <p>Equivalent to datetime.utcnow()</p>
 <div class="versionchanged">
@@ -900,7 +901,7 @@ incorrect.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime.now" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datetime.datetime.now</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime.utcnow" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datetime.datetime.utcnow</span></code></a></dt><dd></dd>
+<dt><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime.now" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datetime.datetime.now</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime.utcnow" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datetime.datetime.utcnow</span></code></a></dt><dd></dd>
 </dl>
 </div>
 </dd></dl>
@@ -927,14 +928,14 @@ in <code class="docutils literal notranslate"><span class="pre">data</span></cod
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#spacepy.time.Ticktock.argsort" title="spacepy.time.Ticktock.argsort"><code class="xref py py-obj docutils literal notranslate"><span class="pre">argsort</span></code></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.argsort.html#numpy.argsort" title="(in NumPy v2.1)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">numpy.argsort</span></code></a></dt><dd></dd>
+<dt><a class="reference internal" href="#spacepy.time.Ticktock.argsort" title="spacepy.time.Ticktock.argsort"><code class="xref py py-obj docutils literal notranslate"><span class="pre">argsort</span></code></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.argsort.html#numpy.argsort" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">numpy.argsort</span></code></a></dt><dd></dd>
 </dl>
 </div>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="spacepy.time.Ticktock.today">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">today</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/spacepy/time.html#Ticktock.today"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#spacepy.time.Ticktock.today" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">today</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/spacepy/time.html#Ticktock.today"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#spacepy.time.Ticktock.today" title="Link to this definition">¶</a></dt>
 <dd><p>Create Ticktock with the current UTC date and time set to 00:00:00</p>
 <p>Similar to date.today() with time included but in UTC and with the
 time included (zero hours, minutes, seconds)</p>
@@ -954,7 +955,7 @@ incorrect.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.date.today" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datetime.date.today</span></code></a></dt><dd></dd>
+<dt><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.date.today" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datetime.date.today</span></code></a></dt><dd></dd>
 </dl>
 </div>
 </dd></dl>
@@ -983,10 +984,10 @@ Called automatically by methods of <a class="reference internal" href="#spacepy.
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="../index.html">
-              <img class="logo" src="../_static/logo.png" alt="Logo"/>
+              <img class="logo" src="../_static/logo.png" alt="Logo of SpacePy"/>
             </a></p>
   <div>
     <h3><a href="../index.html">Table of Contents</a></h3>
@@ -1055,7 +1056,7 @@ Called automatically by methods of <a class="reference internal" href="#spacepy.
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -1082,7 +1083,7 @@ Called automatically by methods of <a class="reference internal" href="#spacepy.
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2011-2024, The SpacePy Team.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.3.7.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
   </body>
 </html>

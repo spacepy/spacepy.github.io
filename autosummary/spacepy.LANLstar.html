@@ -3,17 +3,17 @@
 <html lang="en" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>spacepy.LANLstar &#8212; SpacePy v0.7.0 Manual</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b76e3c8a" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=92e3d466" />
-    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+    <title>spacepy.LANLstar &#8212; SpacePy v0.8.0 Manual</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=21111a2e" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     
-    <script src="../_static/documentation_options.js?v=fe7df9b0"></script>
-    <script src="../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
         <script type="text/javascript" src="../_static/copybutton.js"></script>
     <link rel="icon" href="../_static/spacepy_favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -26,7 +26,7 @@
 <a href="../index.html"><img src="../_static/spacepy_logo.jpg" border="0" alt="spacepy_logo"/></a>
 </div>
 
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -118,39 +118,39 @@ different magnetospheric field models.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">spacepy.LANLstar</span> <span class="k">as</span> <span class="nn">LS</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.LANLstar</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">LS</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;Kp&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">2.7</span>      <span class="p">]</span>            <span class="c1"># Kp index</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;Dst&#39;</span><span class="p">]</span>    <span class="o">=</span> <span class="p">[</span><span class="mf">7.7777</span>   <span class="p">]</span>            <span class="c1"># Dst index (nT)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;dens&#39;</span><span class="p">]</span>   <span class="o">=</span> <span class="p">[</span><span class="mf">4.1011</span>   <span class="p">]</span>            <span class="c1"># solar wind density (/cc)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;velo&#39;</span><span class="p">]</span>   <span class="o">=</span> <span class="p">[</span><span class="mf">400.1011</span> <span class="p">]</span>            <span class="c1"># solar wind velocity (km/s)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;Pdyn&#39;</span><span class="p">]</span>   <span class="o">=</span> <span class="p">[</span><span class="mf">4.1011</span>   <span class="p">]</span>            <span class="c1"># solar wind dynamic pressure (nPa)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;ByIMF&#39;</span><span class="p">]</span>  <span class="o">=</span> <span class="p">[</span><span class="mf">3.7244</span>   <span class="p">]</span>            <span class="c1"># GSM y component of IMF magnetic field (nT)  </span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;BzIMF&#39;</span><span class="p">]</span>  <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.1266</span>  <span class="p">]</span>            <span class="c1"># GSM z component of IMF magnetic field (nT)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;G1&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">1.029666</span> <span class="p">]</span>            <span class="c1"># as defined in Tsganenko 2003 </span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;G2&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.549334</span> <span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;G3&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.813999</span> <span class="p">]</span>                
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;W1&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.122444</span> <span class="p">]</span>            <span class="c1"># as defined in Tsyganenko and Sitnov 2005</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;W2&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.2514</span>   <span class="p">]</span>                                                                                      
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;W3&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.0892</span>   <span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;W4&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.0478</span>   <span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;W5&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.2258</span>   <span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;W6&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">1.0461</span>   <span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'Kp'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">2.7</span>      <span class="p">]</span>            <span class="c1"># Kp index</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'Dst'</span><span class="p">]</span>    <span class="o">=</span> <span class="p">[</span><span class="mf">7.7777</span>   <span class="p">]</span>            <span class="c1"># Dst index (nT)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'dens'</span><span class="p">]</span>   <span class="o">=</span> <span class="p">[</span><span class="mf">4.1011</span>   <span class="p">]</span>            <span class="c1"># solar wind density (/cc)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'velo'</span><span class="p">]</span>   <span class="o">=</span> <span class="p">[</span><span class="mf">400.1011</span> <span class="p">]</span>            <span class="c1"># solar wind velocity (km/s)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'Pdyn'</span><span class="p">]</span>   <span class="o">=</span> <span class="p">[</span><span class="mf">4.1011</span>   <span class="p">]</span>            <span class="c1"># solar wind dynamic pressure (nPa)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'ByIMF'</span><span class="p">]</span>  <span class="o">=</span> <span class="p">[</span><span class="mf">3.7244</span>   <span class="p">]</span>            <span class="c1"># GSM y component of IMF magnetic field (nT)  </span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'BzIMF'</span><span class="p">]</span>  <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.1266</span>  <span class="p">]</span>            <span class="c1"># GSM z component of IMF magnetic field (nT)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'G1'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">1.029666</span> <span class="p">]</span>            <span class="c1"># as defined in Tsganenko 2003 </span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'G2'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.549334</span> <span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'G3'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.813999</span> <span class="p">]</span>                
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'W1'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.122444</span> <span class="p">]</span>            <span class="c1"># as defined in Tsyganenko and Sitnov 2005</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'W2'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.2514</span>   <span class="p">]</span>                                                                                      
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'W3'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.0892</span>   <span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'W4'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.0478</span>   <span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'W5'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.2258</span>   <span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'W6'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">1.0461</span>   <span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># now add date</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;Year&#39;</span><span class="p">]</span>   <span class="o">=</span> <span class="p">[</span><span class="mi">1996</span>     <span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;DOY&#39;</span><span class="p">]</span>    <span class="o">=</span> <span class="p">[</span><span class="mi">6</span>        <span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;Hr&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">1.2444</span>   <span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="c1"># and pitch angle, which doesn&#39;t come if taking params from OMNI</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;PA&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">57.3874</span>  <span class="p">]</span>             <span class="c1"># pitch angle [deg]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'Year'</span><span class="p">]</span>   <span class="o">=</span> <span class="p">[</span><span class="mi">1996</span>     <span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'DOY'</span><span class="p">]</span>    <span class="o">=</span> <span class="p">[</span><span class="mi">6</span>        <span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'Hr'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">1.2444</span>   <span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># and pitch angle, which doesn't come if taking params from OMNI</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'PA'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">57.3874</span>  <span class="p">]</span>             <span class="c1"># pitch angle [deg]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># and then call the neural network</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">LS</span><span class="o">.</span><span class="n">LANLmax</span><span class="p">(</span><span class="n">inputdict</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;OPDYN&#39;</span><span class="p">,</span><span class="s1">&#39;OPQUIET&#39;</span><span class="p">,</span><span class="s1">&#39;T01QUIET&#39;</span><span class="p">,</span><span class="s1">&#39;T01STORM&#39;</span><span class="p">,</span><span class="s1">&#39;T89&#39;</span><span class="p">,</span><span class="s1">&#39;T96&#39;</span><span class="p">,</span><span class="s1">&#39;T05&#39;</span><span class="p">])</span>
-<span class="go">{&#39;OPDYN&#39;: array([10.6278]),</span>
-<span class="go"> &#39;OPQUIET&#39;: array([9.3352]),</span>
-<span class="go"> &#39;T01QUIET&#39;: array([10.0538]),</span>
-<span class="go"> &#39;T01STORM&#39;: array([9.9300]), </span>
-<span class="go"> &#39;T89&#39;: array([8.2888]),</span>
-<span class="go"> &#39;T96&#39;: array([9.2410]),</span>
-<span class="go"> &#39;T05&#39;: array([9.9295])}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">LS</span><span class="o">.</span><span class="n">LANLmax</span><span class="p">(</span><span class="n">inputdict</span><span class="p">,</span> <span class="p">[</span><span class="s1">'OPDYN'</span><span class="p">,</span><span class="s1">'OPQUIET'</span><span class="p">,</span><span class="s1">'T01QUIET'</span><span class="p">,</span><span class="s1">'T01STORM'</span><span class="p">,</span><span class="s1">'T89'</span><span class="p">,</span><span class="s1">'T96'</span><span class="p">,</span><span class="s1">'T05'</span><span class="p">])</span>
+<span class="go">{'OPDYN': array([10.6278]),</span>
+<span class="go"> 'OPQUIET': array([9.3352]),</span>
+<span class="go"> 'T01QUIET': array([10.0538]),</span>
+<span class="go"> 'T01STORM': array([9.9300]), </span>
+<span class="go"> 'T89': array([8.2888]),</span>
+<span class="go"> 'T96': array([9.2410]),</span>
+<span class="go"> 'T05': array([9.9295])}</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -222,48 +222,48 @@ different magnetospheric field models.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">spacepy.LANLstar</span> <span class="k">as</span> <span class="nn">LS</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.LANLstar</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">LS</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;Kp&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">2.7</span>      <span class="p">]</span>            <span class="c1"># Kp index</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;Dst&#39;</span><span class="p">]</span>    <span class="o">=</span> <span class="p">[</span><span class="mf">7.7777</span>   <span class="p">]</span>            <span class="c1"># Dst index (nT)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;dens&#39;</span><span class="p">]</span>   <span class="o">=</span> <span class="p">[</span><span class="mf">4.1011</span>   <span class="p">]</span>            <span class="c1"># solar wind density (/cc)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;velo&#39;</span><span class="p">]</span>   <span class="o">=</span> <span class="p">[</span><span class="mf">400.1011</span> <span class="p">]</span>            <span class="c1"># solar wind velocity (km/s)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;Pdyn&#39;</span><span class="p">]</span>   <span class="o">=</span> <span class="p">[</span><span class="mf">4.1011</span>   <span class="p">]</span>            <span class="c1"># solar wind dynamic pressure (nPa)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;ByIMF&#39;</span><span class="p">]</span>  <span class="o">=</span> <span class="p">[</span><span class="mf">3.7244</span>   <span class="p">]</span>            <span class="c1"># GSM y component of IMF magnetic field (nT)  </span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;BzIMF&#39;</span><span class="p">]</span>  <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.1266</span>  <span class="p">]</span>            <span class="c1"># GSM z component of IMF magnetic field (nT)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;G1&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">1.029666</span> <span class="p">]</span>            <span class="c1"># as defined in Tsganenko 2003 </span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;G2&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.549334</span> <span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;G3&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.813999</span> <span class="p">]</span>                
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;W1&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.122444</span> <span class="p">]</span>            <span class="c1"># as defined in Tsyganenko and Sitnov 2005</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;W2&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.2514</span>   <span class="p">]</span>                                                                                      
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;W3&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.0892</span>   <span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;W4&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.0478</span>   <span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;W5&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.2258</span>   <span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;W6&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">1.0461</span>   <span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'Kp'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">2.7</span>      <span class="p">]</span>            <span class="c1"># Kp index</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'Dst'</span><span class="p">]</span>    <span class="o">=</span> <span class="p">[</span><span class="mf">7.7777</span>   <span class="p">]</span>            <span class="c1"># Dst index (nT)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'dens'</span><span class="p">]</span>   <span class="o">=</span> <span class="p">[</span><span class="mf">4.1011</span>   <span class="p">]</span>            <span class="c1"># solar wind density (/cc)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'velo'</span><span class="p">]</span>   <span class="o">=</span> <span class="p">[</span><span class="mf">400.1011</span> <span class="p">]</span>            <span class="c1"># solar wind velocity (km/s)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'Pdyn'</span><span class="p">]</span>   <span class="o">=</span> <span class="p">[</span><span class="mf">4.1011</span>   <span class="p">]</span>            <span class="c1"># solar wind dynamic pressure (nPa)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'ByIMF'</span><span class="p">]</span>  <span class="o">=</span> <span class="p">[</span><span class="mf">3.7244</span>   <span class="p">]</span>            <span class="c1"># GSM y component of IMF magnetic field (nT)  </span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'BzIMF'</span><span class="p">]</span>  <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.1266</span>  <span class="p">]</span>            <span class="c1"># GSM z component of IMF magnetic field (nT)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'G1'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">1.029666</span> <span class="p">]</span>            <span class="c1"># as defined in Tsganenko 2003 </span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'G2'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.549334</span> <span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'G3'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.813999</span> <span class="p">]</span>                
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'W1'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.122444</span> <span class="p">]</span>            <span class="c1"># as defined in Tsyganenko and Sitnov 2005</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'W2'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.2514</span>   <span class="p">]</span>                                                                                      
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'W3'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.0892</span>   <span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'W4'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.0478</span>   <span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'W5'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">0.2258</span>   <span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'W6'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">1.0461</span>   <span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># now add date</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;Year&#39;</span><span class="p">]</span>   <span class="o">=</span> <span class="p">[</span><span class="mi">1996</span>     <span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;DOY&#39;</span><span class="p">]</span>    <span class="o">=</span> <span class="p">[</span><span class="mi">6</span>        <span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;Hr&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">1.2444</span>   <span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="c1"># and pitch angle, which doesn&#39;t come if taking params from OMNI</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;Lm&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">4.9360</span>   <span class="p">]</span>             <span class="c1"># McIllwain L</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;Bmirr&#39;</span><span class="p">]</span>  <span class="o">=</span> <span class="p">[</span><span class="mf">315.6202</span> <span class="p">]</span>             <span class="c1"># magnetic field strength at the mirror point</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;rGSM&#39;</span><span class="p">]</span>   <span class="o">=</span> <span class="p">[</span><span class="mf">4.8341</span>   <span class="p">]</span>             <span class="c1"># radial coordinate in GSM [Re]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;lonGSM&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mf">40.2663</span> <span class="p">]</span>             <span class="c1"># longitude coodrinate in GSM [deg]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;latGSM&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">36.44696</span> <span class="p">]</span>             <span class="c1"># latitude coordiante in GSM [deg]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;PA&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">57.3874</span>  <span class="p">]</span>             <span class="c1"># pitch angle [deg]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;SMx&#39;</span><span class="p">]</span>    <span class="o">=</span> <span class="p">[</span><span class="mf">3.9783</span>   <span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;SMy&#39;</span><span class="p">]</span>    <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mf">2.51335</span> <span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;SMz&#39;</span><span class="p">]</span>    <span class="o">=</span> <span class="p">[</span><span class="mf">1.106617</span> <span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'Year'</span><span class="p">]</span>   <span class="o">=</span> <span class="p">[</span><span class="mi">1996</span>     <span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'DOY'</span><span class="p">]</span>    <span class="o">=</span> <span class="p">[</span><span class="mi">6</span>        <span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'Hr'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">1.2444</span>   <span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># and pitch angle, which doesn't come if taking params from OMNI</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'Lm'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">4.9360</span>   <span class="p">]</span>             <span class="c1"># McIllwain L</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'Bmirr'</span><span class="p">]</span>  <span class="o">=</span> <span class="p">[</span><span class="mf">315.6202</span> <span class="p">]</span>             <span class="c1"># magnetic field strength at the mirror point</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'rGSM'</span><span class="p">]</span>   <span class="o">=</span> <span class="p">[</span><span class="mf">4.8341</span>   <span class="p">]</span>             <span class="c1"># radial coordinate in GSM [Re]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'lonGSM'</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mf">40.2663</span> <span class="p">]</span>             <span class="c1"># longitude coodrinate in GSM [deg]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'latGSM'</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">36.44696</span> <span class="p">]</span>             <span class="c1"># latitude coordiante in GSM [deg]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'PA'</span><span class="p">]</span>     <span class="o">=</span> <span class="p">[</span><span class="mf">57.3874</span>  <span class="p">]</span>             <span class="c1"># pitch angle [deg]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'SMx'</span><span class="p">]</span>    <span class="o">=</span> <span class="p">[</span><span class="mf">3.9783</span>   <span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'SMy'</span><span class="p">]</span>    <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mf">2.51335</span> <span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'SMz'</span><span class="p">]</span>    <span class="o">=</span> <span class="p">[</span><span class="mf">1.106617</span> <span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># and then call the neural network</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">LS</span><span class="o">.</span><span class="n">LANLstar</span><span class="p">(</span><span class="n">inputdict</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;OPDYN&#39;</span><span class="p">,</span><span class="s1">&#39;OPQUIET&#39;</span><span class="p">,</span><span class="s1">&#39;T01QUIET&#39;</span><span class="p">,</span><span class="s1">&#39;T01STORM&#39;</span><span class="p">,</span><span class="s1">&#39;T89&#39;</span><span class="p">,</span><span class="s1">&#39;T96&#39;</span><span class="p">,</span><span class="s1">&#39;T05&#39;</span><span class="p">,</span><span class="s1">&#39;RAMSCB&#39;</span><span class="p">])</span>
-<span class="go">{&#39;OPDYN&#39;: array([4.7171]),</span>
-<span class="go"> &#39;OPQUIET&#39;: array([4.6673]),</span>
-<span class="go"> &#39;T01QUIET&#39;: array([4.8427]),</span>
-<span class="go"> &#39;T01STORM&#39;: array([4.8669]), </span>
-<span class="go"> &#39;T89&#39;: array([4.5187]),</span>
-<span class="go"> &#39;T96&#39;: array([4.6439]),</span>
-<span class="go"> &#39;TS05&#39;: array([4.7174]),</span>
-<span class="go"> &#39;RAMSCB&#39;,&#39;array([5.9609])}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">LS</span><span class="o">.</span><span class="n">LANLstar</span><span class="p">(</span><span class="n">inputdict</span><span class="p">,</span> <span class="p">[</span><span class="s1">'OPDYN'</span><span class="p">,</span><span class="s1">'OPQUIET'</span><span class="p">,</span><span class="s1">'T01QUIET'</span><span class="p">,</span><span class="s1">'T01STORM'</span><span class="p">,</span><span class="s1">'T89'</span><span class="p">,</span><span class="s1">'T96'</span><span class="p">,</span><span class="s1">'T05'</span><span class="p">,</span><span class="s1">'RAMSCB'</span><span class="p">])</span>
+<span class="go">{'OPDYN': array([4.7171]),</span>
+<span class="go"> 'OPQUIET': array([4.6673]),</span>
+<span class="go"> 'T01QUIET': array([4.8427]),</span>
+<span class="go"> 'T01STORM': array([4.8669]), </span>
+<span class="go"> 'T89': array([4.5187]),</span>
+<span class="go"> 'T96': array([4.6439]),</span>
+<span class="go"> 'TS05': array([4.7174]),</span>
+<span class="go"> 'RAMSCB','array([5.9609])}</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -289,9 +289,9 @@ different magnetospheric field models.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">spacepy.LANLstar</span> <span class="k">as</span> <span class="nn">LS</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.LANLstar</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">LS</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;Year&#39;</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputdict</span><span class="p">[</span><span class="s1">'Year'</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># additional keys would be defined here</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">LS</span><span class="o">.</span><span class="n">addPA</span><span class="p">(</span><span class="n">indict</span><span class="p">,</span> <span class="n">PA</span><span class="p">)</span>
 </pre></div>
@@ -305,10 +305,10 @@ different magnetospheric field models.</p>
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="../index.html">
-              <img class="logo" src="../_static/logo.png" alt="Logo"/>
+              <img class="logo" src="../_static/logo.png" alt="Logo of SpacePy"/>
             </a></p>
   <div>
     <h3><a href="../index.html">Table of Contents</a></h3>
@@ -353,7 +353,7 @@ different magnetospheric field models.</p>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -379,7 +379,7 @@ different magnetospheric field models.</p>
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2011-2024, The SpacePy Team.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.3.7.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
   </body>
 </html>

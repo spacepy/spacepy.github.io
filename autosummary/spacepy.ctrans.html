@@ -3,17 +3,17 @@
 <html lang="en" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>spacepy.ctrans &#8212; SpacePy v0.7.0 Manual</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b76e3c8a" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=92e3d466" />
-    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+    <title>spacepy.ctrans &#8212; SpacePy v0.8.0 Manual</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=21111a2e" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     
-    <script src="../_static/documentation_options.js?v=fe7df9b0"></script>
-    <script src="../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
         <script type="text/javascript" src="../_static/copybutton.js"></script>
     <link rel="icon" href="../_static/spacepy_favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -26,7 +26,7 @@
 <a href="../index.html"><img src="../_static/spacepy_logo.jpg" border="0" alt="spacepy_logo"/></a>
 </div>
 
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -234,9 +234,10 @@ the z-axis of the GEO system with the dipole axis. The x-axis completes.</p>
 <dd class="field-even"><dl class="simple">
 <dt><strong>defaults</strong><span class="classifier">namedtuple or None</span></dt><dd><p>Named tuple with parameters from coordinates module</p>
 </dd>
-<dt><strong>itol</strong><span class="classifier">float</span></dt><dd><p>Time tolerance, in seconds, for using a unique set of conversions.
-Default is 1. Supplying a defaults namedtuple (i.e., if routine is called
-by spacepy.cooordinates.Coords.convert) will override this value.</p>
+<dt><strong>itol</strong><span class="classifier">float, default 1.0</span></dt><dd><p>Time tolerance, in seconds, for using a unique set of conversions;
+times closer to each other than this value will share a conversion.
+Supplying a <code class="docutils literal notranslate"><span class="pre">defaults</span></code> namedtuple (i.e., if routine is called by
+<a class="reference internal" href="spacepy.coordinates.Coords.html#spacepy.coordinates.Coords.convert" title="spacepy.coordinates.Coords.convert"><code class="xref py py-meth docutils literal notranslate"><span class="pre">convert()</span></code></a>) will override this value.</p>
 </dd>
 </dl>
 </dd>
@@ -245,7 +246,7 @@ by spacepy.cooordinates.Coords.convert) will override this value.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="spacepy.ctrans.gdz_to_geo">
-<span class="sig-prename descclassname"><span class="pre">spacepy.ctrans.</span></span><span class="sig-name descname"><span class="pre">gdz_to_geo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gdzvec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'km'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geoid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{'1mE2':</span> <span class="pre">0.9933056200098587,</span> <span class="pre">'A':</span> <span class="pre">6378.137,</span> <span class="pre">'A2':</span> <span class="pre">40680631.59076899,</span> <span class="pre">'A2mB2':</span> <span class="pre">272331.60610755533,</span> <span class="pre">'B':</span> <span class="pre">6356.752314245179,</span> <span class="pre">'B2':</span> <span class="pre">40408299.98466144,</span> <span class="pre">'E2':</span> <span class="pre">0.0066943799901413165,</span> <span class="pre">'E4':</span> <span class="pre">4.481472345240445e-05,</span> <span class="pre">'EP2':</span> <span class="pre">0.0067394967422764514,</span> <span class="pre">'Flat':</span> <span class="pre">0.0033528106647474805,</span> <span class="pre">'iFlat':</span> <span class="pre">298.257223563}</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/spacepy/ctrans.html#gdz_to_geo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#spacepy.ctrans.gdz_to_geo" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">spacepy.ctrans.</span></span><span class="sig-name descname"><span class="pre">gdz_to_geo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gdzvec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'km'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geoid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{'1mE2':</span> <span class="pre">0.9933056200098587,</span> <span class="pre">'A':</span> <span class="pre">6378.137,</span> <span class="pre">'A2':</span> <span class="pre">40680631.59076899,</span> <span class="pre">'A2mB2':</span> <span class="pre">np.float64(272331.60610755533),</span> <span class="pre">'B':</span> <span class="pre">np.float64(6356.752314245179),</span> <span class="pre">'B2':</span> <span class="pre">np.float64(40408299.98466144),</span> <span class="pre">'E2':</span> <span class="pre">0.0066943799901413165,</span> <span class="pre">'E4':</span> <span class="pre">4.481472345240445e-05,</span> <span class="pre">'EP2':</span> <span class="pre">np.float64(0.0067394967422764514),</span> <span class="pre">'Flat':</span> <span class="pre">0.0033528106647474805,</span> <span class="pre">'iFlat':</span> <span class="pre">298.257223563}</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/spacepy/ctrans.html#gdz_to_geo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#spacepy.ctrans.gdz_to_geo" title="Link to this definition">¶</a></dt>
 <dd><p>Convert geodetic (GDZ) coordinates to geocentric geographic</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -279,7 +280,7 @@ Default is WGS84.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="spacepy.ctrans.geo_to_gdz">
-<span class="sig-prename descclassname"><span class="pre">spacepy.ctrans.</span></span><span class="sig-name descname"><span class="pre">geo_to_gdz</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">geovec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'km'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geoid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{'1mE2':</span> <span class="pre">0.9933056200098587,</span> <span class="pre">'A':</span> <span class="pre">6378.137,</span> <span class="pre">'A2':</span> <span class="pre">40680631.59076899,</span> <span class="pre">'A2mB2':</span> <span class="pre">272331.60610755533,</span> <span class="pre">'B':</span> <span class="pre">6356.752314245179,</span> <span class="pre">'B2':</span> <span class="pre">40408299.98466144,</span> <span class="pre">'E2':</span> <span class="pre">0.0066943799901413165,</span> <span class="pre">'E4':</span> <span class="pre">4.481472345240445e-05,</span> <span class="pre">'EP2':</span> <span class="pre">0.0067394967422764514,</span> <span class="pre">'Flat':</span> <span class="pre">0.0033528106647474805,</span> <span class="pre">'iFlat':</span> <span class="pre">298.257223563}</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/spacepy/ctrans.html#geo_to_gdz"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#spacepy.ctrans.geo_to_gdz" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">spacepy.ctrans.</span></span><span class="sig-name descname"><span class="pre">geo_to_gdz</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">geovec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'km'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geoid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{'1mE2':</span> <span class="pre">0.9933056200098587,</span> <span class="pre">'A':</span> <span class="pre">6378.137,</span> <span class="pre">'A2':</span> <span class="pre">40680631.59076899,</span> <span class="pre">'A2mB2':</span> <span class="pre">np.float64(272331.60610755533),</span> <span class="pre">'B':</span> <span class="pre">np.float64(6356.752314245179),</span> <span class="pre">'B2':</span> <span class="pre">np.float64(40408299.98466144),</span> <span class="pre">'E2':</span> <span class="pre">0.0066943799901413165,</span> <span class="pre">'E4':</span> <span class="pre">4.481472345240445e-05,</span> <span class="pre">'EP2':</span> <span class="pre">np.float64(0.0067394967422764514),</span> <span class="pre">'Flat':</span> <span class="pre">0.0033528106647474805,</span> <span class="pre">'iFlat':</span> <span class="pre">298.257223563}</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/spacepy/ctrans.html#geo_to_gdz"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#spacepy.ctrans.geo_to_gdz" title="Link to this definition">¶</a></dt>
 <dd><p>Convert geocentric geographic (cartesian GEO) to geodetic (spherical GDZ)</p>
 <p>Uses Heikkinen’s exact solution <a class="footnote-reference brackets" href="#heikkinen" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>, see Zhu et al. <a class="footnote-reference brackets" href="#zhu" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> for
 details.</p>
@@ -303,13 +304,13 @@ details.</p>
 </div>
 <p class="rubric">References</p>
 <aside class="footnote-list brackets">
-<aside class="footnote brackets" id="heikkinen" role="note">
+<aside class="footnote brackets" id="heikkinen" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
 <p>Heikkinen, M., “Geschlossene formeln zur berechnung raumlicher geodatischer
 koordinaten aus rechtwinkligen koordinaten”, Z. Vermess., vol. 107, pp. 207-211,
 1982.</p>
 </aside>
-<aside class="footnote brackets" id="zhu" role="note">
+<aside class="footnote brackets" id="zhu" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
 <p>J. Zhu, “Conversion of Earth-centered Earth-fixed coordinates to geodetic
 coordinates,” in IEEE Transactions on Aerospace and Electronic Systems, vol. 30,
@@ -320,7 +321,7 @@ no. 3, pp. 957-961, July 1994, doi: 10.1109/7.303772.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="spacepy.ctrans.geo_to_rll">
-<span class="sig-prename descclassname"><span class="pre">spacepy.ctrans.</span></span><span class="sig-name descname"><span class="pre">geo_to_rll</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">geovec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'km'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geoid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{'1mE2':</span> <span class="pre">0.9933056200098587,</span> <span class="pre">'A':</span> <span class="pre">6378.137,</span> <span class="pre">'A2':</span> <span class="pre">40680631.59076899,</span> <span class="pre">'A2mB2':</span> <span class="pre">272331.60610755533,</span> <span class="pre">'B':</span> <span class="pre">6356.752314245179,</span> <span class="pre">'B2':</span> <span class="pre">40408299.98466144,</span> <span class="pre">'E2':</span> <span class="pre">0.0066943799901413165,</span> <span class="pre">'E4':</span> <span class="pre">4.481472345240445e-05,</span> <span class="pre">'EP2':</span> <span class="pre">0.0067394967422764514,</span> <span class="pre">'Flat':</span> <span class="pre">0.0033528106647474805,</span> <span class="pre">'iFlat':</span> <span class="pre">298.257223563}</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/spacepy/ctrans.html#geo_to_rll"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#spacepy.ctrans.geo_to_rll" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">spacepy.ctrans.</span></span><span class="sig-name descname"><span class="pre">geo_to_rll</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">geovec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'km'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geoid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{'1mE2':</span> <span class="pre">0.9933056200098587,</span> <span class="pre">'A':</span> <span class="pre">6378.137,</span> <span class="pre">'A2':</span> <span class="pre">40680631.59076899,</span> <span class="pre">'A2mB2':</span> <span class="pre">np.float64(272331.60610755533),</span> <span class="pre">'B':</span> <span class="pre">np.float64(6356.752314245179),</span> <span class="pre">'B2':</span> <span class="pre">np.float64(40408299.98466144),</span> <span class="pre">'E2':</span> <span class="pre">0.0066943799901413165,</span> <span class="pre">'E4':</span> <span class="pre">4.481472345240445e-05,</span> <span class="pre">'EP2':</span> <span class="pre">np.float64(0.0067394967422764514),</span> <span class="pre">'Flat':</span> <span class="pre">0.0033528106647474805,</span> <span class="pre">'iFlat':</span> <span class="pre">298.257223563}</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/spacepy/ctrans.html#geo_to_rll"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#spacepy.ctrans.geo_to_rll" title="Link to this definition">¶</a></dt>
 <dd><p>Calculate RLL from geocentric geographic (GEO) coordinates</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -354,7 +355,7 @@ Default is WGS84.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="spacepy.ctrans.rll_to_geo">
-<span class="sig-prename descclassname"><span class="pre">spacepy.ctrans.</span></span><span class="sig-name descname"><span class="pre">rll_to_geo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rllvec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'km'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geoid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{'1mE2':</span> <span class="pre">0.9933056200098587,</span> <span class="pre">'A':</span> <span class="pre">6378.137,</span> <span class="pre">'A2':</span> <span class="pre">40680631.59076899,</span> <span class="pre">'A2mB2':</span> <span class="pre">272331.60610755533,</span> <span class="pre">'B':</span> <span class="pre">6356.752314245179,</span> <span class="pre">'B2':</span> <span class="pre">40408299.98466144,</span> <span class="pre">'E2':</span> <span class="pre">0.0066943799901413165,</span> <span class="pre">'E4':</span> <span class="pre">4.481472345240445e-05,</span> <span class="pre">'EP2':</span> <span class="pre">0.0067394967422764514,</span> <span class="pre">'Flat':</span> <span class="pre">0.0033528106647474805,</span> <span class="pre">'iFlat':</span> <span class="pre">298.257223563}</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/spacepy/ctrans.html#rll_to_geo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#spacepy.ctrans.rll_to_geo" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">spacepy.ctrans.</span></span><span class="sig-name descname"><span class="pre">rll_to_geo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rllvec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'km'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geoid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{'1mE2':</span> <span class="pre">0.9933056200098587,</span> <span class="pre">'A':</span> <span class="pre">6378.137,</span> <span class="pre">'A2':</span> <span class="pre">40680631.59076899,</span> <span class="pre">'A2mB2':</span> <span class="pre">np.float64(272331.60610755533),</span> <span class="pre">'B':</span> <span class="pre">np.float64(6356.752314245179),</span> <span class="pre">'B2':</span> <span class="pre">np.float64(40408299.98466144),</span> <span class="pre">'E2':</span> <span class="pre">0.0066943799901413165,</span> <span class="pre">'E4':</span> <span class="pre">4.481472345240445e-05,</span> <span class="pre">'EP2':</span> <span class="pre">np.float64(0.0067394967422764514),</span> <span class="pre">'Flat':</span> <span class="pre">0.0033528106647474805,</span> <span class="pre">'iFlat':</span> <span class="pre">298.257223563}</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/spacepy/ctrans.html#rll_to_geo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#spacepy.ctrans.rll_to_geo" title="Link to this definition">¶</a></dt>
 <dd><p>Calculate geocentric geographic (GEO) from RLL coordinates</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -394,10 +395,10 @@ Default is WGS84.</p>
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="../index.html">
-              <img class="logo" src="../_static/logo.png" alt="Logo"/>
+              <img class="logo" src="../_static/logo.png" alt="Logo of SpacePy"/>
             </a></p>
   <div>
     <h3><a href="../index.html">Table of Contents</a></h3>
@@ -444,7 +445,7 @@ Default is WGS84.</p>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -470,7 +471,7 @@ Default is WGS84.</p>
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2011-2024, The SpacePy Team.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.3.7.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
   </body>
 </html>

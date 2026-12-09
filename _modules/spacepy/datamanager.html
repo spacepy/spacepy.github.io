@@ -4,15 +4,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>spacepy.datamanager &#8212; SpacePy v0.7.0 Manual</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b76e3c8a" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=92e3d466" />
-    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=fd3f3429" />
+    <title>spacepy.datamanager &#8212; SpacePy v0.8.0 Manual</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=21111a2e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
     
-    <script src="../../_static/documentation_options.js?v=fe7df9b0"></script>
-    <script src="../../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
         <script type="text/javascript" src="../../_static/copybutton.js"></script>
     <link rel="icon" href="../../_static/spacepy_favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -23,7 +23,7 @@
 <a href="../../index.html"><img src="../../_static/spacepy_logo.jpg" border="0" alt="spacepy_logo"/></a>
 </div>
 
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -52,7 +52,7 @@
   <h1>Source code for spacepy.datamanager</h1><div class="highlight"><pre>
 <span></span><span class="ch">#!/usr/bin/env python</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">Tools for manipulating paths, data, and subsets</span>
 
 <span class="sd">Authors: Jon Niehof</span>
@@ -73,26 +73,26 @@
 <span class="sd">Examples go here</span>
 
 <span class="sd">.. currentmodule:: spacepy.datamanager</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;DataManager&quot;</span><span class="p">,</span> <span class="s2">&quot;apply_index&quot;</span><span class="p">,</span> <span class="s2">&quot;array_interleave&quot;</span><span class="p">,</span> <span class="s2">&quot;axis_index&quot;</span><span class="p">,</span>
-           <span class="s2">&quot;flatten_idx&quot;</span><span class="p">,</span> <span class="s2">&quot;insert_fill&quot;</span><span class="p">,</span> <span class="s2">&quot;rebin&quot;</span><span class="p">,</span> <span class="s2">&quot;rev_index&quot;</span><span class="p">,</span>
-           <span class="s2">&quot;values_to_steps&quot;</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"DataManager"</span><span class="p">,</span> <span class="s2">"apply_index"</span><span class="p">,</span> <span class="s2">"array_interleave"</span><span class="p">,</span> <span class="s2">"axis_index"</span><span class="p">,</span>
+           <span class="s2">"flatten_idx"</span><span class="p">,</span> <span class="s2">"insert_fill"</span><span class="p">,</span> <span class="s2">"rebin"</span><span class="p">,</span> <span class="s2">"rev_index"</span><span class="p">,</span>
+           <span class="s2">"values_to_steps"</span><span class="p">]</span>
 
-<span class="kn">import</span> <span class="nn">datetime</span>
-<span class="kn">import</span> <span class="nn">operator</span>
-<span class="kn">import</span> <span class="nn">os.path</span>
-<span class="kn">import</span> <span class="nn">posixpath</span>
-<span class="kn">import</span> <span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">operator</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os.path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">posixpath</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 
-<span class="kn">import</span> <span class="nn">numpy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
 
 
 <div class="viewcode-block" id="DataManager">
 <a class="viewcode-back" href="../../autosummary/spacepy.datamanager.DataManager.html#spacepy.datamanager.DataManager">[docs]</a>
-<span class="k">class</span> <span class="nc">DataManager</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    THIS CLASS IS NOT YET COMPLETE, doesn&#39;t do much useful.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DataManager</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    THIS CLASS IS NOT YET COMPLETE, doesn't do much useful.</span>
 
 <span class="sd">    Will have to do something that allows the config file to specify regex</span>
 <span class="sd">    and other things, and then just the directory to be changed (since</span>
@@ -111,20 +111,20 @@
 
 <span class="sd">    period : string</span>
 <span class="sd">        Size of file; can be a number followed by one of d, m, y, H, M, s.</span>
-<span class="sd">        Anything else is assumed to be &quot;irregular&quot; and files treated</span>
+<span class="sd">        Anything else is assumed to be "irregular" and files treated</span>
 <span class="sd">        as if there are neither gaps nor overlaps in the sequence.</span>
 <span class="sd">        If not specified, will be assumed to match one count of the</span>
 <span class="sd">        smallest unit in the format string.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    ========</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 <div class="viewcode-block" id="DataManager.__init__">
 <a class="viewcode-back" href="../../autosummary/spacepy.datamanager.DataManager.html#spacepy.datamanager.DataManager.__init__">[docs]</a>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">directories</span><span class="p">,</span> <span class="n">file_fmt</span><span class="p">,</span> <span class="n">descend</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">period</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1">#Duplicate from class docstring. Consider autoclass_content = &quot;both&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">directories</span><span class="p">,</span> <span class="n">file_fmt</span><span class="p">,</span> <span class="n">descend</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">period</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        """</span>
+        <span class="c1">#Duplicate from class docstring. Consider autoclass_content = "both"</span>
         <span class="c1">#Convert to system path format</span>
         <span class="n">directories</span> <span class="o">=</span> <span class="p">[</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expandvars</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span>
             <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">normpath</span><span class="p">(</span><span class="n">d</span><span class="p">)))</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">directories</span><span class="p">]</span>
@@ -132,9 +132,9 @@
         <span class="c1">#The period matching might go into RePath</span>
         <span class="k">if</span> <span class="n">period</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">period</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span>
-                <span class="p">(</span><span class="s1">&#39;1</span><span class="si">{0}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="s1">&#39;sMHdmyY&#39;</span> <span class="k">if</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">file_fmt</span><span class="p">),</span>
+                <span class="p">(</span><span class="s1">'1</span><span class="si">{0}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="s1">'sMHdmyY'</span> <span class="k">if</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">file_fmt</span><span class="p">),</span>
                 <span class="kc">None</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="ow">not</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;^\d+[yYmdHMs]$&#39;</span><span class="p">,</span> <span class="n">period</span><span class="p">):</span>
+        <span class="k">elif</span> <span class="ow">not</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s1">'^\d+[yYmdHMs]$'</span><span class="p">,</span> <span class="n">period</span><span class="p">):</span>
             <span class="n">period</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1">#irregular, fun!</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">directories</span> <span class="o">=</span> <span class="n">directories</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">descend</span> <span class="o">=</span> <span class="n">descend</span>
@@ -144,10 +144,10 @@
 
 <div class="viewcode-block" id="DataManager.get_filename">
 <a class="viewcode-back" href="../../autosummary/spacepy.datamanager.DataManager.html#spacepy.datamanager.DataManager.get_filename">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_filename</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dt</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_filename</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dt</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Returns the filename corresponding to a particular point in time</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">period</span><span class="p">:</span>
             <span class="n">flist</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">files_matching</span><span class="p">(</span><span class="n">dt</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
@@ -157,8 +157,8 @@
 
 <div class="viewcode-block" id="DataManager.files_matching">
 <a class="viewcode-back" href="../../autosummary/spacepy.datamanager.DataManager.html#spacepy.datamanager.DataManager.files_matching">[docs]</a>
-    <span class="k">def</span> <span class="nf">files_matching</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">files_matching</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return all the files matching this file format</span>
 
 <span class="sd">        Parameters</span>
@@ -171,7 +171,7 @@
 <span class="sd">        out : generator</span>
 <span class="sd">            Iterates over every file matching the format specified at</span>
 <span class="sd">            creation. Note this is specified in native path format!</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1">#Use os.walk. If descend is False, only continue for matching</span>
         <span class="c1">#the re to this point. If True, compare branch to entire re but</span>
         <span class="c1">#walk everything</span>
@@ -187,7 +187,7 @@
                         <span class="n">relpath</span><span class="p">,</span> <span class="n">native</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
                 <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">descend</span><span class="p">:</span>
                     <span class="k">if</span> <span class="n">relpath</span> <span class="ow">and</span> <span class="ow">not</span> \
-                       <span class="bp">self</span><span class="o">.</span><span class="n">file_fmt</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">relpath</span><span class="p">,</span> <span class="n">dt</span><span class="p">,</span> <span class="s1">&#39;start&#39;</span><span class="p">):</span>
+                       <span class="bp">self</span><span class="o">.</span><span class="n">file_fmt</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">relpath</span><span class="p">,</span> <span class="n">dt</span><span class="p">,</span> <span class="s1">'start'</span><span class="p">):</span>
                         <span class="k">continue</span>
                     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="nb">len</span><span class="p">(</span><span class="n">dirnames</span><span class="p">),</span> <span class="mi">0</span><span class="p">):</span>
                         <span class="n">dirname</span> <span class="o">=</span> <span class="n">dirnames</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
@@ -195,11 +195,11 @@
                             <span class="n">dirname</span> <span class="o">=</span> <span class="n">posixpath</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="o">*</span><span class="n">RePath</span><span class="o">.</span><span class="n">path_split</span><span class="p">(</span>
                                 <span class="n">dirname</span><span class="p">,</span> <span class="n">native</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
                         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_fmt</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">posixpath</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-                                <span class="n">relpath</span><span class="p">,</span> <span class="n">dirname</span><span class="p">),</span> <span class="n">dt</span><span class="p">,</span> <span class="s1">&#39;start&#39;</span><span class="p">):</span>
+                                <span class="n">relpath</span><span class="p">,</span> <span class="n">dirname</span><span class="p">),</span> <span class="n">dt</span><span class="p">,</span> <span class="s1">'start'</span><span class="p">):</span>
                             <span class="k">del</span> <span class="n">dirnames</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
                 <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">filenames</span><span class="p">:</span>
                     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_fmt</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">posixpath</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">relpath</span><span class="p">,</span> <span class="n">f</span><span class="p">),</span> <span class="n">dt</span><span class="p">,</span>
-                                           <span class="s1">&#39;end&#39;</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">descend</span> <span class="k">else</span> <span class="kc">None</span><span class="p">):</span>
+                                           <span class="s1">'end'</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">descend</span> <span class="k">else</span> <span class="kc">None</span><span class="p">):</span>
                         <span class="k">yield</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dirpath</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span></div>
 </div>
 
@@ -207,8 +207,8 @@
 
 <div class="viewcode-block" id="RePath">
 <a class="viewcode-back" href="../../autosummary/spacepy.datamanager.RePath.html#spacepy.datamanager.RePath">[docs]</a>
-<span class="k">class</span> <span class="nc">RePath</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">RePath</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A path based on a regular expression + time format</span>
 
 <span class="sd">    Parameters</span>
@@ -221,18 +221,18 @@
 <span class="sd">        with no leading slash.</span>
 <span class="sd">        Matching is normally done against entire string, anchors should NOT</span>
 <span class="sd">        be included.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">fmt_to_re</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;d&#39;</span><span class="p">:</span> <span class="sa">r</span><span class="s1">&#39;[0-3]\d&#39;</span><span class="p">,</span> <span class="s1">&#39;m&#39;</span><span class="p">:</span> <span class="sa">r</span><span class="s1">&#39;[0-2]\d&#39;</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">:</span> <span class="sa">r</span><span class="s1">&#39;\d\d&#39;</span><span class="p">,</span> <span class="s1">&#39;Y&#39;</span><span class="p">:</span> <span class="sa">r</span><span class="s1">&#39;\d</span><span class="si">{4}</span><span class="s1">&#39;</span><span class="p">,</span>
-                  <span class="s1">&#39;H&#39;</span><span class="p">:</span> <span class="sa">r</span><span class="s1">&#39;[0-5]\d&#39;</span><span class="p">,</span> <span class="s1">&#39;M&#39;</span><span class="p">:</span> <span class="sa">r</span><span class="s1">&#39;[0-5]\d&#39;</span><span class="p">,</span> <span class="s1">&#39;s&#39;</span><span class="p">:</span> <span class="sa">r</span><span class="s1">&#39;[0-6]\d&#39;</span><span class="p">,</span>
-                  <span class="s1">&#39;j&#39;</span><span class="p">:</span> <span class="sa">r</span><span class="s1">&#39;[0-3]\d\d&#39;</span><span class="p">,</span> <span class="s1">&#39;U&#39;</span><span class="p">:</span> <span class="sa">r</span><span class="s1">&#39;[0-5]\d&#39;</span><span class="p">,</span> <span class="s1">&#39;W&#39;</span><span class="p">:</span> <span class="sa">r</span><span class="s1">&#39;[0-5]\d&#39;</span>
+<span class="sd">    """</span>
+    <span class="n">fmt_to_re</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">'d'</span><span class="p">:</span> <span class="sa">r</span><span class="s1">'[0-3]\d'</span><span class="p">,</span> <span class="s1">'m'</span><span class="p">:</span> <span class="sa">r</span><span class="s1">'[0-2]\d'</span><span class="p">,</span> <span class="s1">'y'</span><span class="p">:</span> <span class="sa">r</span><span class="s1">'\d\d'</span><span class="p">,</span> <span class="s1">'Y'</span><span class="p">:</span> <span class="sa">r</span><span class="s1">'\d</span><span class="si">{4}</span><span class="s1">'</span><span class="p">,</span>
+                  <span class="s1">'H'</span><span class="p">:</span> <span class="sa">r</span><span class="s1">'[0-5]\d'</span><span class="p">,</span> <span class="s1">'M'</span><span class="p">:</span> <span class="sa">r</span><span class="s1">'[0-5]\d'</span><span class="p">,</span> <span class="s1">'s'</span><span class="p">:</span> <span class="sa">r</span><span class="s1">'[0-6]\d'</span><span class="p">,</span>
+                  <span class="s1">'j'</span><span class="p">:</span> <span class="sa">r</span><span class="s1">'[0-3]\d\d'</span><span class="p">,</span> <span class="s1">'U'</span><span class="p">:</span> <span class="sa">r</span><span class="s1">'[0-5]\d'</span><span class="p">,</span> <span class="s1">'W'</span><span class="p">:</span> <span class="sa">r</span><span class="s1">'[0-5]\d'</span>
                   <span class="p">}</span>
 <div class="viewcode-block" id="RePath.__init__">
 <a class="viewcode-back" href="../../autosummary/spacepy.datamanager.RePath.html#spacepy.datamanager.RePath.__init__">[docs]</a>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expression</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expression</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">file_fmt</span> <span class="o">=</span> <span class="n">expression</span>
         <span class="c1">#This should have backrefs where the same format occurs twice</span>
         <span class="c1">#(year in both directory and file, for example)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">file_re</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;(?!(?:</span><span class="si">%%</span><span class="s1">)+)%([wdmyYHMsjUW])&#39;</span><span class="p">,</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">file_re</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">'(?!(?:</span><span class="si">%%</span><span class="s1">)+)%([wdmyYHMsjUW])'</span><span class="p">,</span>
                              <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">fmt_to_re</span><span class="p">[</span><span class="n">x</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)],</span>
                               <span class="n">expression</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">file_fmt_split</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">path_split</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_fmt</span><span class="p">)</span>
@@ -241,8 +241,8 @@
 
 <div class="viewcode-block" id="RePath.match">
 <a class="viewcode-back" href="../../autosummary/spacepy.datamanager.RePath.html#spacepy.datamanager.RePath.match">[docs]</a>
-    <span class="k">def</span> <span class="nf">match</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">string</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">match</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">string</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Matches a string against a path or part thereof, optionally anchored</span>
 <span class="sd">        at a particular date/time</span>
 
@@ -252,11 +252,11 @@
 <span class="sd">            The time to specifically match; otherwise matches all files.</span>
 <span class="sd">        where : str</span>
 <span class="sd">            Where to match: None to match the string to the entire path</span>
-<span class="sd">            (default); ``&#39;start&#39;`` to match entire string against the start</span>
-<span class="sd">            of the path; ``&#39;end&#39;`` to match entire path against end of string.</span>
+<span class="sd">            (default); ``'start'`` to match entire string against the start</span>
+<span class="sd">            of the path; ``'end'`` to match entire path against end of string.</span>
 <span class="sd">            Note this matches the last elements of the string, not just</span>
 <span class="sd">            the last characters, i.e., ``oo/bar`` will not match ``foo/bar``.</span>
-<span class="sd">            Similarly, ``&#39;start&#39;`` matches the first elements of the path,</span>
+<span class="sd">            Similarly, ``'start'`` matches the first elements of the path,</span>
 <span class="sd">            i.e., ``foo/ba`` will not match ``foo/bar``</span>
 <span class="sd">            ``start`` matches subset of path, i.e., the string is a directory</span>
 <span class="sd">            that may contain full matches further down the tree. ``end``</span>
@@ -269,28 +269,28 @@
 <span class="sd">        =======</span>
 <span class="sd">        out : re.MatchObject</span>
 <span class="sd">            The result of the match.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">datestr</span> <span class="o">=</span> <span class="p">(</span><span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="n">dt</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_fmt</span><span class="p">)</span>
                    <span class="k">if</span> <span class="n">dt</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_re</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">where</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">pat</span> <span class="o">=</span> <span class="n">datestr</span>
-        <span class="k">elif</span> <span class="n">where</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s1">&#39;end&#39;</span><span class="p">:</span> <span class="c1">#Cut down string to match path pattern</span>
+        <span class="k">elif</span> <span class="n">where</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'end'</span><span class="p">:</span> <span class="c1">#Cut down string to match path pattern</span>
             <span class="n">pat</span> <span class="o">=</span> <span class="n">datestr</span>
             <span class="n">string</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">path_slice</span><span class="p">(</span><span class="n">string</span><span class="p">,</span> <span class="o">-</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_re_split</span><span class="p">),</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="n">where</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s1">&#39;start&#39;</span><span class="p">:</span> <span class="c1">#Does path pattern start like string?</span>
+        <span class="k">elif</span> <span class="n">where</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'start'</span><span class="p">:</span> <span class="c1">#Does path pattern start like string?</span>
             <span class="n">pat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">path_slice</span><span class="p">(</span><span class="n">datestr</span><span class="p">,</span>
                                   <span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path_split</span><span class="p">(</span><span class="n">string</span><span class="p">)))</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;where must be &#39;start&#39;, &#39;stop&#39;, or None, not </span><span class="si">{0}</span><span class="s2">&quot;</span><span class="o">.</span>
+            <span class="k">raise</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">(</span><span class="s2">"where must be 'start', 'stop', or None, not </span><span class="si">{0}</span><span class="s2">"</span><span class="o">.</span>
                              <span class="nb">format</span><span class="p">(</span><span class="n">where</span><span class="p">)))</span>
-        <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="s1">&#39;^&#39;</span> <span class="o">+</span> <span class="n">pat</span> <span class="o">+</span> <span class="s1">&#39;$&#39;</span><span class="p">,</span> <span class="n">string</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="s1">'^'</span> <span class="o">+</span> <span class="n">pat</span> <span class="o">+</span> <span class="s1">'$'</span><span class="p">,</span> <span class="n">string</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="RePath.path_split">
 <a class="viewcode-back" href="../../autosummary/spacepy.datamanager.RePath.html#spacepy.datamanager.RePath.path_split">[docs]</a>
     <span class="nd">@staticmethod</span>
-    <span class="k">def</span> <span class="nf">path_split</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">native</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">path_split</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">native</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Break a path apart into a list for each path element.</span>
 
 <span class="sd">        Parameters</span>
@@ -304,7 +304,7 @@
 <span class="sd">        =======</span>
 <span class="sd">        out : list of str</span>
 <span class="sd">            One path element (directory or file) per item</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">split</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">split</span> <span class="k">if</span> <span class="n">native</span> <span class="k">else</span> <span class="n">posixpath</span><span class="o">.</span><span class="n">split</span>
         <span class="n">res</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">while</span> <span class="n">path</span><span class="p">:</span>
@@ -320,8 +320,8 @@
 <div class="viewcode-block" id="RePath.path_slice">
 <a class="viewcode-back" href="../../autosummary/spacepy.datamanager.RePath.html#spacepy.datamanager.RePath.path_slice">[docs]</a>
     <span class="nd">@staticmethod</span>
-    <span class="k">def</span> <span class="nf">path_slice</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">native</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">path_slice</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">native</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Slice a path by elements, as in getitem or []</span>
 
 <span class="sd">        Parameters</span>
@@ -349,14 +349,14 @@
 
 <span class="sd">        Examples</span>
 <span class="sd">        ========</span>
-<span class="sd">        &gt;&gt;&gt; path = &quot;foo/bar/baz&quot;</span>
+<span class="sd">        &gt;&gt;&gt; path = "foo/bar/baz"</span>
 <span class="sd">        &gt;&gt;&gt; spacepy.datamanager.DataManager.path_slice(path, 1)</span>
-<span class="sd">        &quot;bar&quot;</span>
+<span class="sd">        "bar"</span>
 <span class="sd">        &gt;&gt;&gt; spacepy.datamanager.DataManager.path_slice(path, 0, step=2)</span>
-<span class="sd">        &quot;foo/baz&quot;</span>
+<span class="sd">        "foo/baz"</span>
 <span class="sd">        &gt;&gt;&gt; spacepy.datamanager.DataManager.path_slice(path, 1, 3)</span>
-<span class="sd">        &quot;bar/baz&quot;</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        "bar/baz"</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">stop</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">step</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">RePath</span><span class="o">.</span><span class="n">path_split</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">native</span><span class="o">=</span><span class="n">native</span><span class="p">)[</span><span class="n">start</span><span class="p">]</span>
         <span class="k">else</span><span class="p">:</span>
@@ -369,8 +369,8 @@
 
 <div class="viewcode-block" id="insert_fill">
 <a class="viewcode-back" href="../../autosummary/spacepy.datamanager.html#spacepy.datamanager.insert_fill">[docs]</a>
-<span class="k">def</span> <span class="nf">insert_fill</span><span class="p">(</span><span class="n">times</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">fillval</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">absolute</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">doTimes</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Populate gaps in data with fill.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">insert_fill</span><span class="p">(</span><span class="n">times</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">fillval</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">absolute</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">doTimes</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Populate gaps in data with fill.</span>
 
 <span class="sd">    Continuous data are often treated differently from discontinuous data,</span>
 <span class="sd">    e.g., matplotlib will draw lines connecting data points but break the line</span>
@@ -415,7 +415,7 @@
 
 <span class="sd">    Raises</span>
 <span class="sd">    ======</span>
-<span class="sd">    ValueError : if can&#39;t identify the time axis of data</span>
+<span class="sd">    ValueError : if can't identify the time axis of data</span>
 <span class="sd">        Try using :func:`numpy.rollaxis` to put the time axis first in both</span>
 <span class="sd">        ``data`` and ``times``.</span>
 
@@ -455,7 +455,7 @@
 <span class="sd">    .. plot::</span>
 <span class="sd">       :include-source:</span>
 
-<span class="sd">       This example plots &quot;gappy&quot; data with and without explicit fill values.</span>
+<span class="sd">       This example plots "gappy" data with and without explicit fill values.</span>
 
 <span class="sd">       &gt;&gt;&gt; import matplotlib.pyplot as plt</span>
 <span class="sd">       &gt;&gt;&gt; import numpy</span>
@@ -470,7 +470,7 @@
 <span class="sd">       &gt;&gt;&gt; ax1.plot(xf, yf)</span>
 <span class="sd">       &gt;&gt;&gt; plt.show()</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">times</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asanyarray</span><span class="p">(</span><span class="n">times</span><span class="p">)</span>
     <span class="n">data</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asanyarray</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
     <span class="k">assert</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">times</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span>
@@ -480,16 +480,16 @@
         <span class="n">matches</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">nonzero</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">asanyarray</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">times</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">matches</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;Unable to uniquely match shape of data to count of times.&quot;</span><span class="p">)</span>
+                <span class="s2">"Unable to uniquely match shape of data to count of times."</span><span class="p">)</span>
         <span class="n">timeaxis</span> <span class="o">=</span> <span class="n">matches</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">fillshape</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">timeaxis</span><span class="p">)</span> <span class="c1">#shape of data w/o time axis</span>
     <span class="k">if</span> <span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">fillval</span><span class="p">)</span> <span class="o">!=</span> <span class="n">fillshape</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
         <span class="k">if</span> <span class="n">numpy</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">fillval</span><span class="p">)</span> <span class="o">==</span> <span class="p">():</span>
             <span class="n">fillval</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="n">fillval</span><span class="p">,</span> <span class="n">fillshape</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Cannot match shape of fill to shape of data&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Cannot match shape of fill to shape of data"</span><span class="p">)</span>
     <span class="n">diff</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">times</span><span class="p">)</span>
-    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">diff</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s1">&#39;seconds&#39;</span><span class="p">):</span> <span class="c1">#datetime</span>
+    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">diff</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s1">'seconds'</span><span class="p">):</span> <span class="c1">#datetime</span>
         <span class="n">diff</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">vectorize</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">days</span> <span class="o">*</span> <span class="mf">86400.0</span> <span class="o">+</span> <span class="n">x</span><span class="o">.</span><span class="n">seconds</span> <span class="o">+</span>
                                <span class="n">x</span><span class="o">.</span><span class="n">microseconds</span> <span class="o">/</span> <span class="mf">1.0e6</span><span class="p">)(</span><span class="n">diff</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">absolute</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -514,8 +514,8 @@
 
 <div class="viewcode-block" id="apply_index">
 <a class="viewcode-back" href="../../autosummary/spacepy.datamanager.html#spacepy.datamanager.apply_index">[docs]</a>
-<span class="k">def</span> <span class="nf">apply_index</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Apply an array of indices to data.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">apply_index</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Apply an array of indices to data.</span>
 
 <span class="sd">    Most useful in dealing with the output from :func:`numpy.argsort`, and</span>
 <span class="sd">    best explained by the example.</span>
@@ -524,16 +524,16 @@
 <span class="sd">    ==========</span>
 <span class="sd">    data : array</span>
 <span class="sd">        Input data, at least two dimensional. The 0th dimension is treated as</span>
-<span class="sd">        a &quot;time&quot; or &quot;record&quot; dimension.</span>
+<span class="sd">        a "time" or "record" dimension.</span>
 <span class="sd">    idx : sequence</span>
 <span class="sd">        2D index to apply to the import data. The 0th dimension must be the </span>
-<span class="sd">        same size as ``data``&#39;s 0th dimension. Dimension 1 must be the same</span>
+<span class="sd">        same size as ``data``'s 0th dimension. Dimension 1 must be the same</span>
 <span class="sd">        size as one other dimension in data (the first match found is used);</span>
-<span class="sd">        this is referred to as the &quot;index dimension.&quot;</span>
+<span class="sd">        this is referred to as the "index dimension."</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ======</span>
-<span class="sd">    ValueError : if can&#39;t match the shape of data and indices</span>
+<span class="sd">    ValueError : if can't match the shape of data and indices</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    =======</span>
@@ -560,20 +560,20 @@
 
 <span class="sd">    &gt;&gt;&gt; idx = numpy.argsort(energy, axis=1)</span>
 <span class="sd">    &gt;&gt;&gt; flux_sorted = spacepy.datamanager.apply_index(flux, idx)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">data</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asanyarray</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
     <span class="n">idx</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asanyarray</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">idx</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;idx must have dimensions 2, not </span><span class="si">{0}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"idx must have dimensions 2, not </span><span class="si">{0}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
             <span class="nb">len</span><span class="p">(</span><span class="n">idx</span><span class="o">.</span><span class="n">shape</span><span class="p">)))</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;data must have at least dimensions 2&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"data must have at least dimensions 2"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">idx</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;data and idx must have same size in &quot;</span>
-                         <span class="s2">&quot;0th dimension&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"data and idx must have same size in "</span>
+                         <span class="s2">"0th dimension"</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">idx</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Size of idx dimension 1 must match a dimension in &quot;</span>
-                         <span class="s2">&quot;data&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Size of idx dimension 1 must match a dimension in "</span>
+                         <span class="s2">"data"</span><span class="p">)</span>
     <span class="n">idx_dim</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">idx</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">+</span> <span class="mi">1</span>
     <span class="k">return</span> <span class="n">numpy</span><span class="o">.</span><span class="n">rollaxis</span><span class="p">(</span>
         <span class="n">numpy</span><span class="o">.</span><span class="n">rollaxis</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">idx_dim</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="c1">#make time and index dim adjacent</span>
@@ -587,8 +587,8 @@
 
 <div class="viewcode-block" id="array_interleave">
 <a class="viewcode-back" href="../../autosummary/spacepy.datamanager.html#spacepy.datamanager.array_interleave">[docs]</a>
-<span class="k">def</span> <span class="nf">array_interleave</span><span class="p">(</span><span class="n">array1</span><span class="p">,</span> <span class="n">array2</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create an array containing all elements of both array1 and array2</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">array_interleave</span><span class="p">(</span><span class="n">array1</span><span class="p">,</span> <span class="n">array2</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Create an array containing all elements of both array1 and array2</span>
 
 <span class="sd">    ``idx`` is an index on the output array which indicates which elements will</span>
 <span class="sd">    be populated from ``array1``, i.e., ``out[idx] == array1`` (in order.)</span>
@@ -620,7 +620,7 @@
 <span class="sd">    &gt;&gt;&gt; idx = numpy.array([1, 2, 4])</span>
 <span class="sd">    &gt;&gt;&gt; spacepy.datamanager.array_interleave(a, b, idx)</span>
 <span class="sd">    array([ 1, 10, 20,  2, 30])</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">array1</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asanyarray</span><span class="p">(</span><span class="n">array1</span><span class="p">)</span>
     <span class="n">array2</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asanyarray</span><span class="p">(</span><span class="n">array2</span><span class="p">)</span>
     <span class="n">idx</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asanyarray</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span>
@@ -639,8 +639,8 @@
 
 <div class="viewcode-block" id="values_to_steps">
 <a class="viewcode-back" href="../../autosummary/spacepy.datamanager.html#spacepy.datamanager.values_to_steps">[docs]</a>
-<span class="k">def</span> <span class="nf">values_to_steps</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Transform values along an axis to their order in a unique sequence.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">values_to_steps</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Transform values along an axis to their order in a unique sequence.</span>
 
 <span class="sd">    Useful in, e.g., converting a list of energies to their steps.</span>
 
@@ -672,7 +672,7 @@
 <span class="sd">    &gt;&gt;&gt; spacepy.datamanager.values_to_steps(data)</span>
 <span class="sd">    array([[1, 3, 2, 0, 1, 3, 2, 0],</span>
 <span class="sd">           [1, 3, 2, 0, 5, 7, 6, 4]])</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">array</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asanyarray</span><span class="p">(</span><span class="n">array</span><span class="p">)</span>
     <span class="n">sortidx</span> <span class="o">=</span> <span class="n">array</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">)</span>
     <span class="n">steps</span> <span class="o">=</span> <span class="n">rev_index</span><span class="p">(</span><span class="n">sortidx</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">)</span>
@@ -690,8 +690,8 @@
 
 <div class="viewcode-block" id="flatten_idx">
 <a class="viewcode-back" href="../../autosummary/spacepy.datamanager.html#spacepy.datamanager.flatten_idx">[docs]</a>
-<span class="k">def</span> <span class="nf">flatten_idx</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert multidimensional index into index on flattened array.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">flatten_idx</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Convert multidimensional index into index on flattened array.</span>
 
 <span class="sd">    Convert a multidimensional index, that is values along a particular axis,</span>
 <span class="sd">    so that it can derefence the flattened array properly. Note this is not</span>
@@ -731,9 +731,9 @@
 <span class="sd">    array([1, 2, 0, 5, 4, 3])</span>
 <span class="sd">    &gt;&gt;&gt; data.ravel()[idx_flat] #index applied to the flat array</span>
 <span class="sd">    array([1, 2, 3, 1, 2, 3])</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">idx</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asanyarray</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">idx</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;i&#39;</span><span class="p">,</span> <span class="s1">&#39;u&#39;</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">idx</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'i'</span><span class="p">,</span> <span class="s1">'u'</span><span class="p">):</span>
         <span class="n">idx</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
     <span class="n">preshape</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="n">axis</span><span class="p">]</span>
     <span class="n">postshape</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="n">axis</span><span class="p">:]</span>
@@ -754,8 +754,8 @@
 
 <div class="viewcode-block" id="axis_index">
 <a class="viewcode-back" href="../../autosummary/spacepy.datamanager.html#spacepy.datamanager.axis_index">[docs]</a>
-<span class="k">def</span> <span class="nf">axis_index</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns array of indices along axis, for all other axes</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">axis_index</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Returns array of indices along axis, for all other axes</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ==========</span>
@@ -770,7 +770,7 @@
 <span class="sd">    Returns</span>
 <span class="sd">    =======</span>
 <span class="sd">    idx : array</span>
-<span class="sd">        An array of indices. The value of each element is that element&#39;s index</span>
+<span class="sd">        An array of indices. The value of each element is that element's index</span>
 <span class="sd">        along ``axis``.</span>
 
 <span class="sd">    See Also</span>
@@ -799,15 +799,15 @@
 <span class="sd">               [2, 2, 2],</span>
 <span class="sd">               [3, 3, 3],</span>
 <span class="sd">               [4, 4, 4]])</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
     <span class="k">return</span> <span class="n">operator</span><span class="o">.</span><span class="n">getitem</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">mgrid</span><span class="p">,</span> <span class="p">[</span><span class="nb">slice</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">shape</span><span class="p">])[</span><span class="n">axis</span><span class="p">]</span></div>
 
 
 
 <div class="viewcode-block" id="rev_index">
 <a class="viewcode-back" href="../../autosummary/spacepy.datamanager.html#spacepy.datamanager.rev_index">[docs]</a>
-<span class="k">def</span> <span class="nf">rev_index</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;From an index, return an index that reverses the action of that index</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">rev_index</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""From an index, return an index that reverses the action of that index</span>
 
 <span class="sd">    Essentially, ``a[idx][rev_index(idx)] == a``</span>
 
@@ -845,7 +845,7 @@
 <span class="sd">    array([2, 3, 4, 6, 7])</span>
 <span class="sd">    &gt;&gt;&gt; data[idx][spacepy.datamanager.rev_index(idx)] #original</span>
 <span class="sd">    array([7, 2, 4, 6, 3])</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
     <span class="c1">#Want an idx2 such that x[idx][idx2] == x</span>
     <span class="c1">#idx is position to value map</span>
     <span class="c1">#Populate every POSITION in idx2 with the POSITION in idx that</span>
@@ -857,8 +857,8 @@
 
 
 
-<span class="k">def</span> <span class="nf">_find_shape</span><span class="p">(</span><span class="n">bigshape</span><span class="p">,</span> <span class="n">littleshape</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Increase dimensionality of small array to match larger</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_find_shape</span><span class="p">(</span><span class="n">bigshape</span><span class="p">,</span> <span class="n">littleshape</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Increase dimensionality of small array to match larger</span>
 
 <span class="sd">    Add degenerate dimensions to a lesser-dimensioned array to match a</span>
 <span class="sd">    larger-dimensioned array.</span>
@@ -876,11 +876,11 @@
 <span class="sd">        A shape of the same length/dimensions of ``bigshape`` with</span>
 <span class="sd">        dimension sizes taken from ``littleshape`` or of size 1. Suitable</span>
 <span class="sd">        for calling :func:`numpy.reshape` on array of shape ``littleshape``.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">newshape</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">littleidx</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">size</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">bigshape</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">littleidx</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">littleshape</span><span class="p">):</span> <span class="c1"># Still have &quot;little&quot; to consume</span>
+        <span class="k">if</span> <span class="n">littleidx</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">littleshape</span><span class="p">):</span> <span class="c1"># Still have "little" to consume</span>
             <span class="k">if</span> <span class="n">size</span> <span class="o">==</span> <span class="n">littleshape</span><span class="p">[</span><span class="n">littleidx</span><span class="p">]:</span> <span class="c1"># Match, just move along</span>
                 <span class="n">newshape</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">size</span><span class="p">)</span>
                 <span class="n">littleidx</span> <span class="o">+=</span> <span class="mi">1</span>
@@ -888,17 +888,17 @@
             <span class="k">if</span> <span class="n">littleshape</span><span class="p">[</span><span class="n">littleidx</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span> <span class="c1"># Consume degenerate dim</span>
                 <span class="n">littleidx</span> <span class="o">+=</span> <span class="mi">1</span>
         <span class="n">newshape</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="c1"># Add a degenerate dim</span>
-    <span class="k">if</span> <span class="n">littleidx</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">littleshape</span><span class="p">):</span> <span class="c1"># Didn&#39;t consume them all</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Unable to make shape </span><span class="si">{}</span><span class="s1"> compatible with shape </span><span class="si">{}</span><span class="s1">&#39;</span>
+    <span class="k">if</span> <span class="n">littleidx</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">littleshape</span><span class="p">):</span> <span class="c1"># Didn't consume them all</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Unable to make shape </span><span class="si">{}</span><span class="s1"> compatible with shape </span><span class="si">{}</span><span class="s1">'</span>
                          <span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">littleshape</span><span class="p">,</span> <span class="n">bigshape</span><span class="p">))</span>
     <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">newshape</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="rebin">
 <a class="viewcode-back" href="../../autosummary/spacepy.datamanager.html#spacepy.datamanager.rebin">[docs]</a>
-<span class="k">def</span> <span class="nf">rebin</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">bindata</span><span class="p">,</span> <span class="n">bins</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">bintype</span><span class="o">=</span><span class="s1">&#39;mean&#39;</span><span class="p">,</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">rebin</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">bindata</span><span class="p">,</span> <span class="n">bins</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">bintype</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">,</span>
           <span class="n">weights</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">clip</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">bindatadelta</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Rebin one axis of input data based on values of another array</span>
+<span class="w">    </span><span class="sd">"""Rebin one axis of input data based on values of another array</span>
 
 <span class="sd">    This is clearest with an example. Consider a flux as a function of time,</span>
 <span class="sd">    energy, and the look direction of a detector (could be multiple detectors,</span>
@@ -926,7 +926,7 @@
 <span class="sd">        M-dimensional (M&lt;=N) array of values to be compared to the bins.</span>
 <span class="sd">    bins : :class:`~numpy.ndarray`</span>
 <span class="sd">        1-D array of bin edges. Output dimension will be this size</span>
-<span class="sd">        minus 1. Any values in ``bindata`` that don&#39;t fall in the</span>
+<span class="sd">        minus 1. Any values in ``bindata`` that don't fall in the</span>
 <span class="sd">        bins will be omitted from the output. (See ``clip`` to change</span>
 <span class="sd">        this behavior).</span>
 
@@ -973,7 +973,7 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    ========</span>
-<span class="sd">    Consider a particle flux distribution that&#39;s a function of energy and</span>
+<span class="sd">    Consider a particle flux distribution that's a function of energy and</span>
 <span class="sd">    pitch angle. For simplicity, assume that the energy dependence is a</span>
 <span class="sd">    simple power law and the pitch angle dependence is Gaussian, with a peak</span>
 <span class="sd">    whose position oscillates in time over a period of about one hour. This is</span>
@@ -1002,9 +1002,9 @@
 <span class="sd">        ...          numpy.expand_dims(alpha, 0))</span>
 <span class="sd">        &gt;&gt;&gt; spacepy.plot.simpleSpectrogram(times, alpha, flux, cb=False,</span>
 <span class="sd">        ...                                ylog=False)</span>
-<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.ylabel(&#39;Pitch angle (deg)&#39;)</span>
-<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.xlabel(&#39;Time (sec)&#39;)</span>
-<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.title(&#39;Flux at 1 MeV&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.ylabel('Pitch angle (deg)')</span>
+<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.xlabel('Time (sec)')</span>
+<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.title('Flux at 1 MeV')</span>
 
 <span class="sd">    .. plot:: pyplots/datamanager_rebin_1.py</span>
 
@@ -1014,9 +1014,9 @@
 <span class="sd">        &gt;&gt;&gt; flux = j(numpy.expand_dims(energies, 0),</span>
 <span class="sd">        ...          numpy.expand_dims(times, 1), 90.)</span>
 <span class="sd">        &gt;&gt;&gt; spacepy.plot.simpleSpectrogram(times, energies, flux, cb=False)</span>
-<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.ylabel(&#39;Energy (MeV)&#39;)</span>
-<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.xlabel(&#39;Time (sec)&#39;)</span>
-<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.title(&#39;Flux at 90 degrees&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.ylabel('Energy (MeV)')</span>
+<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.xlabel('Time (sec)')</span>
+<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.title('Flux at 90 degrees')</span>
 
 <span class="sd">    .. plot:: pyplots/datamanager_rebin_2.py</span>
 
@@ -1030,12 +1030,12 @@
 <span class="sd">        ...     return (d * 22.5 + t * (2 * (d % 2) - 1)) % 180</span>
 <span class="sd">        &gt;&gt;&gt; lines = matplotlib.pyplot.plot(</span>
 <span class="sd">        ...     times, pa(numpy.arange(8).reshape(1, -1), times.reshape(-1, 1)),</span>
-<span class="sd">        ...     marker=&#39;o&#39;, ms=1, linestyle=&#39;&#39;)</span>
+<span class="sd">        ...     marker='o', ms=1, linestyle='')</span>
 <span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.legend(lines,</span>
-<span class="sd">        ...     [&#39;Detector {}&#39;.format(i) for i in range(4)], loc=&#39;best&#39;)</span>
-<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.xlabel(&#39;Time (sec)&#39;)</span>
-<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.ylabel(&#39;Pitch angle (deg)&#39;)</span>
-<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.title(&#39;Measured pitch angle by detector&#39;)</span>
+<span class="sd">        ...     ['Detector {}'.format(i) for i in range(4)], loc='best')</span>
+<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.xlabel('Time (sec)')</span>
+<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.ylabel('Pitch angle (deg)')</span>
+<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.title('Measured pitch angle by detector')</span>
 
 <span class="sd">    .. plot:: pyplots/datamanager_rebin_3.py</span>
 
@@ -1057,9 +1057,9 @@
 
 <span class="sd">        &gt;&gt;&gt; spacepy.plot.simpleSpectrogram(times, numpy.arange(8),</span>
 <span class="sd">        ...                                flux[..., 0], cb=False, ylog=False)</span>
-<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.ylabel(&#39;Detector&#39;)</span>
-<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.xlabel(&#39;Time (sec)&#39;)</span>
-<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.title(&#39;Flux at 1 MeV&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.ylabel('Detector')</span>
+<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.xlabel('Time (sec)')</span>
+<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.title('Flux at 1 MeV')</span>
 
 <span class="sd">    .. plot:: pyplots/datamanager_rebin_4.py</span>
 
@@ -1068,9 +1068,9 @@
 
 <span class="sd">        &gt;&gt;&gt; spacepy.plot.simpleSpectrogram(times, energies, flux[:, 0, :],</span>
 <span class="sd">        ...                                cb=False)</span>
-<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.ylabel(&#39;Energy (MeV)&#39;)</span>
-<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.xlabel(&#39;Time (sec)&#39;)</span>
-<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.title(&#39;Flux in detector 0&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.ylabel('Energy (MeV)')</span>
+<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.xlabel('Time (sec)')</span>
+<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.title('Flux in detector 0')</span>
 
 <span class="sd">    .. plot:: pyplots/datamanager_rebin_5.py</span>
 
@@ -1094,9 +1094,9 @@
 
 <span class="sd">        &gt;&gt;&gt; spacepy.plot.simpleSpectrogram(times, pa_bins, flux_by_pa[..., 0],</span>
 <span class="sd">        ...                                cb=False, ylog=False)</span>
-<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.ylabel(&#39;Pitch angle (deg)&#39;)</span>
-<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.xlabel(&#39;Time (sec)&#39;)</span>
-<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.title(&#39;Flux at 1MeV&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.ylabel('Pitch angle (deg)')</span>
+<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.xlabel('Time (sec)')</span>
+<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.title('Flux at 1MeV')</span>
 
 <span class="sd">    .. plot:: pyplots/datamanager_rebin_6.py</span>
 
@@ -1104,9 +1104,9 @@
 
 <span class="sd">        &gt;&gt;&gt; spacepy.plot.simpleSpectrogram(times, energies, flux_by_pa[:, 2, :],</span>
 <span class="sd">        ...                                cb=False)</span>
-<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.ylabel(&#39;Energy (MeV)&#39;)</span>
-<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.xlabel(&#39;Time (sec)&#39;)</span>
-<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.title(&#39;Flux at 90 degrees&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.ylabel('Energy (MeV)')</span>
+<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.xlabel('Time (sec)')</span>
+<span class="sd">        &gt;&gt;&gt; matplotlib.pyplot.title('Flux at 90 degrees')</span>
 
 <span class="sd">    .. plot:: pyplots/datamanager_rebin_7.py    </span>
 
@@ -1115,12 +1115,12 @@
 <span class="sd">    time), and to propagate uncertainties through the rebinning. It can</span>
 <span class="sd">    also be used to rebin on the time axis, e.g. for transforming time</span>
 <span class="sd">    base.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">makefloat</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span>\
                 <span class="ow">and</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">type</span><span class="p">,</span> <span class="n">numpy</span><span class="o">.</span><span class="n">floating</span><span class="p">)</span>\
                 <span class="k">else</span> <span class="n">numpy</span><span class="o">.</span><span class="n">require</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
     <span class="n">bintype</span> <span class="o">=</span> <span class="n">bintype</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-    <span class="k">assert</span> <span class="n">bintype</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;mean&#39;</span><span class="p">,</span> <span class="s1">&#39;count&#39;</span><span class="p">,</span> <span class="s1">&#39;unc&#39;</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">bintype</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'mean'</span><span class="p">,</span> <span class="s1">'count'</span><span class="p">,</span> <span class="s1">'unc'</span><span class="p">)</span>
     <span class="n">data</span> <span class="o">=</span> <span class="n">makefloat</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
     <span class="n">bindata</span> <span class="o">=</span> <span class="n">makefloat</span><span class="p">(</span><span class="n">bindata</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">axis</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
@@ -1188,18 +1188,18 @@
     <span class="n">data</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">expand_dims</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
     <span class="n">idx</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
     <span class="n">counts</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">select</span><span class="p">,</span> <span class="o">~</span><span class="n">idx</span><span class="p">)[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
-    <span class="k">if</span> <span class="n">bintype</span> <span class="o">==</span> <span class="s1">&#39;count&#39;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">bintype</span> <span class="o">==</span> <span class="s1">'count'</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">numpy</span><span class="o">.</span><span class="n">rollaxis</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="n">axis</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">bintype</span> <span class="o">==</span> <span class="s1">&#39;unc&#39;</span><span class="p">:</span> <span class="c1"># Square what we&#39;re summing over</span>
+    <span class="k">if</span> <span class="n">bintype</span> <span class="o">==</span> <span class="s1">'unc'</span><span class="p">:</span> <span class="c1"># Square what we're summing over</span>
         <span class="n">data</span> <span class="o">=</span> <span class="n">data</span> <span class="o">**</span> <span class="mi">2</span>
         <span class="n">select</span> <span class="o">=</span> <span class="n">select</span> <span class="o">**</span> <span class="mi">2</span>
-    <span class="k">if</span> <span class="n">numpy</span><span class="o">.</span><span class="n">may_share_memory</span><span class="p">(</span><span class="n">indata</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span> <span class="c1"># Don&#39;t overwrite input</span>
+    <span class="k">if</span> <span class="n">numpy</span><span class="o">.</span><span class="n">may_share_memory</span><span class="p">(</span><span class="n">indata</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span> <span class="c1"># Don't overwrite input</span>
         <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="n">data</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">data_sum</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">select</span><span class="p">,</span> <span class="n">data</span><span class="p">)[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
     <span class="n">data_sum</span><span class="p">[</span><span class="n">counts</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">nan</span>
     <span class="n">counts</span><span class="p">[</span><span class="n">counts</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span> <span class="c1"># Suppress error when nan/0</span>
-    <span class="k">if</span> <span class="n">bintype</span> <span class="o">==</span> <span class="s1">&#39;unc&#39;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">bintype</span> <span class="o">==</span> <span class="s1">'unc'</span><span class="p">:</span>
         <span class="n">data_sum</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">data_sum</span><span class="p">)</span>
     <span class="n">avg</span> <span class="o">=</span> <span class="n">data_sum</span> <span class="o">/</span> <span class="n">counts</span>
     <span class="c1"># Put the binned axis back in place</span>
@@ -1212,10 +1212,10 @@
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="../../index.html">
-              <img class="logo" src="../../_static/logo.png" alt="Logo"/>
+              <img class="logo" src="../../_static/logo.png" alt="Logo of SpacePy"/>
             </a></p>
 <search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
@@ -1231,7 +1231,7 @@
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -1252,7 +1252,7 @@
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2011-2024, The SpacePy Team.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.3.7.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
   </body>
 </html>

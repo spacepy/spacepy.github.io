@@ -4,15 +4,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>spacepy.LANLstar &#8212; SpacePy v0.7.0 Manual</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b76e3c8a" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=92e3d466" />
-    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=fd3f3429" />
+    <title>spacepy.LANLstar &#8212; SpacePy v0.8.0 Manual</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=21111a2e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
     
-    <script src="../../_static/documentation_options.js?v=fe7df9b0"></script>
-    <script src="../../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
         <script type="text/javascript" src="../../_static/copybutton.js"></script>
     <link rel="icon" href="../../_static/spacepy_favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -23,7 +23,7 @@
 <a href="../../index.html"><img src="../../_static/spacepy_logo.jpg" border="0" alt="spacepy_logo"/></a>
 </div>
 
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -52,74 +52,74 @@
   <h1>Source code for spacepy.LANLstar</h1><div class="highlight"><pre>
 <span></span><span class="ch">#!/usr/bin/env python</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">Lstar and Lmax calculation using artificial neural network (ANN) technique.</span>
 
 <span class="sd">Authors: Steve Morley, Josef Koller, Yiqun Yu, Aaron Hendry</span>
 <span class="sd">Contact: smorley@lanl.gov, yiqunyu17@gmail.com</span>
 
 <span class="sd">Copyright 2012 Los Alamos National Security, LLC.</span>
-<span class="sd">&quot;&quot;&quot;</span>
-<span class="kn">import</span> <span class="nn">os.path</span>
-<span class="kn">import</span> <span class="nn">sys</span>
-<span class="kn">import</span> <span class="nn">warnings</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os.path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">from</span> <span class="nn">.</span> <span class="kn">import</span> <span class="n">toolbox</span>
-<span class="kn">from</span> <span class="nn">.</span> <span class="kn">import</span> <span class="n">datamodel</span> <span class="k">as</span> <span class="n">dm</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">toolbox</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">datamodel</span> <span class="k">as</span> <span class="n">dm</span>
 
 
-<span class="k">def</span> <span class="nf">_get_net_path</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Gets the full path for a network file given the filename&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_get_net_path</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Gets the full path for a network file given the filename"""</span>
     <span class="n">fspec</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="s1">&#39;data&#39;</span><span class="p">,</span> <span class="s1">&#39;LANLstar&#39;</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">fspec</span><span class="p">)</span> <span class="ow">or</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">fspec</span> <span class="o">+</span> <span class="s1">&#39;.txt&#39;</span><span class="p">):</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="s1">'data'</span><span class="p">,</span> <span class="s1">'LANLstar'</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">fspec</span><span class="p">)</span> <span class="ow">or</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">fspec</span> <span class="o">+</span> <span class="s1">'.txt'</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">fspec</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Could not find neural network file &quot;</span> <span class="o">+</span> <span class="n">filename</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Could not find neural network file "</span> <span class="o">+</span> <span class="n">filename</span><span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">_LANLcommon</span><span class="p">(</span><span class="n">indict</span><span class="p">,</span> <span class="n">extmag</span><span class="p">,</span> <span class="n">lmax</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_LANLcommon</span><span class="p">(</span><span class="n">indict</span><span class="p">,</span> <span class="n">extmag</span><span class="p">,</span> <span class="n">lmax</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Shared code between LANLstar and LANLmax</span>
 
 <span class="sd">    lmax is True for LANLmax, False for LANLstar</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">indict</span><span class="p">[</span><span class="s1">&#39;Year&#39;</span><span class="p">])</span>
+<span class="sd">    """</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">indict</span><span class="p">[</span><span class="s1">'Year'</span><span class="p">])</span>
     
     <span class="n">lstar_keylists</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s1">&#39;OPDYN&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Year&#39;</span><span class="p">,</span> <span class="s1">&#39;DOY&#39;</span><span class="p">,</span> <span class="s1">&#39;Hr&#39;</span><span class="p">,</span> <span class="s1">&#39;Dst&#39;</span><span class="p">,</span> <span class="s1">&#39;dens&#39;</span><span class="p">,</span> <span class="s1">&#39;velo&#39;</span><span class="p">,</span> <span class="s1">&#39;BzIMF&#39;</span><span class="p">,</span>
-                  <span class="s1">&#39;Lm&#39;</span><span class="p">,</span> <span class="s1">&#39;Bmirr&#39;</span><span class="p">,</span> <span class="s1">&#39;PA&#39;</span><span class="p">,</span> <span class="s1">&#39;rGSM&#39;</span><span class="p">,</span> <span class="s1">&#39;latGSM&#39;</span><span class="p">,</span> <span class="s1">&#39;lonGSM&#39;</span><span class="p">],</span>
-        <span class="s1">&#39;OPQUIET&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Year&#39;</span><span class="p">,</span> <span class="s1">&#39;DOY&#39;</span><span class="p">,</span> <span class="s1">&#39;Hr&#39;</span><span class="p">,</span> <span class="s1">&#39;Dst&#39;</span><span class="p">,</span> <span class="s1">&#39;dens&#39;</span><span class="p">,</span> <span class="s1">&#39;velo&#39;</span><span class="p">,</span><span class="s1">&#39;BzIMF&#39;</span><span class="p">,</span>
-                    <span class="s1">&#39;Lm&#39;</span><span class="p">,</span> <span class="s1">&#39;Bmirr&#39;</span><span class="p">,</span> <span class="s1">&#39;PA&#39;</span><span class="p">,</span> <span class="s1">&#39;rGSM&#39;</span><span class="p">,</span> <span class="s1">&#39;latGSM&#39;</span><span class="p">,</span> <span class="s1">&#39;lonGSM&#39;</span><span class="p">],</span>
-        <span class="s1">&#39;T01QUIET&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Year&#39;</span><span class="p">,</span> <span class="s1">&#39;DOY&#39;</span><span class="p">,</span> <span class="s1">&#39;Hr&#39;</span><span class="p">,</span> <span class="s1">&#39;Dst&#39;</span><span class="p">,</span> <span class="s1">&#39;Pdyn&#39;</span><span class="p">,</span> <span class="s1">&#39;ByIMF&#39;</span><span class="p">,</span> <span class="s1">&#39;BzIMF&#39;</span><span class="p">,</span>
-                     <span class="s1">&#39;G1&#39;</span><span class="p">,</span> <span class="s1">&#39;G2&#39;</span><span class="p">,</span><span class="s1">&#39;Lm&#39;</span><span class="p">,</span> <span class="s1">&#39;Bmirr&#39;</span><span class="p">,</span> <span class="s1">&#39;PA&#39;</span><span class="p">,</span> <span class="s1">&#39;rGSM&#39;</span><span class="p">,</span>
-                     <span class="s1">&#39;latGSM&#39;</span><span class="p">,</span> <span class="s1">&#39;lonGSM&#39;</span><span class="p">],</span>
-        <span class="s1">&#39;T01STORM&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Year&#39;</span><span class="p">,</span> <span class="s1">&#39;DOY&#39;</span><span class="p">,</span> <span class="s1">&#39;Hr&#39;</span><span class="p">,</span> <span class="s1">&#39;Dst&#39;</span><span class="p">,</span> <span class="s1">&#39;Pdyn&#39;</span><span class="p">,</span> <span class="s1">&#39;ByIMF&#39;</span><span class="p">,</span> <span class="s1">&#39;BzIMF&#39;</span><span class="p">,</span>
-                     <span class="s1">&#39;G2&#39;</span><span class="p">,</span> <span class="s1">&#39;G3&#39;</span><span class="p">,</span> <span class="s1">&#39;Lm&#39;</span><span class="p">,</span> <span class="s1">&#39;Bmirr&#39;</span><span class="p">,</span> <span class="s1">&#39;PA&#39;</span><span class="p">,</span> <span class="s1">&#39;rGSM&#39;</span><span class="p">,</span>
-                     <span class="s1">&#39;latGSM&#39;</span><span class="p">,</span> <span class="s1">&#39;lonGSM&#39;</span><span class="p">],</span>
-        <span class="s1">&#39;T05&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Year&#39;</span><span class="p">,</span> <span class="s1">&#39;DOY&#39;</span><span class="p">,</span> <span class="s1">&#39;Hr&#39;</span><span class="p">,</span> <span class="s1">&#39;Dst&#39;</span><span class="p">,</span> <span class="s1">&#39;Pdyn&#39;</span><span class="p">,</span> <span class="s1">&#39;ByIMF&#39;</span><span class="p">,</span><span class="s1">&#39;BzIMF&#39;</span><span class="p">,</span>
-                <span class="s1">&#39;W1&#39;</span><span class="p">,</span><span class="s1">&#39;W2&#39;</span><span class="p">,</span><span class="s1">&#39;W3&#39;</span><span class="p">,</span><span class="s1">&#39;W4&#39;</span><span class="p">,</span><span class="s1">&#39;W5&#39;</span><span class="p">,</span><span class="s1">&#39;W6&#39;</span><span class="p">,</span>
-                <span class="s1">&#39;Lm&#39;</span><span class="p">,</span> <span class="s1">&#39;Bmirr&#39;</span><span class="p">,</span> <span class="s1">&#39;PA&#39;</span><span class="p">,</span> <span class="s1">&#39;rGSM&#39;</span><span class="p">,</span> <span class="s1">&#39;latGSM&#39;</span><span class="p">,</span> <span class="s1">&#39;lonGSM&#39;</span><span class="p">],</span>
-        <span class="s1">&#39;T89&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Year&#39;</span><span class="p">,</span> <span class="s1">&#39;DOY&#39;</span><span class="p">,</span> <span class="s1">&#39;Hr&#39;</span><span class="p">,</span> <span class="s1">&#39;Kp&#39;</span><span class="p">,</span> <span class="s1">&#39;Pdyn&#39;</span><span class="p">,</span> <span class="s1">&#39;ByIMF&#39;</span><span class="p">,</span><span class="s1">&#39;BzIMF&#39;</span><span class="p">,</span>
-                <span class="s1">&#39;Lm&#39;</span><span class="p">,</span> <span class="s1">&#39;Bmirr&#39;</span><span class="p">,</span> <span class="s1">&#39;PA&#39;</span><span class="p">,</span> <span class="s1">&#39;rGSM&#39;</span><span class="p">,</span> <span class="s1">&#39;latGSM&#39;</span><span class="p">,</span> <span class="s1">&#39;lonGSM&#39;</span><span class="p">],</span>
-        <span class="s1">&#39;T96&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Year&#39;</span><span class="p">,</span> <span class="s1">&#39;DOY&#39;</span><span class="p">,</span> <span class="s1">&#39;Hr&#39;</span><span class="p">,</span> <span class="s1">&#39;Dst&#39;</span><span class="p">,</span> <span class="s1">&#39;Pdyn&#39;</span><span class="p">,</span> <span class="s1">&#39;ByIMF&#39;</span><span class="p">,</span><span class="s1">&#39;BzIMF&#39;</span><span class="p">,</span>
-                <span class="s1">&#39;Lm&#39;</span><span class="p">,</span> <span class="s1">&#39;Bmirr&#39;</span><span class="p">,</span> <span class="s1">&#39;PA&#39;</span><span class="p">,</span> <span class="s1">&#39;rGSM&#39;</span><span class="p">,</span> <span class="s1">&#39;latGSM&#39;</span><span class="p">,</span> <span class="s1">&#39;lonGSM&#39;</span><span class="p">],</span>
-        <span class="s1">&#39;RAMSCB&#39;</span><span class="p">:[</span><span class="s1">&#39;Year&#39;</span><span class="p">,</span><span class="s1">&#39;DOY&#39;</span><span class="p">,</span><span class="s1">&#39;Hr&#39;</span><span class="p">,</span> <span class="s1">&#39;Dst&#39;</span><span class="p">,</span> <span class="s1">&#39;Pdyn&#39;</span><span class="p">,</span> <span class="s1">&#39;ByIMF&#39;</span><span class="p">,</span> <span class="s1">&#39;BzIMF&#39;</span><span class="p">,</span>
-                  <span class="s1">&#39;PA&#39;</span><span class="p">,</span><span class="s1">&#39;SMx&#39;</span><span class="p">,</span> <span class="s1">&#39;SMy&#39;</span><span class="p">,</span> <span class="s1">&#39;SMz&#39;</span><span class="p">],</span>
+        <span class="s1">'OPDYN'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'Year'</span><span class="p">,</span> <span class="s1">'DOY'</span><span class="p">,</span> <span class="s1">'Hr'</span><span class="p">,</span> <span class="s1">'Dst'</span><span class="p">,</span> <span class="s1">'dens'</span><span class="p">,</span> <span class="s1">'velo'</span><span class="p">,</span> <span class="s1">'BzIMF'</span><span class="p">,</span>
+                  <span class="s1">'Lm'</span><span class="p">,</span> <span class="s1">'Bmirr'</span><span class="p">,</span> <span class="s1">'PA'</span><span class="p">,</span> <span class="s1">'rGSM'</span><span class="p">,</span> <span class="s1">'latGSM'</span><span class="p">,</span> <span class="s1">'lonGSM'</span><span class="p">],</span>
+        <span class="s1">'OPQUIET'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'Year'</span><span class="p">,</span> <span class="s1">'DOY'</span><span class="p">,</span> <span class="s1">'Hr'</span><span class="p">,</span> <span class="s1">'Dst'</span><span class="p">,</span> <span class="s1">'dens'</span><span class="p">,</span> <span class="s1">'velo'</span><span class="p">,</span><span class="s1">'BzIMF'</span><span class="p">,</span>
+                    <span class="s1">'Lm'</span><span class="p">,</span> <span class="s1">'Bmirr'</span><span class="p">,</span> <span class="s1">'PA'</span><span class="p">,</span> <span class="s1">'rGSM'</span><span class="p">,</span> <span class="s1">'latGSM'</span><span class="p">,</span> <span class="s1">'lonGSM'</span><span class="p">],</span>
+        <span class="s1">'T01QUIET'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'Year'</span><span class="p">,</span> <span class="s1">'DOY'</span><span class="p">,</span> <span class="s1">'Hr'</span><span class="p">,</span> <span class="s1">'Dst'</span><span class="p">,</span> <span class="s1">'Pdyn'</span><span class="p">,</span> <span class="s1">'ByIMF'</span><span class="p">,</span> <span class="s1">'BzIMF'</span><span class="p">,</span>
+                     <span class="s1">'G1'</span><span class="p">,</span> <span class="s1">'G2'</span><span class="p">,</span><span class="s1">'Lm'</span><span class="p">,</span> <span class="s1">'Bmirr'</span><span class="p">,</span> <span class="s1">'PA'</span><span class="p">,</span> <span class="s1">'rGSM'</span><span class="p">,</span>
+                     <span class="s1">'latGSM'</span><span class="p">,</span> <span class="s1">'lonGSM'</span><span class="p">],</span>
+        <span class="s1">'T01STORM'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'Year'</span><span class="p">,</span> <span class="s1">'DOY'</span><span class="p">,</span> <span class="s1">'Hr'</span><span class="p">,</span> <span class="s1">'Dst'</span><span class="p">,</span> <span class="s1">'Pdyn'</span><span class="p">,</span> <span class="s1">'ByIMF'</span><span class="p">,</span> <span class="s1">'BzIMF'</span><span class="p">,</span>
+                     <span class="s1">'G2'</span><span class="p">,</span> <span class="s1">'G3'</span><span class="p">,</span> <span class="s1">'Lm'</span><span class="p">,</span> <span class="s1">'Bmirr'</span><span class="p">,</span> <span class="s1">'PA'</span><span class="p">,</span> <span class="s1">'rGSM'</span><span class="p">,</span>
+                     <span class="s1">'latGSM'</span><span class="p">,</span> <span class="s1">'lonGSM'</span><span class="p">],</span>
+        <span class="s1">'T05'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'Year'</span><span class="p">,</span> <span class="s1">'DOY'</span><span class="p">,</span> <span class="s1">'Hr'</span><span class="p">,</span> <span class="s1">'Dst'</span><span class="p">,</span> <span class="s1">'Pdyn'</span><span class="p">,</span> <span class="s1">'ByIMF'</span><span class="p">,</span><span class="s1">'BzIMF'</span><span class="p">,</span>
+                <span class="s1">'W1'</span><span class="p">,</span><span class="s1">'W2'</span><span class="p">,</span><span class="s1">'W3'</span><span class="p">,</span><span class="s1">'W4'</span><span class="p">,</span><span class="s1">'W5'</span><span class="p">,</span><span class="s1">'W6'</span><span class="p">,</span>
+                <span class="s1">'Lm'</span><span class="p">,</span> <span class="s1">'Bmirr'</span><span class="p">,</span> <span class="s1">'PA'</span><span class="p">,</span> <span class="s1">'rGSM'</span><span class="p">,</span> <span class="s1">'latGSM'</span><span class="p">,</span> <span class="s1">'lonGSM'</span><span class="p">],</span>
+        <span class="s1">'T89'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'Year'</span><span class="p">,</span> <span class="s1">'DOY'</span><span class="p">,</span> <span class="s1">'Hr'</span><span class="p">,</span> <span class="s1">'Kp'</span><span class="p">,</span> <span class="s1">'Pdyn'</span><span class="p">,</span> <span class="s1">'ByIMF'</span><span class="p">,</span><span class="s1">'BzIMF'</span><span class="p">,</span>
+                <span class="s1">'Lm'</span><span class="p">,</span> <span class="s1">'Bmirr'</span><span class="p">,</span> <span class="s1">'PA'</span><span class="p">,</span> <span class="s1">'rGSM'</span><span class="p">,</span> <span class="s1">'latGSM'</span><span class="p">,</span> <span class="s1">'lonGSM'</span><span class="p">],</span>
+        <span class="s1">'T96'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'Year'</span><span class="p">,</span> <span class="s1">'DOY'</span><span class="p">,</span> <span class="s1">'Hr'</span><span class="p">,</span> <span class="s1">'Dst'</span><span class="p">,</span> <span class="s1">'Pdyn'</span><span class="p">,</span> <span class="s1">'ByIMF'</span><span class="p">,</span><span class="s1">'BzIMF'</span><span class="p">,</span>
+                <span class="s1">'Lm'</span><span class="p">,</span> <span class="s1">'Bmirr'</span><span class="p">,</span> <span class="s1">'PA'</span><span class="p">,</span> <span class="s1">'rGSM'</span><span class="p">,</span> <span class="s1">'latGSM'</span><span class="p">,</span> <span class="s1">'lonGSM'</span><span class="p">],</span>
+        <span class="s1">'RAMSCB'</span><span class="p">:[</span><span class="s1">'Year'</span><span class="p">,</span><span class="s1">'DOY'</span><span class="p">,</span><span class="s1">'Hr'</span><span class="p">,</span> <span class="s1">'Dst'</span><span class="p">,</span> <span class="s1">'Pdyn'</span><span class="p">,</span> <span class="s1">'ByIMF'</span><span class="p">,</span> <span class="s1">'BzIMF'</span><span class="p">,</span>
+                  <span class="s1">'PA'</span><span class="p">,</span><span class="s1">'SMx'</span><span class="p">,</span> <span class="s1">'SMy'</span><span class="p">,</span> <span class="s1">'SMz'</span><span class="p">],</span>
          <span class="p">}</span>
 
     <span class="n">lmax_keylists</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s1">&#39;OPDYN&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Year&#39;</span><span class="p">,</span> <span class="s1">&#39;DOY&#39;</span><span class="p">,</span> <span class="s1">&#39;Hr&#39;</span><span class="p">,</span> <span class="s1">&#39;Dst&#39;</span><span class="p">,</span> <span class="s1">&#39;dens&#39;</span><span class="p">,</span> <span class="s1">&#39;velo&#39;</span><span class="p">,</span> <span class="s1">&#39;BzIMF&#39;</span><span class="p">,</span> <span class="s1">&#39;PA&#39;</span><span class="p">],</span>
-        <span class="s1">&#39;OPQUIET&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Year&#39;</span><span class="p">,</span> <span class="s1">&#39;DOY&#39;</span><span class="p">,</span> <span class="s1">&#39;Hr&#39;</span><span class="p">,</span> <span class="s1">&#39;Dst&#39;</span><span class="p">,</span> <span class="s1">&#39;dens&#39;</span><span class="p">,</span> <span class="s1">&#39;velo&#39;</span><span class="p">,</span> <span class="s1">&#39;BzIMF&#39;</span><span class="p">,</span><span class="s1">&#39;PA&#39;</span><span class="p">],</span>
-        <span class="s1">&#39;T01QUIET&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Year&#39;</span><span class="p">,</span> <span class="s1">&#39;DOY&#39;</span><span class="p">,</span> <span class="s1">&#39;Hr&#39;</span><span class="p">,</span> <span class="s1">&#39;Dst&#39;</span><span class="p">,</span> <span class="s1">&#39;Pdyn&#39;</span><span class="p">,</span> <span class="s1">&#39;ByIMF&#39;</span><span class="p">,</span> <span class="s1">&#39;BzIMF&#39;</span><span class="p">,</span>
-                     <span class="s1">&#39;G1&#39;</span><span class="p">,</span><span class="s1">&#39;G2&#39;</span><span class="p">,</span><span class="s1">&#39;PA&#39;</span><span class="p">],</span>
-        <span class="s1">&#39;T01STORM&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Year&#39;</span><span class="p">,</span> <span class="s1">&#39;DOY&#39;</span><span class="p">,</span> <span class="s1">&#39;Hr&#39;</span><span class="p">,</span> <span class="s1">&#39;Dst&#39;</span><span class="p">,</span> <span class="s1">&#39;Pdyn&#39;</span><span class="p">,</span> <span class="s1">&#39;ByIMF&#39;</span><span class="p">,</span> <span class="s1">&#39;BzIMF&#39;</span><span class="p">,</span>
-                     <span class="s1">&#39;G2&#39;</span><span class="p">,</span><span class="s1">&#39;G3&#39;</span><span class="p">,</span><span class="s1">&#39;PA&#39;</span><span class="p">],</span>
-        <span class="s1">&#39;T05&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Year&#39;</span><span class="p">,</span> <span class="s1">&#39;DOY&#39;</span><span class="p">,</span> <span class="s1">&#39;Hr&#39;</span><span class="p">,</span> <span class="s1">&#39;Dst&#39;</span><span class="p">,</span> <span class="s1">&#39;Pdyn&#39;</span><span class="p">,</span> <span class="s1">&#39;ByIMF&#39;</span><span class="p">,</span> <span class="s1">&#39;BzIMF&#39;</span><span class="p">,</span> 
-                <span class="s1">&#39;W1&#39;</span><span class="p">,</span><span class="s1">&#39;W2&#39;</span><span class="p">,</span><span class="s1">&#39;W3&#39;</span><span class="p">,</span><span class="s1">&#39;W4&#39;</span><span class="p">,</span><span class="s1">&#39;W5&#39;</span><span class="p">,</span><span class="s1">&#39;W6&#39;</span><span class="p">,</span><span class="s1">&#39;PA&#39;</span><span class="p">],</span>
-        <span class="s1">&#39;T89&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Year&#39;</span><span class="p">,</span> <span class="s1">&#39;DOY&#39;</span><span class="p">,</span> <span class="s1">&#39;Hr&#39;</span><span class="p">,</span> <span class="s1">&#39;Kp&#39;</span><span class="p">,</span> <span class="s1">&#39;Pdyn&#39;</span><span class="p">,</span> <span class="s1">&#39;ByIMF&#39;</span><span class="p">,</span> <span class="s1">&#39;BzIMF&#39;</span><span class="p">,</span> <span class="s1">&#39;PA&#39;</span><span class="p">],</span>
-        <span class="s1">&#39;T96&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;Year&#39;</span><span class="p">,</span> <span class="s1">&#39;DOY&#39;</span><span class="p">,</span> <span class="s1">&#39;Hr&#39;</span><span class="p">,</span> <span class="s1">&#39;Dst&#39;</span><span class="p">,</span> <span class="s1">&#39;Pdyn&#39;</span><span class="p">,</span> <span class="s1">&#39;ByIMF&#39;</span><span class="p">,</span> <span class="s1">&#39;BzIMF&#39;</span><span class="p">,</span> <span class="s1">&#39;PA&#39;</span><span class="p">],</span>
+        <span class="s1">'OPDYN'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'Year'</span><span class="p">,</span> <span class="s1">'DOY'</span><span class="p">,</span> <span class="s1">'Hr'</span><span class="p">,</span> <span class="s1">'Dst'</span><span class="p">,</span> <span class="s1">'dens'</span><span class="p">,</span> <span class="s1">'velo'</span><span class="p">,</span> <span class="s1">'BzIMF'</span><span class="p">,</span> <span class="s1">'PA'</span><span class="p">],</span>
+        <span class="s1">'OPQUIET'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'Year'</span><span class="p">,</span> <span class="s1">'DOY'</span><span class="p">,</span> <span class="s1">'Hr'</span><span class="p">,</span> <span class="s1">'Dst'</span><span class="p">,</span> <span class="s1">'dens'</span><span class="p">,</span> <span class="s1">'velo'</span><span class="p">,</span> <span class="s1">'BzIMF'</span><span class="p">,</span><span class="s1">'PA'</span><span class="p">],</span>
+        <span class="s1">'T01QUIET'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'Year'</span><span class="p">,</span> <span class="s1">'DOY'</span><span class="p">,</span> <span class="s1">'Hr'</span><span class="p">,</span> <span class="s1">'Dst'</span><span class="p">,</span> <span class="s1">'Pdyn'</span><span class="p">,</span> <span class="s1">'ByIMF'</span><span class="p">,</span> <span class="s1">'BzIMF'</span><span class="p">,</span>
+                     <span class="s1">'G1'</span><span class="p">,</span><span class="s1">'G2'</span><span class="p">,</span><span class="s1">'PA'</span><span class="p">],</span>
+        <span class="s1">'T01STORM'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'Year'</span><span class="p">,</span> <span class="s1">'DOY'</span><span class="p">,</span> <span class="s1">'Hr'</span><span class="p">,</span> <span class="s1">'Dst'</span><span class="p">,</span> <span class="s1">'Pdyn'</span><span class="p">,</span> <span class="s1">'ByIMF'</span><span class="p">,</span> <span class="s1">'BzIMF'</span><span class="p">,</span>
+                     <span class="s1">'G2'</span><span class="p">,</span><span class="s1">'G3'</span><span class="p">,</span><span class="s1">'PA'</span><span class="p">],</span>
+        <span class="s1">'T05'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'Year'</span><span class="p">,</span> <span class="s1">'DOY'</span><span class="p">,</span> <span class="s1">'Hr'</span><span class="p">,</span> <span class="s1">'Dst'</span><span class="p">,</span> <span class="s1">'Pdyn'</span><span class="p">,</span> <span class="s1">'ByIMF'</span><span class="p">,</span> <span class="s1">'BzIMF'</span><span class="p">,</span> 
+                <span class="s1">'W1'</span><span class="p">,</span><span class="s1">'W2'</span><span class="p">,</span><span class="s1">'W3'</span><span class="p">,</span><span class="s1">'W4'</span><span class="p">,</span><span class="s1">'W5'</span><span class="p">,</span><span class="s1">'W6'</span><span class="p">,</span><span class="s1">'PA'</span><span class="p">],</span>
+        <span class="s1">'T89'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'Year'</span><span class="p">,</span> <span class="s1">'DOY'</span><span class="p">,</span> <span class="s1">'Hr'</span><span class="p">,</span> <span class="s1">'Kp'</span><span class="p">,</span> <span class="s1">'Pdyn'</span><span class="p">,</span> <span class="s1">'ByIMF'</span><span class="p">,</span> <span class="s1">'BzIMF'</span><span class="p">,</span> <span class="s1">'PA'</span><span class="p">],</span>
+        <span class="s1">'T96'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'Year'</span><span class="p">,</span> <span class="s1">'DOY'</span><span class="p">,</span> <span class="s1">'Hr'</span><span class="p">,</span> <span class="s1">'Dst'</span><span class="p">,</span> <span class="s1">'Pdyn'</span><span class="p">,</span> <span class="s1">'ByIMF'</span><span class="p">,</span> <span class="s1">'BzIMF'</span><span class="p">,</span> <span class="s1">'PA'</span><span class="p">],</span>
                  <span class="p">}</span>
 
     <span class="n">ls</span> <span class="o">=</span> <span class="n">dm</span><span class="o">.</span><span class="n">SpaceData</span><span class="p">()</span>
@@ -129,18 +129,18 @@
 
     <span class="c1"># make sure that if we futz with Gs/Ws we need to not modify the inputs</span>
     <span class="n">inputdict</span> <span class="o">=</span> <span class="n">indict</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-    <span class="k">if</span> <span class="s1">&#39;G&#39;</span> <span class="ow">in</span> <span class="n">inputdict</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s1">'G'</span> <span class="ow">in</span> <span class="n">inputdict</span><span class="p">:</span>
         <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
-            <span class="n">dum</span> <span class="o">=</span> <span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;G&#39;</span><span class="p">][</span><span class="o">...</span><span class="p">,</span> <span class="n">x</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">dum</span> <span class="o">=</span> <span class="n">inputdict</span><span class="p">[</span><span class="s1">'G'</span><span class="p">][</span><span class="o">...</span><span class="p">,</span> <span class="n">x</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
             <span class="k">if</span> <span class="n">dum</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="n">dum</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">dum</span><span class="p">])</span>
-            <span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;G</span><span class="si">{0}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">x</span><span class="p">)]</span> <span class="o">=</span> <span class="n">dum</span>
-        <span class="k">del</span> <span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;G&#39;</span><span class="p">]</span>
-    <span class="k">if</span> <span class="s1">&#39;W&#39;</span> <span class="ow">in</span> <span class="n">inputdict</span><span class="p">:</span>
+            <span class="n">inputdict</span><span class="p">[</span><span class="s1">'G</span><span class="si">{0}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">x</span><span class="p">)]</span> <span class="o">=</span> <span class="n">dum</span>
+        <span class="k">del</span> <span class="n">inputdict</span><span class="p">[</span><span class="s1">'G'</span><span class="p">]</span>
+    <span class="k">if</span> <span class="s1">'W'</span> <span class="ow">in</span> <span class="n">inputdict</span><span class="p">:</span>
         <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">):</span>
-            <span class="n">dum</span> <span class="o">=</span> <span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;W&#39;</span><span class="p">][</span><span class="o">...</span><span class="p">,</span> <span class="n">x</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">dum</span> <span class="o">=</span> <span class="n">inputdict</span><span class="p">[</span><span class="s1">'W'</span><span class="p">][</span><span class="o">...</span><span class="p">,</span> <span class="n">x</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
             <span class="k">if</span> <span class="n">dum</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="n">dum</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">dum</span><span class="p">])</span>
-            <span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;W</span><span class="si">{0}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">x</span><span class="p">)]</span> <span class="o">=</span> <span class="n">dum</span>
-        <span class="k">del</span> <span class="n">inputdict</span><span class="p">[</span><span class="s1">&#39;W&#39;</span><span class="p">]</span>
+            <span class="n">inputdict</span><span class="p">[</span><span class="s1">'W</span><span class="si">{0}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">x</span><span class="p">)]</span> <span class="o">=</span> <span class="n">dum</span>
+        <span class="k">del</span> <span class="n">inputdict</span><span class="p">[</span><span class="s1">'W'</span><span class="p">]</span>
 
     <span class="n">parlist</span> <span class="o">=</span> <span class="n">lstar_keylists</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">lmax</span> <span class="k">else</span> <span class="n">lmax_keylists</span>
     <span class="k">for</span> <span class="n">modname</span> <span class="ow">in</span> <span class="n">extmag</span><span class="p">:</span>
@@ -158,21 +158,21 @@
         <span class="c1"># This can/should be done as a single matrix op. Need to check the dimensionality and how it all broadcasts...</span>
         <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">atleast_2d</span><span class="p">(</span><span class="n">params</span><span class="p">)):</span> 
             <span class="c1"># This is the actual neural network calculation</span>
-            <span class="n">inlayer</span> <span class="o">=</span> <span class="p">(</span><span class="n">net</span><span class="p">[</span><span class="s1">&#39;inweights&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="o">*</span><span class="n">row</span> <span class="o">+</span> <span class="n">net</span><span class="p">[</span><span class="s1">&#39;inbias&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
-            <span class="n">hidden</span> <span class="o">=</span> <span class="mf">1.0</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">net</span><span class="p">[</span><span class="s1">&#39;ihbias&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">T</span> <span class="o">+</span> <span class="p">(</span><span class="n">inlayer</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="n">net</span><span class="p">[</span><span class="s1">&#39;ihweights&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))))</span>
-            <span class="k">if</span> <span class="n">net</span><span class="p">[</span><span class="s1">&#39;two_layers&#39;</span><span class="p">]:</span>
+            <span class="n">inlayer</span> <span class="o">=</span> <span class="p">(</span><span class="n">net</span><span class="p">[</span><span class="s1">'inweights'</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="o">*</span><span class="n">row</span> <span class="o">+</span> <span class="n">net</span><span class="p">[</span><span class="s1">'inbias'</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+            <span class="n">hidden</span> <span class="o">=</span> <span class="mf">1.0</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">net</span><span class="p">[</span><span class="s1">'ihbias'</span><span class="p">]</span><span class="o">.</span><span class="n">T</span> <span class="o">+</span> <span class="p">(</span><span class="n">inlayer</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="n">net</span><span class="p">[</span><span class="s1">'ihweights'</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))))</span>
+            <span class="k">if</span> <span class="n">net</span><span class="p">[</span><span class="s1">'two_layers'</span><span class="p">]:</span>
                 <span class="c1"># If we have two hidden layers, we need to include them both</span>
-                <span class="n">hidden</span> <span class="o">=</span> <span class="mf">1.0</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">net</span><span class="p">[</span><span class="s1">&#39;hhbias&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">T</span> <span class="o">+</span> <span class="p">(</span><span class="n">hidden</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span><span class="o">*</span><span class="n">net</span><span class="p">[</span><span class="s1">&#39;hhweights&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))))</span>
-            <span class="n">output</span> <span class="o">=</span> <span class="mf">1.0</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">net</span><span class="p">[</span><span class="s1">&#39;hobias&#39;</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">hidden</span><span class="o">*</span><span class="n">net</span><span class="p">[</span><span class="s1">&#39;howeights&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())))</span>
+                <span class="n">hidden</span> <span class="o">=</span> <span class="mf">1.0</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">net</span><span class="p">[</span><span class="s1">'hhbias'</span><span class="p">]</span><span class="o">.</span><span class="n">T</span> <span class="o">+</span> <span class="p">(</span><span class="n">hidden</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span><span class="o">*</span><span class="n">net</span><span class="p">[</span><span class="s1">'hhweights'</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))))</span>
+            <span class="n">output</span> <span class="o">=</span> <span class="mf">1.0</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">net</span><span class="p">[</span><span class="s1">'hobias'</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">hidden</span><span class="o">*</span><span class="n">net</span><span class="p">[</span><span class="s1">'howeights'</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())))</span>
     
             <span class="c1"># apply linear output function to get L*, ls[modname] is known 1D</span>
-            <span class="n">ls</span><span class="p">[</span><span class="n">modname</span><span class="p">][</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">net</span><span class="p">[</span><span class="s1">&#39;outweight&#39;</span><span class="p">]</span><span class="o">*</span><span class="n">output</span> <span class="o">+</span> <span class="n">net</span><span class="p">[</span><span class="s1">&#39;outbias&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+            <span class="n">ls</span><span class="p">[</span><span class="n">modname</span><span class="p">][</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">net</span><span class="p">[</span><span class="s1">'outweight'</span><span class="p">]</span><span class="o">*</span><span class="n">output</span> <span class="o">+</span> <span class="n">net</span><span class="p">[</span><span class="s1">'outbias'</span><span class="p">])</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
 
     <span class="k">return</span> <span class="n">ls</span>
 
 
-<span class="k">def</span> <span class="nf">_get_model</span><span class="p">(</span><span class="n">modelstr</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">lmax</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;Find and load coefficient set defining neural network model</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_get_model</span><span class="p">(</span><span class="n">modelstr</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">lmax</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''Find and load coefficient set defining neural network model</span>
 
 <span class="sd">    Other Parameters</span>
 <span class="sd">    ================</span>
@@ -184,33 +184,33 @@
 <span class="sd">        If True, load the coefficient set for the LANLmax network. Otherwise, load</span>
 <span class="sd">        the coefficient set for the LANLstar network. Note that RAMSCB is not defined</span>
 <span class="sd">        if this is set to True.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
     <span class="n">name</span> <span class="o">=</span> <span class="n">modelstr</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
-    <span class="n">optl</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;OPDYN&#39;</span><span class="p">:</span> <span class="s1">&#39;LANLstar_OPDyn.txt&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;OPQUIET&#39;</span><span class="p">:</span> <span class="s1">&#39;LANLstar_OPQuiet.txt&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;T01QUIET&#39;</span><span class="p">:</span> <span class="s1">&#39;LANLstar_T01QUIET.txt&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;T01STORM&#39;</span><span class="p">:</span> <span class="s1">&#39;LANLstar_T01STORM.txt&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;T05&#39;</span><span class="p">:</span> <span class="s1">&#39;LANLstar_T05.txt&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;T89&#39;</span><span class="p">:</span> <span class="s1">&#39;LANLstar_T89.txt&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;T96&#39;</span><span class="p">:</span> <span class="s1">&#39;LANLstar_T96.txt&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;RAMSCB&#39;</span><span class="p">:</span> <span class="s1">&#39;LANLstar_RAMSCB.txt&#39;</span>
+    <span class="n">optl</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'OPDYN'</span><span class="p">:</span> <span class="s1">'LANLstar_OPDyn.txt'</span><span class="p">,</span>
+            <span class="s1">'OPQUIET'</span><span class="p">:</span> <span class="s1">'LANLstar_OPQuiet.txt'</span><span class="p">,</span>
+            <span class="s1">'T01QUIET'</span><span class="p">:</span> <span class="s1">'LANLstar_T01QUIET.txt'</span><span class="p">,</span>
+            <span class="s1">'T01STORM'</span><span class="p">:</span> <span class="s1">'LANLstar_T01STORM.txt'</span><span class="p">,</span>
+            <span class="s1">'T05'</span><span class="p">:</span> <span class="s1">'LANLstar_T05.txt'</span><span class="p">,</span>
+            <span class="s1">'T89'</span><span class="p">:</span> <span class="s1">'LANLstar_T89.txt'</span><span class="p">,</span>
+            <span class="s1">'T96'</span><span class="p">:</span> <span class="s1">'LANLstar_T96.txt'</span><span class="p">,</span>
+            <span class="s1">'RAMSCB'</span><span class="p">:</span> <span class="s1">'LANLstar_RAMSCB.txt'</span>
             <span class="p">}</span>
-    <span class="n">optm</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;OPDYN&#39;</span><span class="p">:</span> <span class="s1">&#39;Lmax_OPDyn.txt&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;OPQUIET&#39;</span><span class="p">:</span> <span class="s1">&#39;Lmax_OPQuiet.txt&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;T01QUIET&#39;</span><span class="p">:</span> <span class="s1">&#39;Lmax_T01QUIET.txt&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;T01STORM&#39;</span><span class="p">:</span> <span class="s1">&#39;Lmax_T01STORM.txt&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;T05&#39;</span><span class="p">:</span> <span class="s1">&#39;Lmax_T05.txt&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;T89&#39;</span><span class="p">:</span> <span class="s1">&#39;Lmax_T89.txt&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;T96&#39;</span><span class="p">:</span> <span class="s1">&#39;Lmax_T96.txt&#39;</span><span class="p">,</span>
+    <span class="n">optm</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'OPDYN'</span><span class="p">:</span> <span class="s1">'Lmax_OPDyn.txt'</span><span class="p">,</span>
+            <span class="s1">'OPQUIET'</span><span class="p">:</span> <span class="s1">'Lmax_OPQuiet.txt'</span><span class="p">,</span>
+            <span class="s1">'T01QUIET'</span><span class="p">:</span> <span class="s1">'Lmax_T01QUIET.txt'</span><span class="p">,</span>
+            <span class="s1">'T01STORM'</span><span class="p">:</span> <span class="s1">'Lmax_T01STORM.txt'</span><span class="p">,</span>
+            <span class="s1">'T05'</span><span class="p">:</span> <span class="s1">'Lmax_T05.txt'</span><span class="p">,</span>
+            <span class="s1">'T89'</span><span class="p">:</span> <span class="s1">'Lmax_T89.txt'</span><span class="p">,</span>
+            <span class="s1">'T96'</span><span class="p">:</span> <span class="s1">'Lmax_T96.txt'</span><span class="p">,</span>
             <span class="p">}</span>
     <span class="n">optdict</span> <span class="o">=</span> <span class="n">optl</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">lmax</span> <span class="k">else</span> <span class="n">optm</span>
     <span class="n">model</span> <span class="o">=</span> <span class="n">dm</span><span class="o">.</span><span class="n">readJSONheadedASCII</span><span class="p">(</span><span class="n">_get_net_path</span><span class="p">(</span><span class="n">optdict</span><span class="p">[</span><span class="n">name</span><span class="p">]))</span>
-    <span class="n">model</span><span class="p">[</span><span class="s1">&#39;ihbias&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="p">[</span><span class="s1">&#39;ihbias&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>
-    <span class="n">model</span><span class="p">[</span><span class="s1">&#39;hobias&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="p">[</span><span class="s1">&#39;hobias&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>
-    <span class="n">model</span><span class="p">[</span><span class="s1">&#39;hhweights&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="p">[</span><span class="s1">&#39;hhweights&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>
-    <span class="n">model</span><span class="p">[</span><span class="s1">&#39;howeights&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="p">[</span><span class="s1">&#39;howeights&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>
-    <span class="n">model</span><span class="p">[</span><span class="s1">&#39;two_layers&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="p">[</span><span class="s1">&#39;two_layers&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
-    <span class="n">model</span><span class="p">[</span><span class="s1">&#39;two_layers&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span> <span class="k">if</span> <span class="p">(</span><span class="n">model</span><span class="p">[</span><span class="s1">&#39;two_layers&#39;</span><span class="p">]</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="s1">&#39;True&#39;</span><span class="p">])</span> <span class="k">else</span> <span class="kc">False</span>
+    <span class="n">model</span><span class="p">[</span><span class="s1">'ihbias'</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="p">[</span><span class="s1">'ihbias'</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>
+    <span class="n">model</span><span class="p">[</span><span class="s1">'hobias'</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="p">[</span><span class="s1">'hobias'</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>
+    <span class="n">model</span><span class="p">[</span><span class="s1">'hhweights'</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="p">[</span><span class="s1">'hhweights'</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>
+    <span class="n">model</span><span class="p">[</span><span class="s1">'howeights'</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="p">[</span><span class="s1">'howeights'</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>
+    <span class="n">model</span><span class="p">[</span><span class="s1">'two_layers'</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="p">[</span><span class="s1">'two_layers'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">model</span><span class="p">[</span><span class="s1">'two_layers'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span> <span class="k">if</span> <span class="p">(</span><span class="n">model</span><span class="p">[</span><span class="s1">'two_layers'</span><span class="p">]</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="s1">'True'</span><span class="p">])</span> <span class="k">else</span> <span class="kc">False</span>
 
     <span class="k">return</span> <span class="n">model</span>
 
@@ -218,8 +218,8 @@
 <span class="c1"># ------------------------------------------------</span>
 <div class="viewcode-block" id="LANLstar">
 <a class="viewcode-back" href="../../autosummary/spacepy.LANLstar.html#spacepy.LANLstar.LANLstar">[docs]</a>
-<span class="k">def</span> <span class="nf">LANLstar</span><span class="p">(</span><span class="n">inputdict</span><span class="p">,</span> <span class="n">extMag</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">LANLstar</span><span class="p">(</span><span class="n">inputdict</span><span class="p">,</span> <span class="n">extMag</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Calculate Lstar</span>
 
 <span class="sd">    Based on the L* artificial neural network (ANN) trained from </span>
@@ -229,42 +229,42 @@
 <span class="sd">    ==========</span>
 <span class="sd">    extMag : list of string(s)</span>
 <span class="sd">        containing one or more of the following external magnetic field models: </span>
-<span class="sd">        &#39;OPDYN&#39;, &#39;OPQUIET&#39;, &#39;T89&#39;, &#39;T96&#39;, &#39;T01QUIET&#39;, &#39;T01STORM&#39;, &#39;T05&#39;</span>
+<span class="sd">        'OPDYN', 'OPQUIET', 'T89', 'T96', 'T01QUIET', 'T01STORM', 'T05'</span>
 <span class="sd">    </span>
 <span class="sd">    inputdict : dictionary</span>
 <span class="sd">        containing the following keys, each entry is a list or array. Note the keys for the above models are different.</span>
 
 <span class="sd">        -- For OPDYN:  </span>
-<span class="sd">          [&#39;Year&#39;, &#39;DOY&#39;, &#39;Hr&#39;, &#39;Dst&#39;, &#39;dens&#39;, &#39;velo&#39;, &#39;BzIMF&#39;, </span>
-<span class="sd">          &#39;Lm&#39;, &#39;Bmirr&#39;, &#39;PA&#39;, &#39;rGSM&#39;, &#39;latGSM&#39;, &#39;lonGSM&#39;]</span>
+<span class="sd">          ['Year', 'DOY', 'Hr', 'Dst', 'dens', 'velo', 'BzIMF', </span>
+<span class="sd">          'Lm', 'Bmirr', 'PA', 'rGSM', 'latGSM', 'lonGSM']</span>
 
 <span class="sd">        -- For OPQUIET:</span>
-<span class="sd">          [&#39;Year&#39;, &#39;DOY&#39;, &#39;Hr&#39;, &#39;Dst&#39;, &#39;dens&#39;, &#39;velo&#39;, &#39;BzIMF&#39;, </span>
-<span class="sd">          &#39;Lm&#39;, &#39;Bmirr&#39;, &#39;PA&#39;, &#39;rGSM&#39;, &#39;latGSM&#39;, &#39;lonGSM&#39;]       </span>
+<span class="sd">          ['Year', 'DOY', 'Hr', 'Dst', 'dens', 'velo', 'BzIMF', </span>
+<span class="sd">          'Lm', 'Bmirr', 'PA', 'rGSM', 'latGSM', 'lonGSM']       </span>
 <span class="sd">        </span>
 <span class="sd">        -- For T89:</span>
-<span class="sd">          [&#39;Year&#39;, &#39;DOY&#39;, &#39;Hr&#39;, &#39;Kp&#39;, &#39;Pdyn&#39;, &#39;ByIMF&#39;, &#39;BzIMF&#39;, </span>
-<span class="sd">          &#39;Lm&#39;, &#39;Bmirr&#39;, &#39;PA&#39;, &#39;rGSM&#39;, &#39;latGSM&#39;, &#39;lonGSM&#39;]       </span>
+<span class="sd">          ['Year', 'DOY', 'Hr', 'Kp', 'Pdyn', 'ByIMF', 'BzIMF', </span>
+<span class="sd">          'Lm', 'Bmirr', 'PA', 'rGSM', 'latGSM', 'lonGSM']       </span>
 <span class="sd">       </span>
 <span class="sd">        -- For T96:</span>
-<span class="sd">          [&#39;Year&#39;, &#39;DOY&#39;, &#39;Hr&#39;, &#39;Dst&#39;, &#39;Pdyn&#39;, &#39;ByIMF&#39;, &#39;BzIMF&#39;, </span>
-<span class="sd">          &#39;Lm&#39;, &#39;Bmirr&#39;, &#39;PA&#39;, &#39;rGSM&#39;, &#39;latGSM&#39;, &#39;lonGSM&#39;]</span>
+<span class="sd">          ['Year', 'DOY', 'Hr', 'Dst', 'Pdyn', 'ByIMF', 'BzIMF', </span>
+<span class="sd">          'Lm', 'Bmirr', 'PA', 'rGSM', 'latGSM', 'lonGSM']</span>
 <span class="sd">       </span>
 <span class="sd">        -- For T01QUIET:</span>
-<span class="sd">          [&#39;Year&#39;, &#39;DOY&#39;, &#39;Hr&#39;, &#39;Dst&#39;, &#39;Pdyn&#39;, &#39;ByIMF&#39;, &#39;BzIMF&#39;, &#39;G1&#39;, &#39;G2&#39;, </span>
-<span class="sd">          &#39;Lm&#39;, &#39;Bmirr&#39;, &#39;PA&#39;, &#39;rGSM&#39;, &#39;latGSM&#39;, &#39;lonGSM&#39;]</span>
+<span class="sd">          ['Year', 'DOY', 'Hr', 'Dst', 'Pdyn', 'ByIMF', 'BzIMF', 'G1', 'G2', </span>
+<span class="sd">          'Lm', 'Bmirr', 'PA', 'rGSM', 'latGSM', 'lonGSM']</span>
 
 <span class="sd">        -- For T01STORM:</span>
-<span class="sd">          [&#39;Year&#39;, &#39;DOY&#39;, &#39;Hr&#39;, &#39;Dst&#39;, &#39;Pdyn&#39;, &#39;ByIMF&#39;, &#39;BzIMF&#39;, &#39;G2&#39;, &#39;G3&#39;, </span>
-<span class="sd">          &#39;Lm&#39;, &#39;Bmirr&#39;, &#39;PA&#39;, &#39;rGSM&#39;, &#39;latGSM&#39;, &#39;lonGSM&#39;]</span>
+<span class="sd">          ['Year', 'DOY', 'Hr', 'Dst', 'Pdyn', 'ByIMF', 'BzIMF', 'G2', 'G3', </span>
+<span class="sd">          'Lm', 'Bmirr', 'PA', 'rGSM', 'latGSM', 'lonGSM']</span>
 
 <span class="sd">        -- For T05:</span>
-<span class="sd">          [&#39;Year&#39;, &#39;DOY&#39;, &#39;Hr&#39;, &#39;Dst&#39;, &#39;Pdyn&#39;, &#39;ByIMF&#39;, &#39;BzIMF&#39;, &#39;W1&#39;,&#39;W2&#39;,&#39;W3&#39;,&#39;W4&#39;,&#39;W5&#39;,&#39;W6&#39;,</span>
-<span class="sd">          &#39;Lm&#39;, &#39;Bmirr&#39;, &#39;PA&#39;, &#39;rGSM&#39;, &#39;latGSM&#39;, &#39;lonGSM&#39;]</span>
+<span class="sd">          ['Year', 'DOY', 'Hr', 'Dst', 'Pdyn', 'ByIMF', 'BzIMF', 'W1','W2','W3','W4','W5','W6',</span>
+<span class="sd">          'Lm', 'Bmirr', 'PA', 'rGSM', 'latGSM', 'lonGSM']</span>
 
 <span class="sd">        -- For RAMSCB:</span>
-<span class="sd">          [&#39;Year&#39;, &#39;DOY&#39;, &#39;Hr&#39;, &#39;Dst&#39;, &#39;Pdyn&#39;, &#39;ByIMF&#39;, &#39;BzIMF&#39;, </span>
-<span class="sd">          &#39;PA&#39;, &#39;SMx&#39;,&#39;SMy&#39;,&#39;SMz&#39;]</span>
+<span class="sd">          ['Year', 'DOY', 'Hr', 'Dst', 'Pdyn', 'ByIMF', 'BzIMF', </span>
+<span class="sd">          'PA', 'SMx','SMy','SMz']</span>
 <span class="sd">       </span>
 <span class="sd">       Dictionaries with numpy vectors are allowed.</span>
 <span class="sd">            </span>
@@ -277,55 +277,55 @@
 <span class="sd">    ========</span>
 <span class="sd">    &gt;&gt;&gt; import spacepy.LANLstar as LS</span>
 <span class="sd">    &gt;&gt;&gt; inputdict = {}</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;Kp&#39;]     = [2.7      ]            # Kp index</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;Dst&#39;]    = [7.7777   ]            # Dst index (nT)</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;dens&#39;]   = [4.1011   ]            # solar wind density (/cc)</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;velo&#39;]   = [400.1011 ]            # solar wind velocity (km/s)</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;Pdyn&#39;]   = [4.1011   ]            # solar wind dynamic pressure (nPa)</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;ByIMF&#39;]  = [3.7244   ]            # GSM y component of IMF magnetic field (nT)  </span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;BzIMF&#39;]  = [-0.1266  ]            # GSM z component of IMF magnetic field (nT)</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;G1&#39;]     = [1.029666 ]            # as defined in Tsganenko 2003 </span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;G2&#39;]     = [0.549334 ]</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;G3&#39;]     = [0.813999 ]                </span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;W1&#39;]     = [0.122444 ]            # as defined in Tsyganenko and Sitnov 2005</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;W2&#39;]     = [0.2514   ]                                                                                      </span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;W3&#39;]     = [0.0892   ]</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;W4&#39;]     = [0.0478   ]</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;W5&#39;]     = [0.2258   ]</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;W6&#39;]     = [1.0461   ]</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['Kp']     = [2.7      ]            # Kp index</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['Dst']    = [7.7777   ]            # Dst index (nT)</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['dens']   = [4.1011   ]            # solar wind density (/cc)</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['velo']   = [400.1011 ]            # solar wind velocity (km/s)</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['Pdyn']   = [4.1011   ]            # solar wind dynamic pressure (nPa)</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['ByIMF']  = [3.7244   ]            # GSM y component of IMF magnetic field (nT)  </span>
+<span class="sd">    &gt;&gt;&gt; inputdict['BzIMF']  = [-0.1266  ]            # GSM z component of IMF magnetic field (nT)</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['G1']     = [1.029666 ]            # as defined in Tsganenko 2003 </span>
+<span class="sd">    &gt;&gt;&gt; inputdict['G2']     = [0.549334 ]</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['G3']     = [0.813999 ]                </span>
+<span class="sd">    &gt;&gt;&gt; inputdict['W1']     = [0.122444 ]            # as defined in Tsyganenko and Sitnov 2005</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['W2']     = [0.2514   ]                                                                                      </span>
+<span class="sd">    &gt;&gt;&gt; inputdict['W3']     = [0.0892   ]</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['W4']     = [0.0478   ]</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['W5']     = [0.2258   ]</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['W6']     = [1.0461   ]</span>
 <span class="sd">    &gt;&gt;&gt; # now add date</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;Year&#39;]   = [1996     ]</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;DOY&#39;]    = [6        ]</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;Hr&#39;]     = [1.2444   ]</span>
-<span class="sd">    &gt;&gt;&gt; # and pitch angle, which doesn&#39;t come if taking params from OMNI</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;Lm&#39;]     = [4.9360   ]             # McIllwain L</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;Bmirr&#39;]  = [315.6202 ]             # magnetic field strength at the mirror point</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;rGSM&#39;]   = [4.8341   ]             # radial coordinate in GSM [Re]</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;lonGSM&#39;] = [-40.2663 ]             # longitude coodrinate in GSM [deg]</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;latGSM&#39;] = [36.44696 ]             # latitude coordiante in GSM [deg]</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;PA&#39;]     = [57.3874  ]             # pitch angle [deg]</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;SMx&#39;]    = [3.9783   ]</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;SMy&#39;]    = [-2.51335 ]</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;SMz&#39;]    = [1.106617 ]</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['Year']   = [1996     ]</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['DOY']    = [6        ]</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['Hr']     = [1.2444   ]</span>
+<span class="sd">    &gt;&gt;&gt; # and pitch angle, which doesn't come if taking params from OMNI</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['Lm']     = [4.9360   ]             # McIllwain L</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['Bmirr']  = [315.6202 ]             # magnetic field strength at the mirror point</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['rGSM']   = [4.8341   ]             # radial coordinate in GSM [Re]</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['lonGSM'] = [-40.2663 ]             # longitude coodrinate in GSM [deg]</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['latGSM'] = [36.44696 ]             # latitude coordiante in GSM [deg]</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['PA']     = [57.3874  ]             # pitch angle [deg]</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['SMx']    = [3.9783   ]</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['SMy']    = [-2.51335 ]</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['SMz']    = [1.106617 ]</span>
 <span class="sd">    &gt;&gt;&gt; # and then call the neural network</span>
-<span class="sd">    &gt;&gt;&gt; LS.LANLstar(inputdict, [&#39;OPDYN&#39;,&#39;OPQUIET&#39;,&#39;T01QUIET&#39;,&#39;T01STORM&#39;,&#39;T89&#39;,&#39;T96&#39;,&#39;T05&#39;,&#39;RAMSCB&#39;])</span>
-<span class="sd">    {&#39;OPDYN&#39;: array([4.7171]),</span>
-<span class="sd">     &#39;OPQUIET&#39;: array([4.6673]),</span>
-<span class="sd">     &#39;T01QUIET&#39;: array([4.8427]),</span>
-<span class="sd">     &#39;T01STORM&#39;: array([4.8669]), </span>
-<span class="sd">     &#39;T89&#39;: array([4.5187]),</span>
-<span class="sd">     &#39;T96&#39;: array([4.6439]),</span>
-<span class="sd">     &#39;TS05&#39;: array([4.7174]),</span>
-<span class="sd">     &#39;RAMSCB&#39;,&#39;array([5.9609])}</span>
-<span class="sd">     &quot;&quot;&quot;</span>
+<span class="sd">    &gt;&gt;&gt; LS.LANLstar(inputdict, ['OPDYN','OPQUIET','T01QUIET','T01STORM','T89','T96','T05','RAMSCB'])</span>
+<span class="sd">    {'OPDYN': array([4.7171]),</span>
+<span class="sd">     'OPQUIET': array([4.6673]),</span>
+<span class="sd">     'T01QUIET': array([4.8427]),</span>
+<span class="sd">     'T01STORM': array([4.8669]), </span>
+<span class="sd">     'T89': array([4.5187]),</span>
+<span class="sd">     'T96': array([4.6439]),</span>
+<span class="sd">     'TS05': array([4.7174]),</span>
+<span class="sd">     'RAMSCB','array([5.9609])}</span>
+<span class="sd">     """</span>
     <span class="k">return</span> <span class="n">_LANLcommon</span><span class="p">(</span><span class="n">inputdict</span><span class="p">,</span> <span class="n">extMag</span><span class="p">,</span> <span class="n">lmax</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="LANLmax">
 <a class="viewcode-back" href="../../autosummary/spacepy.LANLstar.html#spacepy.LANLstar.LANLmax">[docs]</a>
-<span class="k">def</span> <span class="nf">LANLmax</span><span class="p">(</span><span class="n">inputdict</span><span class="p">,</span> <span class="n">extMag</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">LANLmax</span><span class="p">(</span><span class="n">inputdict</span><span class="p">,</span> <span class="n">extMag</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Calculate last closed drift shell (Lmax)</span>
 
 <span class="sd">    Based on the L* artificial neural network (ANN) trained from </span>
@@ -335,31 +335,31 @@
 <span class="sd">    ==========</span>
 <span class="sd">    extMag : list of string(s)</span>
 <span class="sd">        containing one or more of the following external Magnetic field models: </span>
-<span class="sd">        &#39;OPDYN&#39;, &#39;OPQUIET&#39;, &#39;T89&#39;, &#39;T96&#39;, &#39;T01QUIET&#39;, &#39;T01STORM&#39;, &#39;T05&#39;</span>
+<span class="sd">        'OPDYN', 'OPQUIET', 'T89', 'T96', 'T01QUIET', 'T01STORM', 'T05'</span>
 <span class="sd">    </span>
 <span class="sd">    inputdict : dictionary</span>
 <span class="sd">        containing the following keys, each entry is a list or array. Note the keys for the above models are different.</span>
 
 <span class="sd">        -- For OPDYN:  </span>
-<span class="sd">          [&#39;Year&#39;, &#39;DOY&#39;, &#39;Hr&#39;, &#39;Dst&#39;, &#39;dens&#39;, &#39;velo&#39;, &#39;BzIMF&#39;, &#39;PA&#39;]</span>
+<span class="sd">          ['Year', 'DOY', 'Hr', 'Dst', 'dens', 'velo', 'BzIMF', 'PA']</span>
 
 <span class="sd">        -- For OPQUIET:</span>
-<span class="sd">          [&#39;Year&#39;, &#39;DOY&#39;, &#39;Hr&#39;, &#39;Dst&#39;, &#39;dens&#39;, &#39;velo&#39;, &#39;BzIMF&#39;, &#39;PA&#39;]</span>
+<span class="sd">          ['Year', 'DOY', 'Hr', 'Dst', 'dens', 'velo', 'BzIMF', 'PA']</span>
 
 <span class="sd">        -- For T89:</span>
-<span class="sd">          [&#39;Year&#39;, &#39;DOY&#39;, &#39;Hr&#39;, &#39;Kp&#39;, &#39;Pdyn&#39;, &#39;ByIMF&#39;, &#39;BzIMF&#39;, &#39;PA&#39;]</span>
+<span class="sd">          ['Year', 'DOY', 'Hr', 'Kp', 'Pdyn', 'ByIMF', 'BzIMF', 'PA']</span>
 <span class="sd">       </span>
 <span class="sd">        -- For T96:</span>
-<span class="sd">          [&#39;Year&#39;, &#39;DOY&#39;, &#39;Hr&#39;, &#39;Dst&#39;, &#39;Pdyn&#39;, &#39;ByIMF&#39;, &#39;BzIMF&#39;,&#39;PA&#39;]</span>
+<span class="sd">          ['Year', 'DOY', 'Hr', 'Dst', 'Pdyn', 'ByIMF', 'BzIMF','PA']</span>
 <span class="sd">       </span>
 <span class="sd">        -- For T01QUIET:</span>
-<span class="sd">          [&#39;Year&#39;, &#39;DOY&#39;, &#39;Hr&#39;, &#39;Dst&#39;, &#39;Pdyn&#39;, &#39;ByIMF&#39;, &#39;BzIMF&#39;, &#39;G1&#39;, &#39;G2&#39;,&#39;PA&#39;]</span>
+<span class="sd">          ['Year', 'DOY', 'Hr', 'Dst', 'Pdyn', 'ByIMF', 'BzIMF', 'G1', 'G2','PA']</span>
 
 <span class="sd">        -- For T01STORM:</span>
-<span class="sd">          [&#39;Year&#39;, &#39;DOY&#39;, &#39;Hr&#39;, &#39;Dst&#39;, &#39;Pdyn&#39;, &#39;ByIMF&#39;, &#39;BzIMF&#39;, &#39;G2&#39;, &#39;G3&#39;, &#39;PA&#39;]</span>
+<span class="sd">          ['Year', 'DOY', 'Hr', 'Dst', 'Pdyn', 'ByIMF', 'BzIMF', 'G2', 'G3', 'PA']</span>
 
 <span class="sd">        -- For T05:</span>
-<span class="sd">          [&#39;Year&#39;, &#39;DOY&#39;, &#39;Hr&#39;, &#39;Dst&#39;, &#39;Pdyn&#39;, &#39;ByIMF&#39;, &#39;BzIMF&#39;, &#39;W1&#39;,&#39;W2&#39;,&#39;W3&#39;,&#39;W4&#39;,&#39;W5&#39;,&#39;W6&#39;, &#39;PA&#39;]</span>
+<span class="sd">          ['Year', 'DOY', 'Hr', 'Dst', 'Pdyn', 'ByIMF', 'BzIMF', 'W1','W2','W3','W4','W5','W6', 'PA']</span>
 
 <span class="sd">        Dictionaries with numpy vectors are allowed.</span>
 <span class="sd">            </span>
@@ -372,45 +372,45 @@
 <span class="sd">    ========</span>
 <span class="sd">    &gt;&gt;&gt; import spacepy.LANLstar as LS</span>
 <span class="sd">    &gt;&gt;&gt; inputdict = {}</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;Kp&#39;]     = [2.7      ]            # Kp index</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;Dst&#39;]    = [7.7777   ]            # Dst index (nT)</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;dens&#39;]   = [4.1011   ]            # solar wind density (/cc)</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;velo&#39;]   = [400.1011 ]            # solar wind velocity (km/s)</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;Pdyn&#39;]   = [4.1011   ]            # solar wind dynamic pressure (nPa)</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;ByIMF&#39;]  = [3.7244   ]            # GSM y component of IMF magnetic field (nT)  </span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;BzIMF&#39;]  = [-0.1266  ]            # GSM z component of IMF magnetic field (nT)</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;G1&#39;]     = [1.029666 ]            # as defined in Tsganenko 2003 </span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;G2&#39;]     = [0.549334 ]</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;G3&#39;]     = [0.813999 ]                </span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;W1&#39;]     = [0.122444 ]            # as defined in Tsyganenko and Sitnov 2005</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;W2&#39;]     = [0.2514   ]                                                                                      </span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;W3&#39;]     = [0.0892   ]</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;W4&#39;]     = [0.0478   ]</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;W5&#39;]     = [0.2258   ]</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;W6&#39;]     = [1.0461   ]</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['Kp']     = [2.7      ]            # Kp index</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['Dst']    = [7.7777   ]            # Dst index (nT)</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['dens']   = [4.1011   ]            # solar wind density (/cc)</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['velo']   = [400.1011 ]            # solar wind velocity (km/s)</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['Pdyn']   = [4.1011   ]            # solar wind dynamic pressure (nPa)</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['ByIMF']  = [3.7244   ]            # GSM y component of IMF magnetic field (nT)  </span>
+<span class="sd">    &gt;&gt;&gt; inputdict['BzIMF']  = [-0.1266  ]            # GSM z component of IMF magnetic field (nT)</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['G1']     = [1.029666 ]            # as defined in Tsganenko 2003 </span>
+<span class="sd">    &gt;&gt;&gt; inputdict['G2']     = [0.549334 ]</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['G3']     = [0.813999 ]                </span>
+<span class="sd">    &gt;&gt;&gt; inputdict['W1']     = [0.122444 ]            # as defined in Tsyganenko and Sitnov 2005</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['W2']     = [0.2514   ]                                                                                      </span>
+<span class="sd">    &gt;&gt;&gt; inputdict['W3']     = [0.0892   ]</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['W4']     = [0.0478   ]</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['W5']     = [0.2258   ]</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['W6']     = [1.0461   ]</span>
 <span class="sd">    &gt;&gt;&gt; # now add date</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;Year&#39;]   = [1996     ]</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;DOY&#39;]    = [6        ]</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;Hr&#39;]     = [1.2444   ]</span>
-<span class="sd">    &gt;&gt;&gt; # and pitch angle, which doesn&#39;t come if taking params from OMNI</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;PA&#39;]     = [57.3874  ]             # pitch angle [deg]</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['Year']   = [1996     ]</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['DOY']    = [6        ]</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['Hr']     = [1.2444   ]</span>
+<span class="sd">    &gt;&gt;&gt; # and pitch angle, which doesn't come if taking params from OMNI</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['PA']     = [57.3874  ]             # pitch angle [deg]</span>
 <span class="sd">    &gt;&gt;&gt; # and then call the neural network</span>
-<span class="sd">    &gt;&gt;&gt; LS.LANLmax(inputdict, [&#39;OPDYN&#39;,&#39;OPQUIET&#39;,&#39;T01QUIET&#39;,&#39;T01STORM&#39;,&#39;T89&#39;,&#39;T96&#39;,&#39;T05&#39;])</span>
-<span class="sd">    {&#39;OPDYN&#39;: array([10.6278]),</span>
-<span class="sd">     &#39;OPQUIET&#39;: array([9.3352]),</span>
-<span class="sd">     &#39;T01QUIET&#39;: array([10.0538]),</span>
-<span class="sd">     &#39;T01STORM&#39;: array([9.9300]), </span>
-<span class="sd">     &#39;T89&#39;: array([8.2888]),</span>
-<span class="sd">     &#39;T96&#39;: array([9.2410]),</span>
-<span class="sd">     &#39;T05&#39;: array([9.9295])}</span>
-<span class="sd">     &quot;&quot;&quot;</span>
+<span class="sd">    &gt;&gt;&gt; LS.LANLmax(inputdict, ['OPDYN','OPQUIET','T01QUIET','T01STORM','T89','T96','T05'])</span>
+<span class="sd">    {'OPDYN': array([10.6278]),</span>
+<span class="sd">     'OPQUIET': array([9.3352]),</span>
+<span class="sd">     'T01QUIET': array([10.0538]),</span>
+<span class="sd">     'T01STORM': array([9.9300]), </span>
+<span class="sd">     'T89': array([8.2888]),</span>
+<span class="sd">     'T96': array([9.2410]),</span>
+<span class="sd">     'T05': array([9.9295])}</span>
+<span class="sd">     """</span>
     <span class="k">return</span> <span class="n">_LANLcommon</span><span class="p">(</span><span class="n">inputdict</span><span class="p">,</span> <span class="n">extMag</span><span class="p">,</span> <span class="n">lmax</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="addPA">
 <a class="viewcode-back" href="../../autosummary/spacepy.LANLstar.html#spacepy.LANLstar.addPA">[docs]</a>
-<span class="k">def</span> <span class="nf">addPA</span><span class="p">(</span><span class="n">indict</span><span class="p">,</span> <span class="n">PA</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;Function to add pitch angle to input dictionary from, e.g., omni module</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">addPA</span><span class="p">(</span><span class="n">indict</span><span class="p">,</span> <span class="n">PA</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''Function to add pitch angle to input dictionary from, e.g., omni module</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ==========</span>
@@ -423,19 +423,19 @@
 <span class="sd">    Returns</span>
 <span class="sd">    =======</span>
 <span class="sd">    out : dictionary</span>
-<span class="sd">        input dictionary with input pitch angle added as &#39;PA&#39; key having the length of other inputs</span>
+<span class="sd">        input dictionary with input pitch angle added as 'PA' key having the length of other inputs</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    ========</span>
 <span class="sd">    &gt;&gt;&gt; import spacepy.LANLstar as LS</span>
 <span class="sd">    &gt;&gt;&gt; inputdict = {}</span>
-<span class="sd">    &gt;&gt;&gt; inputdict[&#39;Year&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; inputdict['Year']</span>
 <span class="sd">    &gt;&gt;&gt; # additional keys would be defined here</span>
 <span class="sd">    &gt;&gt;&gt; LS.addPA(indict, PA)</span>
 
-<span class="sd">    &#39;&#39;&#39;</span>
-    <span class="n">ll</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">indict</span><span class="p">[</span><span class="s1">&#39;Year&#39;</span><span class="p">])</span>
-    <span class="n">indict</span><span class="p">[</span><span class="s1">&#39;PA&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">PA</span><span class="p">]</span><span class="o">*</span><span class="n">ll</span>
+<span class="sd">    '''</span>
+    <span class="n">ll</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">indict</span><span class="p">[</span><span class="s1">'Year'</span><span class="p">])</span>
+    <span class="n">indict</span><span class="p">[</span><span class="s1">'PA'</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">PA</span><span class="p">]</span><span class="o">*</span><span class="n">ll</span>
     <span class="k">return</span> <span class="n">indict</span></div>
 
 </pre></div>
@@ -444,10 +444,10 @@
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="../../index.html">
-              <img class="logo" src="../../_static/logo.png" alt="Logo"/>
+              <img class="logo" src="../../_static/logo.png" alt="Logo of SpacePy"/>
             </a></p>
 <search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
@@ -463,7 +463,7 @@
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -484,7 +484,7 @@
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2011-2024, The SpacePy Team.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.3.7.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
   </body>
 </html>

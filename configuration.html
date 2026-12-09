@@ -3,17 +3,17 @@
 <html lang="en" data-content_root="./">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>SpacePy Configuration &#8212; SpacePy v0.7.0 Manual</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b76e3c8a" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinxdoc.css?v=92e3d466" />
-    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=fd3f3429" />
+    <title>SpacePy Configuration &#8212; SpacePy v0.8.0 Manual</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinxdoc.css?v=21111a2e" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
     
-    <script src="_static/documentation_options.js?v=fe7df9b0"></script>
-    <script src="_static/doctools.js?v=9a2dae69"></script>
-    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/documentation_options.js?v=486e5634"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
         <script type="text/javascript" src="_static/copybutton.js"></script>
     <link rel="icon" href="_static/spacepy_favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
@@ -26,7 +26,7 @@
 <a href="index.html"><img src="_static/spacepy_logo.jpg" border="0" alt="spacepy_logo"/></a>
 </div>
 
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -65,15 +65,15 @@ change between SpacePy releases, so we do not recommend changing the
 configuration file without substantial reason.</p>
 <p><code class="docutils literal notranslate"><span class="pre">spacepy.rc</span></code> lives in the per-user SpacePy directory, called <code class="docutils literal notranslate"><span class="pre">.spacepy</span></code>.
 You can find this directory by:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">spacepy</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">spacepy</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">spacepy</span><span class="o">.</span><span class="n">DOT_FLN</span>
-<span class="go">&#39;/home/username/.spacepy&#39;</span>
+<span class="go">'/home/username/.spacepy'</span>
 </pre></div>
 </div>
 <p>On Unix-like operating systems, it is in a user’s home directory; on Windows,
 in the user’s Documents and Settings folder. If it doesn’t exist, this directory
 (and <code class="docutils literal notranslate"><span class="pre">spacepy.rc</span></code>) is automatically created when SpacePy is imported.</p>
-<p><code class="docutils literal notranslate"><span class="pre">spacepy.rc</span></code> has an INI-style format, parsed by <a class="reference external" href="https://docs.python.org/3/library/configparser.html#module-configparser" title="(in Python v3.13)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">configparser</span></code></a>. It
+<p><code class="docutils literal notranslate"><span class="pre">spacepy.rc</span></code> has an INI-style format, parsed by <a class="reference external" href="https://docs.python.org/3/library/configparser.html#module-configparser" title="(in Python v3.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">configparser</span></code></a>. It
 contains a single section, <code class="docutils literal notranslate"><span class="pre">[spacepy]</span></code>.</p>
 <blockquote>
 <div><ul class="simple">
@@ -99,7 +99,7 @@ the working directory at the time of import. In particular, that means
 if it is defined as an empty string (rather than an undefined
 variable), <code class="docutils literal notranslate"><span class="pre">.spacepy</span></code> is made directly in the current
 directory. Home directory references (<code class="docutils literal notranslate"><span class="pre">~</span></code>) are expanded via
-<a class="reference external" href="https://docs.python.org/3/library/os.path.html#os.path.expanduser" title="(in Python v3.13)"><code class="xref py py-func docutils literal notranslate"><span class="pre">expanduser()</span></code></a>.</p>
+<a class="reference external" href="https://docs.python.org/3/library/os.path.html#os.path.expanduser" title="(in Python v3.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">expanduser()</span></code></a>.</p>
 <p>If you change the default location, make sure you add the environment
 variable <code class="docutils literal notranslate"><span class="pre">$SPACEPY</span></code> to your <code class="docutils literal notranslate"><span class="pre">.cshrc,</span> <span class="pre">.tcshrc,</span></code> or <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code>
 script. If this directory does not exist, it will be created.</p>
@@ -111,11 +111,10 @@ data, which can be updated with <a class="reference internal" href="autosummary/
 <section id="available-configuration-options">
 <h2>Available configuration options<a class="headerlink" href="#available-configuration-options" title="Link to this heading">¶</a></h2>
 <dl class="simple">
-<dt>enable_old_data_warning</dt><dd><p>SpacePy maintains certain databases from external sources, notably the
-leapsecond database used by <a class="reference internal" href="autosummary/spacepy.time.html#module-spacepy.time" title="spacepy.time"><code class="xref py py-mod docutils literal notranslate"><span class="pre">time</span></code></a>. By default
-<a class="reference external" href="https://docs.python.org/3/library/exceptions.html#UserWarning" title="(in Python v3.13)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">UserWarning</span></code></a> is issued if the leap second database
-is out of date. Set this option to False to suppress this warning (and
-warnings about out-of-date data which may be added in the future.)</p>
+<dt>enable_old_data_warning</dt><dd><p>SpacePy maintains certain databases from external sources. SpacePy
+may in the future issue <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#UserWarning" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">UserWarning</span></code></a> if any data are detected
+to be out of date.  Set this option to False to suppress these
+warnings. (Not currently used).</p>
 </dd>
 <dt>keepalive</dt><dd><p>True to attempt to use HTTP keepalives when downloading data in
 <a class="reference internal" href="autosummary/spacepy.toolbox.html#spacepy.toolbox.update" title="spacepy.toolbox.update"><code class="xref py py-func docutils literal notranslate"><span class="pre">update()</span></code></a> (default). This is faster when
@@ -129,7 +128,7 @@ The default should almost always be acceptable.</p>
 </dd>
 <dt>ncpus</dt><dd><p>Number of CPUs to use for computations that can be
 multithreaded/multiprocessed. By default, they will use the number of CPUs
-reported by <a class="reference external" href="https://docs.python.org/3/library/multiprocessing.html#multiprocessing.cpu_count" title="(in Python v3.13)"><code class="xref py py-func docutils literal notranslate"><span class="pre">multiprocessing.cpu_count()</span></code></a>. You may wish to set this
+reported by <a class="reference external" href="https://docs.python.org/3/library/multiprocessing.html#multiprocessing.cpu_count" title="(in Python v3.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">multiprocessing.cpu_count()</span></code></a>. You may wish to set this
 to a lower number if you need to reserve other processors on your machine.</p>
 </dd>
 <dt>notice</dt><dd><p>True to display the SpacePy license and other information on import (default);
@@ -176,10 +175,10 @@ to produce a different type from a string.</p>
 <hr class="docutils" />
 <dl class="field-list simple">
 <dt class="field-odd">Release<span class="colon">:</span></dt>
-<dd class="field-odd"><p>0.7.0</p>
+<dd class="field-odd"><p>0.8.0</p>
 </dd>
 <dt class="field-even">Doc generation date<span class="colon">:</span></dt>
-<dd class="field-even"><p>Nov 08, 2024</p>
+<dd class="field-even"><p>Dec 09, 2026</p>
 </dd>
 </dl>
 <p>For additions or fixes to this page, contact the SpacePy Team at Los Alamos.</p>
@@ -191,10 +190,10 @@ to produce a different type from a string.</p>
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="index.html">
-              <img class="logo" src="_static/logo.png" alt="Logo"/>
+              <img class="logo" src="_static/logo.png" alt="Logo of SpacePy"/>
             </a></p>
   <div>
     <h3><a href="index.html">Table of Contents</a></h3>
@@ -239,7 +238,7 @@ to produce a different type from a string.</p>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -264,7 +263,7 @@ to produce a different type from a string.</p>
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2011-2024, The SpacePy Team.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.3.7.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
   </body>
 </html>
