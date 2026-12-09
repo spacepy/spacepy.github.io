@@ -4,15 +4,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>spacepy.ctrans.iau80n &#8212; SpacePy v0.7.0 Manual</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b76e3c8a" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinxdoc.css?v=92e3d466" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=fd3f3429" />
+    <title>spacepy.ctrans.iau80n &#8212; SpacePy v0.8.0 Manual</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinxdoc.css?v=21111a2e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css" />
     
-    <script src="../../../_static/documentation_options.js?v=fe7df9b0"></script>
-    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
         <script type="text/javascript" src="../../../_static/copybutton.js"></script>
     <link rel="icon" href="../../../_static/spacepy_favicon.ico"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -23,7 +23,7 @@
 <a href="../../../index.html"><img src="../../../_static/spacepy_logo.jpg" border="0" alt="spacepy_logo"/></a>
 </div>
 
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -51,11 +51,11 @@
           <div class="body" role="main">
             
   <h1>Source code for spacepy.ctrans.iau80n</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;IAU 1980 Nutation model</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""IAU 1980 Nutation model</span>
+<span class="sd">"""</span>
 
-<span class="kn">from</span> <span class="nn">math</span> <span class="kn">import</span> <span class="n">fmod</span><span class="p">,</span> <span class="n">fsum</span>
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">fmod</span><span class="p">,</span> <span class="n">fsum</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="n">coeff80</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span> <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mf">171996.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">174.2</span><span class="p">,</span> <span class="mf">92025.0</span><span class="p">,</span>  <span class="mf">8.9</span><span class="p">],</span>
                     <span class="p">[</span> <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">2</span><span class="p">,</span>    <span class="mf">2062.0</span><span class="p">,</span>    <span class="mf">0.2</span><span class="p">,</span>  <span class="o">-</span><span class="mf">895.0</span><span class="p">,</span>  <span class="mf">0.5</span><span class="p">],</span>
@@ -164,12 +164,12 @@
                     <span class="p">[</span> <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">2</span><span class="p">,</span>  <span class="mi">4</span><span class="p">,</span>  <span class="mi">2</span><span class="p">,</span>      <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span>    <span class="mf">0.0</span><span class="p">,</span>     <span class="mf">0.0</span><span class="p">,</span>  <span class="mf">0.0</span><span class="p">],</span>
                     <span class="p">[</span> <span class="mi">0</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>       <span class="mf">1.0</span><span class="p">,</span>    <span class="mf">0.0</span><span class="p">,</span>     <span class="mf">0.0</span><span class="p">,</span>  <span class="mf">0.0</span><span class="p">]</span>
                     <span class="p">])</span>
-<span class="sd">&quot;&quot;&quot;IAU 1980 nutation coefficients&quot;&quot;&quot;</span>
+<span class="sd">"""IAU 1980 nutation coefficients"""</span>
 
 <div class="viewcode-block" id="nutation">
 <a class="viewcode-back" href="../../../autosummary/spacepy.ctrans.iau80n.html#spacepy.ctrans.iau80n.nutation">[docs]</a>
-<span class="k">def</span> <span class="nf">nutation</span><span class="p">(</span><span class="n">TT_JC</span><span class="p">,</span> <span class="n">const</span><span class="p">,</span> <span class="n">nTerms</span><span class="o">=</span><span class="mi">106</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;Calculate dPsi and dEps for IAU80 nutation model&#39;&#39;&#39;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">nutation</span><span class="p">(</span><span class="n">TT_JC</span><span class="p">,</span> <span class="n">const</span><span class="p">,</span> <span class="n">nTerms</span><span class="o">=</span><span class="mi">106</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''Calculate dPsi and dEps for IAU80 nutation model'''</span>
     <span class="n">nl</span> <span class="o">=</span> <span class="n">coeff80</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
     <span class="n">nlp</span> <span class="o">=</span> <span class="n">coeff80</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
     <span class="n">nf</span> <span class="o">=</span> <span class="n">coeff80</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
@@ -182,11 +182,11 @@
     <span class="n">TT</span> <span class="o">=</span> <span class="n">TT_JC</span>
 
     <span class="n">nTerms</span> <span class="o">=</span> <span class="n">nTerms</span> <span class="k">if</span> <span class="n">nTerms</span> <span class="o">&lt;=</span> <span class="mi">106</span> <span class="k">else</span> <span class="mi">106</span>
-    <span class="c1"># Mean longitude of Moon (from mean long of Moon&#39;s perigee)</span>
+    <span class="c1"># Mean longitude of Moon (from mean long of Moon's perigee)</span>
     <span class="n">Mmoon</span> <span class="o">=</span> <span class="n">fmod</span><span class="p">((</span><span class="mf">485866.733</span> <span class="o">+</span> <span class="p">(</span><span class="mf">715922.633</span> <span class="o">+</span> <span class="p">(</span><span class="mf">31.310</span> <span class="o">+</span> <span class="mf">0.064</span> <span class="o">*</span> <span class="n">TT</span><span class="p">)</span> <span class="o">*</span> <span class="n">TT</span><span class="p">)</span> <span class="o">*</span> <span class="n">TT</span><span class="p">)</span>
                  <span class="o">*</span> <span class="n">const</span><span class="o">.</span><span class="n">arcsec</span> <span class="o">+</span> <span class="n">fmod</span><span class="p">(</span><span class="mf">1325.0</span> <span class="o">*</span> <span class="n">TT</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">const</span><span class="o">.</span><span class="n">twopi</span><span class="p">,</span>
                  <span class="n">const</span><span class="o">.</span><span class="n">twopi</span><span class="p">)</span>
-    <span class="c1"># Mean longitude of Sun (from mean long of Sun&#39;s perigee)</span>
+    <span class="c1"># Mean longitude of Sun (from mean long of Sun's perigee)</span>
     <span class="n">Msun</span> <span class="o">=</span> <span class="n">fmod</span><span class="p">((</span><span class="mf">1287099.804</span> <span class="o">+</span> <span class="p">(</span><span class="mf">1292581.224</span> <span class="o">+</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.577</span> <span class="o">-</span> <span class="mf">0.012</span> <span class="o">*</span> <span class="n">TT</span><span class="p">)</span> <span class="o">*</span> <span class="n">TT</span><span class="p">)</span> <span class="o">*</span> <span class="n">TT</span><span class="p">)</span>
                 <span class="o">*</span> <span class="n">const</span><span class="o">.</span><span class="n">arcsec</span> <span class="o">+</span> <span class="n">fmod</span><span class="p">(</span><span class="mf">99.0</span> <span class="o">*</span> <span class="n">TT</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">const</span><span class="o">.</span><span class="n">twopi</span><span class="p">,</span>
                 <span class="n">const</span><span class="o">.</span><span class="n">twopi</span><span class="p">)</span>
@@ -198,7 +198,7 @@
     <span class="n">Dsun</span> <span class="o">=</span> <span class="n">fmod</span><span class="p">((</span><span class="mf">1072261.307</span> <span class="o">+</span> <span class="p">(</span><span class="mf">1105601.328</span> <span class="o">+</span> <span class="p">(</span><span class="o">-</span><span class="mf">6.891</span> <span class="o">+</span> <span class="mf">0.019</span> <span class="o">*</span> <span class="n">TT</span><span class="p">)</span> <span class="o">*</span> <span class="n">TT</span><span class="p">)</span> <span class="o">*</span> <span class="n">TT</span><span class="p">)</span>
                 <span class="o">*</span> <span class="n">const</span><span class="o">.</span><span class="n">arcsec</span> <span class="o">+</span> <span class="n">fmod</span><span class="p">(</span><span class="mf">1236.0</span> <span class="o">*</span> <span class="n">TT</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">const</span><span class="o">.</span><span class="n">twopi</span><span class="p">,</span>
                 <span class="n">const</span><span class="o">.</span><span class="n">twopi</span><span class="p">)</span>
-    <span class="c1"># Longitude of the mean ascending node of Moon&#39;s orbit (from the mean equinox of date)</span>
+    <span class="c1"># Longitude of the mean ascending node of Moon's orbit (from the mean equinox of date)</span>
     <span class="n">Nmoon</span> <span class="o">=</span> <span class="n">fmod</span><span class="p">((</span><span class="mf">450160.280</span> <span class="o">+</span> <span class="p">(</span><span class="o">-</span><span class="mf">482890.539</span> <span class="o">+</span> <span class="p">(</span><span class="mf">7.455</span> <span class="o">+</span> <span class="mf">0.008</span> <span class="o">*</span> <span class="n">TT</span><span class="p">)</span> <span class="o">*</span> <span class="n">TT</span><span class="p">)</span> <span class="o">*</span> <span class="n">TT</span><span class="p">)</span>
                  <span class="o">*</span> <span class="n">const</span><span class="o">.</span><span class="n">arcsec</span> <span class="o">+</span> <span class="n">fmod</span><span class="p">(</span><span class="o">-</span><span class="mf">5.0</span> <span class="o">*</span> <span class="n">TT</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">const</span><span class="o">.</span><span class="n">twopi</span><span class="p">,</span>
                  <span class="n">const</span><span class="o">.</span><span class="n">twopi</span><span class="p">)</span>
@@ -227,10 +227,10 @@
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="../../../index.html">
-              <img class="logo" src="../../../_static/logo.png" alt="Logo"/>
+              <img class="logo" src="../../../_static/logo.png" alt="Logo of SpacePy"/>
             </a></p>
 <search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
@@ -246,7 +246,7 @@
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -268,7 +268,7 @@
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2011-2024, The SpacePy Team.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.3.7.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
   </body>
 </html>

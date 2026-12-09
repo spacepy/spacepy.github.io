@@ -4,15 +4,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>spacepy.plot.carrington &#8212; SpacePy v0.7.0 Manual</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b76e3c8a" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinxdoc.css?v=92e3d466" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=fd3f3429" />
+    <title>spacepy.plot.carrington &#8212; SpacePy v0.8.0 Manual</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinxdoc.css?v=21111a2e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css" />
     
-    <script src="../../../_static/documentation_options.js?v=fe7df9b0"></script>
-    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
         <script type="text/javascript" src="../../../_static/copybutton.js"></script>
     <link rel="icon" href="../../../_static/spacepy_favicon.ico"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -23,7 +23,7 @@
 <a href="../../../index.html"><img src="../../../_static/spacepy_logo.jpg" border="0" alt="spacepy_logo"/></a>
 </div>
 
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -54,7 +54,7 @@
 <span></span><span class="ch">#!/usr/bin/env python</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">Module for plotting data by Carrington or Bartels rotation</span>
 
 <span class="sd">Authors: Steve Morley</span>
@@ -63,28 +63,28 @@
 <span class="sd">Los Alamos National Laboratory</span>
 
 <span class="sd">Copyright 2011-2015 Los Alamos National Security, LLC.</span>
-<span class="sd">&quot;&quot;&quot;</span>
-<span class="kn">import</span> <span class="nn">datetime</span> <span class="k">as</span> <span class="nn">dt</span>
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">import</span> <span class="nn">matplotlib</span>
-<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
-<span class="kn">from</span> <span class="nn">matplotlib.dates</span> <span class="kn">import</span> <span class="n">date2num</span>
-<span class="kn">from</span> <span class="nn">matplotlib.colors</span> <span class="kn">import</span> <span class="n">LogNorm</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.dates</span><span class="w"> </span><span class="kn">import</span> <span class="n">date2num</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogNorm</span>
 
-<span class="kn">import</span> <span class="nn">spacepy.datamodel</span> <span class="k">as</span> <span class="nn">dm</span>
-<span class="kn">import</span> <span class="nn">spacepy.toolbox</span> <span class="k">as</span> <span class="nn">tb</span>
-<span class="kn">import</span> <span class="nn">spacepy.empiricals</span> <span class="k">as</span> <span class="nn">emp</span>
-<span class="kn">import</span> <span class="nn">spacepy.time</span> <span class="k">as</span> <span class="nn">spt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.datamodel</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dm</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.toolbox</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tb</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.empiricals</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">emp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.time</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">spt</span>
 
-<span class="n">__contact__</span> <span class="o">=</span> <span class="s1">&#39;Steve Morley, smorley@lanl.gov&#39;</span>
+<span class="n">__contact__</span> <span class="o">=</span> <span class="s1">'Steve Morley, smorley@lanl.gov'</span>
 
 <div class="viewcode-block" id="solarRotationPlot">
 <a class="viewcode-back" href="../../../autosummary/spacepy.plot.carrington.html#spacepy.plot.carrington.solarRotationPlot">[docs]</a>
-<span class="k">def</span> <span class="nf">solarRotationPlot</span><span class="p">(</span><span class="n">ticks</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">targ_ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">rtype</span><span class="o">=</span><span class="s1">&#39;bartels&#39;</span><span class="p">,</span> <span class="n">nbins</span><span class="o">=</span><span class="mi">27</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;Plots a 1-D time series as a Carrington or Bartels plot</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">solarRotationPlot</span><span class="p">(</span><span class="n">ticks</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">targ_ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">rtype</span><span class="o">=</span><span class="s1">'bartels'</span><span class="p">,</span> <span class="n">nbins</span><span class="o">=</span><span class="mi">27</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''Plots a 1-D time series as a Carrington or Bartels plot</span>
 
-<span class="sd">    &#39;&#39;&#39;</span>
-    <span class="n">SRlength</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;bartels&#39;</span><span class="p">:</span> <span class="mf">27.0</span><span class="p">,</span> <span class="s1">&#39;carrington&#39;</span><span class="p">:</span><span class="mf">27.2753</span><span class="p">}</span>
+<span class="sd">    '''</span>
+    <span class="n">SRlength</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'bartels'</span><span class="p">:</span> <span class="mf">27.0</span><span class="p">,</span> <span class="s1">'carrington'</span><span class="p">:</span><span class="mf">27.2753</span><span class="p">}</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">targ_ax</span><span class="p">:</span>
         <span class="c1">#setup axes</span>
         <span class="n">fig</span><span class="p">,</span> <span class="n">targ_ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
@@ -111,10 +111,10 @@
             <span class="k">pass</span>
 
     <span class="n">plot_view</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">bin_means</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="n">n_sr</span><span class="p">,</span> <span class="n">nbins</span><span class="p">))</span>
-    <span class="n">im</span> <span class="o">=</span> <span class="n">targ_ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">plot_view</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s1">&#39;nearest&#39;</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">vmax</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">extent</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="n">nbins</span><span class="p">,</span> <span class="n">max_sr</span><span class="p">,</span><span class="n">min_sr</span><span class="p">],</span> <span class="n">aspect</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+    <span class="n">im</span> <span class="o">=</span> <span class="n">targ_ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">plot_view</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s1">'nearest'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">vmax</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">extent</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="n">nbins</span><span class="p">,</span> <span class="n">max_sr</span><span class="p">,</span><span class="n">min_sr</span><span class="p">],</span> <span class="n">aspect</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">targ_ax</span><span class="p">)</span>
-    <span class="n">targ_ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Day of Rotation&#39;</span><span class="p">)</span>
-    <span class="n">targ_ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;</span><span class="si">{0}</span><span class="s1"> Rotation number&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">rtype</span><span class="o">.</span><span class="n">title</span><span class="p">()))</span>
+    <span class="n">targ_ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Day of Rotation'</span><span class="p">)</span>
+    <span class="n">targ_ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'</span><span class="si">{0}</span><span class="s1"> Rotation number'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">rtype</span><span class="o">.</span><span class="n">title</span><span class="p">()))</span>
     <span class="c1">#targ_ax.pcolormesh(plot_view)</span>
     
     <span class="k">return</span></div>
@@ -125,10 +125,10 @@
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="../../../index.html">
-              <img class="logo" src="../../../_static/logo.png" alt="Logo"/>
+              <img class="logo" src="../../../_static/logo.png" alt="Logo of SpacePy"/>
             </a></p>
 <search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
@@ -144,7 +144,7 @@
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -166,7 +166,7 @@
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2011-2024, The SpacePy Team.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.3.7.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
   </body>
 </html>

@@ -4,15 +4,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>spacepy.seapy &#8212; SpacePy v0.7.0 Manual</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b76e3c8a" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=92e3d466" />
-    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=fd3f3429" />
+    <title>spacepy.seapy &#8212; SpacePy v0.8.0 Manual</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=21111a2e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
     
-    <script src="../../_static/documentation_options.js?v=fe7df9b0"></script>
-    <script src="../../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
         <script type="text/javascript" src="../../_static/copybutton.js"></script>
     <link rel="icon" href="../../_static/spacepy_favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -23,7 +23,7 @@
 <a href="../../index.html"><img src="../../_static/spacepy_logo.jpg" border="0" alt="spacepy_logo"/></a>
 </div>
 
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -53,7 +53,7 @@
 <span></span><span class="ch">#!/usr/bin/python</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
 
-<span class="sd">&quot;&quot;&quot;SeaPy -- Superposed Epoch in Python.</span>
+<span class="sd">"""SeaPy -- Superposed Epoch in Python.</span>
 
 <span class="sd">This module contains superposed epoch class types and a variety of functions</span>
 <span class="sd">for using on superposed epoch objects.</span>
@@ -71,7 +71,7 @@
 
 <span class="sd">If multiple SeaPy objects exist, these can be combined into a single object</span>
 
-<span class="sd">&gt;&gt;&gt; objdict = seadict([obj1, obj2],[&#39;obj1name&#39;,&#39;obj2name&#39;])</span>
+<span class="sd">&gt;&gt;&gt; objdict = seadict([obj1, obj2],['obj1name','obj2name'])</span>
 
 <span class="sd">and then used to create a multipanel plot</span>
 
@@ -93,34 +93,34 @@
 <span class="sd">Los Alamos National Laboratory</span>
 
 <span class="sd">Copyright 2010 Los Alamos National Security, LLC.</span>
-<span class="sd">&quot;&quot;&quot;</span>
-<span class="kn">import</span> <span class="nn">warnings</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">import</span> <span class="nn">numpy.ma</span> <span class="k">as</span> <span class="nn">ma</span>
-<span class="kn">import</span> <span class="nn">numbers</span>
-<span class="kn">import</span> <span class="nn">datetime</span> <span class="k">as</span> <span class="nn">dt</span>
-<span class="kn">import</span> <span class="nn">spacepy.toolbox</span> <span class="k">as</span> <span class="nn">tb</span>
-<span class="kn">from</span> <span class="nn">spacepy</span> <span class="kn">import</span> <span class="n">help</span>
-<span class="kn">import</span> <span class="nn">spacepy.time</span> <span class="k">as</span> <span class="nn">spt</span>
-<span class="kn">import</span> <span class="nn">spacepy.datamodel</span> <span class="k">as</span> <span class="nn">dm</span>
-<span class="kn">import</span> <span class="nn">spacepy.plot</span> <span class="k">as</span> <span class="nn">spplt</span>
-<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
-<span class="kn">from</span> <span class="nn">matplotlib.dates</span> <span class="kn">import</span> <span class="n">date2num</span><span class="p">,</span> <span class="n">num2date</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy.ma</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ma</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numbers</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.toolbox</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tb</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">spacepy</span><span class="w"> </span><span class="kn">import</span> <span class="n">help</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.time</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">spt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.datamodel</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dm</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.plot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">spplt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.dates</span><span class="w"> </span><span class="kn">import</span> <span class="n">date2num</span><span class="p">,</span> <span class="n">num2date</span>
 
-<span class="n">__contact__</span> <span class="o">=</span> <span class="s1">&#39;Steve Morley, smorley@lanl.gov&#39;</span>
+<span class="n">__contact__</span> <span class="o">=</span> <span class="s1">'Steve Morley, smorley@lanl.gov'</span>
 
 <div class="viewcode-block" id="SeaBase">
 <a class="viewcode-back" href="../../autosummary/spacepy.seapy.SeaBase.html#spacepy.seapy.SeaBase">[docs]</a>
-<span class="k">class</span> <span class="nc">SeaBase</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;SeaPy Superposed epoch analysis base class</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SeaBase</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""SeaPy Superposed epoch analysis base class</span>
 
 <span class="sd">    Do not use directly -- subclass it!</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 <div class="viewcode-block" id="SeaBase.__init__">
 <a class="viewcode-back" href="../../autosummary/spacepy.seapy.SeaBase.html#spacepy.seapy.SeaBase.__init__">[docs]</a>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">times</span><span class="p">,</span> <span class="n">epochs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">times</span><span class="p">,</span> <span class="n">epochs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_kwargs</span> <span class="o">=</span> <span class="n">kwargs</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_times</span> <span class="o">=</span> <span class="n">times</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_epochs</span> <span class="o">=</span> <span class="n">epochs</span>
@@ -135,66 +135,66 @@
         <span class="n">nonmon</span> <span class="o">=</span> <span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">t</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">td</span><span class="p">])</span>
                 <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">td</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">dt</span><span class="o">.</span><span class="n">timedelta</span><span class="p">)</span> <span class="k">else</span> <span class="n">td</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">nonmon</span> <span class="ow">or</span> <span class="n">noncontig</span><span class="p">:</span>
-            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s1">&#39;Input time not </span><span class="si">{}</span><span class="s1">; results are unlikely to be valid.&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
-                          <span class="p">(</span><span class="s1">&#39;monotonic or contiguous&#39;</span> <span class="k">if</span> <span class="n">nonmon</span> <span class="k">else</span> <span class="s1">&#39;contiguous&#39;</span><span class="p">)</span>
-                          <span class="k">if</span> <span class="n">noncontig</span> <span class="k">else</span> <span class="s1">&#39;monotonic&#39;</span><span class="p">),</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s1">'Input time not </span><span class="si">{}</span><span class="s1">; results are unlikely to be valid.'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                          <span class="p">(</span><span class="s1">'monotonic or contiguous'</span> <span class="k">if</span> <span class="n">nonmon</span> <span class="k">else</span> <span class="s1">'contiguous'</span><span class="p">)</span>
+                          <span class="k">if</span> <span class="n">noncontig</span> <span class="k">else</span> <span class="s1">'monotonic'</span><span class="p">),</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">epochs</span><span class="p">)</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">times</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">:</span>
-            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s1">&#39;Too many epochs; results are unlikely to be valid.&#39;</span><span class="p">,</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s1">'Too many epochs; results are unlikely to be valid.'</span><span class="p">,</span>
                           <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">epochs</span><span class="p">,</span> <span class="n">spt</span><span class="o">.</span><span class="n">Ticktock</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">epochs</span> <span class="o">=</span> <span class="n">epochs</span><span class="o">.</span><span class="n">UTC</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">epochs</span> <span class="o">=</span> <span class="n">epochs</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;verbose&#39;</span><span class="p">]</span>
-        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;delta&#39;</span><span class="p">])</span> <span class="o">==</span> <span class="n">dt</span><span class="o">.</span><span class="n">timedelta</span><span class="p">:</span>
-            <span class="n">t_delt</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;delta&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">days</span> <span class="o">+</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;delta&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">seconds</span><span class="o">/</span><span class="mi">86400</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'verbose'</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">'delta'</span><span class="p">])</span> <span class="o">==</span> <span class="n">dt</span><span class="o">.</span><span class="n">timedelta</span><span class="p">:</span>
+            <span class="n">t_delt</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'delta'</span><span class="p">]</span><span class="o">.</span><span class="n">days</span> <span class="o">+</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'delta'</span><span class="p">]</span><span class="o">.</span><span class="n">seconds</span><span class="o">/</span><span class="mi">86400</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">delta</span> <span class="o">=</span> <span class="n">t_delt</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">delta</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;delta&#39;</span><span class="p">]</span>
-        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;window&#39;</span><span class="p">])</span> <span class="o">==</span> <span class="n">dt</span><span class="o">.</span><span class="n">timedelta</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">window</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;window&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">days</span> <span class="o">+</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;window&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">seconds</span><span class="o">/</span><span class="mi">86400</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">delta</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'delta'</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">'window'</span><span class="p">])</span> <span class="o">==</span> <span class="n">dt</span><span class="o">.</span><span class="n">timedelta</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">window</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'window'</span><span class="p">]</span><span class="o">.</span><span class="n">days</span> <span class="o">+</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'window'</span><span class="p">]</span><span class="o">.</span><span class="n">seconds</span><span class="o">/</span><span class="mi">86400</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">window</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;window&#39;</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">window</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'window'</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">window</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">window</span><span class="p">)</span><span class="o">/</span><span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">delta</span><span class="p">))</span>
-        <span class="k">if</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;window&#39;</span><span class="p">]</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">window</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'window'</span><span class="p">]</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">window</span><span class="p">:</span>
             <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-                <span class="s1">&#39;Window size changed to </span><span class="si">{0}</span><span class="s1"> (points) to fit resolution (</span><span class="si">{1}</span><span class="s1">)&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                <span class="s1">'Window size changed to </span><span class="si">{0}</span><span class="s1"> (points) to fit resolution (</span><span class="si">{1}</span><span class="s1">)'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">window</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">delta</span><span class="p">),</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">bound_type</span> <span class="o">=</span> <span class="kc">None</span></div>
 
 
-    <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Define String Representation of Sea object&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Define String Representation of Sea object"""</span>
 
-        <span class="n">strhead</span> <span class="o">=</span> <span class="s1">&#39;Superposed Epoch Object:&#39;</span>
-        <span class="n">strtail</span> <span class="o">=</span> <span class="s1">&#39;Data array - </span><span class="si">{0}</span><span class="s1">; #Epochs - </span><span class="si">{1}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">epochs</span><span class="p">))</span>
-        <span class="k">return</span> <span class="s1">&#39; &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">((</span><span class="n">strhead</span><span class="p">,</span> <span class="n">strtail</span><span class="p">))</span>
+        <span class="n">strhead</span> <span class="o">=</span> <span class="s1">'Superposed Epoch Object:'</span>
+        <span class="n">strtail</span> <span class="o">=</span> <span class="s1">'Data array - </span><span class="si">{0}</span><span class="s1">; #Epochs - </span><span class="si">{1}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">epochs</span><span class="p">))</span>
+        <span class="k">return</span> <span class="s1">' '</span><span class="o">.</span><span class="n">join</span><span class="p">((</span><span class="n">strhead</span><span class="p">,</span> <span class="n">strtail</span><span class="p">))</span>
 
     <span class="fm">__repr__</span> <span class="o">=</span> <span class="fm">__str__</span>
 
-    <span class="k">def</span> <span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calling len(obj) will return the number of epochs.&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Calling len(obj) will return the number of epochs."""</span>
 
         <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">epochs</span><span class="p">)</span>
 
 <div class="viewcode-block" id="SeaBase.restoreepochs">
 <a class="viewcode-back" href="../../autosummary/spacepy.seapy.SeaBase.html#spacepy.seapy.SeaBase.restoreepochs">[docs]</a>
-    <span class="k">def</span> <span class="nf">restoreepochs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Replaces epoch times stored in obj.badepochs in the epochs attribute</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">restoreepochs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Replaces epoch times stored in obj.badepochs in the epochs attribute</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">dum</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">badepochs</span>
         <span class="k">except</span> <span class="ne">AttributeError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="s1">&#39;No bad epochs to restore&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="s1">'No bad epochs to restore'</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">epochs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">union1d</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">badepochs</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">epochs</span><span class="p">)</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Bad epochs restored to epochs attribute&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="s1">'Bad epochs restored to epochs attribute'</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="kc">None</span></div>
 
 
-    <span class="k">def</span> <span class="nf">_timeepoch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">delt</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_timeepoch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">delt</span><span class="p">):</span>
         <span class="c1">#check type of time input and throw error message</span>
         <span class="n">el1</span><span class="p">,</span><span class="n">ep1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">times</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">epochs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="n">el1num</span> <span class="o">=</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">el1</span><span class="p">,</span> <span class="n">numbers</span><span class="o">.</span><span class="n">Number</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">el1</span><span class="p">)</span><span class="o">==</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
@@ -203,7 +203,7 @@
             <span class="c1">#both time and epochs are datetime objects</span>
             <span class="c1">#convert to serial time</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;converting to serial time&#39;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'converting to serial time'</span><span class="p">)</span>
             <span class="n">dum</span> <span class="o">=</span> <span class="n">date2num</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">epochs</span><span class="p">)</span>
             <span class="n">t_epoch</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">dum</span><span class="p">)</span>
             <span class="n">dum</span> <span class="o">=</span> <span class="n">date2num</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">times</span><span class="p">)</span>
@@ -212,12 +212,12 @@
         <span class="k">elif</span> <span class="n">el1num</span> <span class="ow">and</span> <span class="n">ep1num</span><span class="p">:</span>
             <span class="c1">#time is serial, do nothing</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;time is serial&#39;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'time is serial'</span><span class="p">)</span>
             <span class="n">t_epoch</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">epochs</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
             <span class="n">time</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">times</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
             <span class="n">ser_flag</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Time and Epochs must be consistently typed (numeric/datetime)&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Time and Epochs must be consistently typed (numeric/datetime)'</span><span class="p">)</span>
 
         <span class="n">lose0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">t_epoch</span> <span class="o">&gt;</span> <span class="n">time</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">window</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">delta</span><span class="p">))</span>
         <span class="n">lose1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">t_epoch</span> <span class="o">&lt;</span> <span class="n">time</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">window</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">delta</span><span class="p">))</span>
@@ -225,7 +225,7 @@
             <span class="n">linds</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">union1d</span><span class="p">(</span><span class="n">lose0</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">lose1</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">linds</span><span class="p">)</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">:</span>
                 <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;sea(): </span><span class="si">{0}</span><span class="s1"> out-of-range epochs moved to badepochs attribute&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">linds</span><span class="p">)))</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s1">'sea(): </span><span class="si">{0}</span><span class="s1"> out-of-range epochs moved to badepochs attribute'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">linds</span><span class="p">)))</span>
             <span class="k">if</span> <span class="n">ser_flag</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">badepochs</span> <span class="o">=</span> <span class="n">t_epoch</span><span class="p">[</span><span class="n">linds</span><span class="p">]</span>
             <span class="k">else</span><span class="p">:</span>
@@ -238,14 +238,14 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">epochs</span> <span class="o">=</span> <span class="n">t_epoch</span><span class="p">[</span><span class="n">kinds</span><span class="p">]</span>
             <span class="n">t_epoch</span> <span class="o">=</span> <span class="n">t_epoch</span><span class="p">[</span><span class="n">kinds</span><span class="p">]</span>
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">epochs</span><span class="p">)</span><span class="o">==</span><span class="mi">0</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s1">&#39;No valid epochs for data supplied&#39;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s1">'No valid epochs for data supplied'</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">time</span><span class="p">,</span> <span class="n">t_epoch</span>
 
 <div class="viewcode-block" id="SeaBase.random">
 <a class="viewcode-back" href="../../autosummary/spacepy.seapy.SeaBase.html#spacepy.seapy.SeaBase.random">[docs]</a>
-    <span class="k">def</span> <span class="nf">random</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;Return a new Sea object, of same dimensionality, with a set of random epochs</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">random</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''Return a new Sea object, of same dimensionality, with a set of random epochs</span>
+<span class="sd">        '''</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">n</span><span class="p">:</span>
             <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_epochs</span><span class="p">)</span>
 
@@ -272,11 +272,11 @@
 
 <div class="viewcode-block" id="Sea">
 <a class="viewcode-back" href="../../autosummary/spacepy.seapy.Sea.html#spacepy.seapy.Sea">[docs]</a>
-<span class="k">class</span> <span class="nc">Sea</span><span class="p">(</span><span class="n">SeaBase</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;SeaPy Superposed epoch analysis object</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Sea</span><span class="p">(</span><span class="n">SeaBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""SeaPy Superposed epoch analysis object</span>
 
 <span class="sd">    Initialize object with data, times, epochs, window (half-width) and delta (optional).</span>
-<span class="sd">    &#39;times&#39; and epochs should be in some useful format</span>
+<span class="sd">    'times' and epochs should be in some useful format</span>
 <span class="sd">    Includes method to perform superposed epoch analysis of input data series</span>
 
 <span class="sd">    Parameters</span>
@@ -309,18 +309,18 @@
 <span class="sd">    =====</span>
 <span class="sd">    Output can be nicely plotted with :py:meth:`plot`, or for multiple objects</span>
 <span class="sd">    use the :py:func:`multisea` function</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 <div class="viewcode-block" id="Sea.__init__">
 <a class="viewcode-back" href="../../autosummary/spacepy.seapy.Sea.html#spacepy.seapy.Sea.__init__">[docs]</a>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">times</span><span class="p">,</span> <span class="n">epochs</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mf">3.</span><span class="p">,</span> <span class="n">delta</span><span class="o">=</span><span class="mf">1.</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">times</span><span class="p">,</span> <span class="n">epochs</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mf">3.</span><span class="p">,</span> <span class="n">delta</span><span class="o">=</span><span class="mf">1.</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">Sea</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">times</span><span class="p">,</span> <span class="n">epochs</span><span class="p">,</span> \
               <span class="n">window</span><span class="o">=</span><span class="n">window</span><span class="p">,</span> <span class="n">delta</span><span class="o">=</span><span class="n">delta</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Sea.sea">
 <a class="viewcode-back" href="../../autosummary/spacepy.seapy.Sea.html#spacepy.seapy.Sea.sea">[docs]</a>
-    <span class="k">def</span> <span class="nf">sea</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Method called to perform superposed epoch analysis on data in object.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sea</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Method called to perform superposed epoch analysis on data in object.</span>
 
 <span class="sd">        Uses object attributes obj.data, obj.times, obj.epochs, obj.delta,</span>
 <span class="sd">        obj.window, all of which must be available on instantiation.</span>
@@ -336,20 +336,20 @@
 <span class="sd">        mad : float</span>
 <span class="sd">	    will use +/- the median absolute deviation for the bounds;</span>
 <span class="sd">        ci_quan : string</span>
-<span class="sd">	    can be set to &#39;median&#39; (default) or &#39;mean&#39;</span>
+<span class="sd">	    can be set to 'median' (default) or 'mean'</span>
 
 <span class="sd">        Notes</span>
 <span class="sd">        =====</span>
 <span class="sd">        A basic plot can be raised with :meth:`plot`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1">#check this hasn&#39;t already been done</span>
+<span class="sd">        """</span>
+        <span class="c1">#check this hasn't already been done</span>
         <span class="c1">#TODO: find out why doing two .sea() calls back-to-back fails 2nd time</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;semedian&#39;</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;semean&#39;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'semedian'</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'semean'</span><span class="p">):</span>
             <span class="k">return</span> <span class="kc">None</span>
 
         <span class="c1">#check defaults</span>
-        <span class="n">defaults</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;storedata&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s1">&#39;quartiles&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s1">&#39;ci&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                    <span class="s1">&#39;mad&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s1">&#39;ci_quan&#39;</span><span class="p">:</span> <span class="s1">&#39;median&#39;</span><span class="p">}</span>
+        <span class="n">defaults</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'storedata'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s1">'quartiles'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s1">'ci'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                    <span class="s1">'mad'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s1">'ci_quan'</span><span class="p">:</span> <span class="s1">'median'</span><span class="p">}</span>
         <span class="k">for</span> <span class="n">default</span> <span class="ow">in</span> <span class="n">defaults</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">default</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
                 <span class="n">kwargs</span><span class="p">[</span><span class="n">default</span><span class="p">]</span> <span class="o">=</span> <span class="n">defaults</span><span class="p">[</span><span class="n">default</span><span class="p">]</span>
@@ -361,10 +361,10 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;ci&#39;</span><span class="p">]:</span>
-            <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;quartiles&#39;</span><span class="p">],</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;mad&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span>
-        <span class="k">if</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;mad&#39;</span><span class="p">]:</span>
-            <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;quartiles&#39;</span><span class="p">],</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;ci&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span>
+        <span class="k">if</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'ci'</span><span class="p">]:</span>
+            <span class="n">kwargs</span><span class="p">[</span><span class="s1">'quartiles'</span><span class="p">],</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'mad'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span>
+        <span class="k">if</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'mad'</span><span class="p">]:</span>
+            <span class="n">kwargs</span><span class="p">[</span><span class="s1">'quartiles'</span><span class="p">],</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'ci'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span>
 
         <span class="n">time</span><span class="p">,</span> <span class="n">t_epoch</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_timeepoch</span><span class="p">(</span><span class="n">delt</span><span class="p">)</span>
 
@@ -394,7 +394,7 @@
 
         <span class="c1">#find SEA mean, median and percentiles - exclude NaNs (or badval)</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">badval</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;badval&#39;</span><span class="p">]</span>
+            <span class="n">badval</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'badval'</span><span class="p">]</span>
         <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
             <span class="n">badval</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
             <span class="n">y_sea_m</span> <span class="o">=</span> <span class="n">ma</span><span class="o">.</span><span class="n">masked_where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">y_sea</span><span class="p">),</span> <span class="n">y_sea</span><span class="p">)</span>
@@ -406,55 +406,55 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">bound_low</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">m</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">bound_high</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">m</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span>
 
-        <span class="k">if</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;quartiles&#39;</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'quartiles'</span><span class="p">]:</span>
             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
                 <span class="n">dum</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">y_sea_m</span><span class="p">[:,</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">compressed</span><span class="p">())</span>
                 <span class="n">qul</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">dum</span><span class="p">,</span> <span class="p">(</span><span class="mi">25</span><span class="p">,</span><span class="mi">75</span><span class="p">))</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">bound_low</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">bound_high</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">qul</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">qul</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">bound_type</span> <span class="o">=</span> <span class="s1">&#39;quartiles&#39;</span>
-        <span class="k">elif</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;ci&#39;</span><span class="p">]:</span> <span class="c1">#bootstrapped confidence intervals (95%)</span>
-            <span class="n">funcdict</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;mean&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">,</span>
-                        <span class="s1">&#39;median&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">}</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">bound_type</span> <span class="o">=</span> <span class="s1">'quartiles'</span>
+        <span class="k">elif</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'ci'</span><span class="p">]:</span> <span class="c1">#bootstrapped confidence intervals (95%)</span>
+            <span class="n">funcdict</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'mean'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">,</span>
+                        <span class="s1">'median'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">}</span>
             <span class="k">try</span><span class="p">:</span>
-                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;ci&#39;</span><span class="p">],</span> <span class="nb">bool</span><span class="p">):</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">'ci'</span><span class="p">],</span> <span class="nb">bool</span><span class="p">):</span>
                     <span class="k">raise</span> <span class="ne">ValueError</span> <span class="c1">#fall through to default case</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="n">ci_level</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;ci&#39;</span><span class="p">])</span>
+                    <span class="n">ci_level</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">'ci'</span><span class="p">])</span>
             <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
                 <span class="n">ci_level</span> <span class="o">=</span> <span class="mi">95</span>
-            <span class="kn">from</span> <span class="nn">spacepy.poppy</span> <span class="kn">import</span> <span class="n">boots_ci</span>
-            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;ci_quan&#39;</span><span class="p">],</span> <span class="s2">&quot;__call__&quot;</span><span class="p">):</span> <span class="c1">#ci_quan is a function</span>
-                <span class="n">ci_func</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;ci_quan&#39;</span><span class="p">]</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">spacepy.poppy</span><span class="w"> </span><span class="kn">import</span> <span class="n">boots_ci</span>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">'ci_quan'</span><span class="p">],</span> <span class="s2">"__call__"</span><span class="p">):</span> <span class="c1">#ci_quan is a function</span>
+                <span class="n">ci_func</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'ci_quan'</span><span class="p">]</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">ci_func</span> <span class="o">=</span> <span class="n">funcdict</span><span class="p">[</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;ci_quan&#39;</span><span class="p">]]</span>
+                <span class="n">ci_func</span> <span class="o">=</span> <span class="n">funcdict</span><span class="p">[</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">'ci_quan'</span><span class="p">]]</span>
             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
                 <span class="n">dum</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">y_sea_m</span><span class="p">[:,</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">compressed</span><span class="p">())</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">bound_low</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">bound_high</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> \
                      <span class="n">boots_ci</span><span class="p">(</span><span class="n">dum</span><span class="p">,</span> <span class="mi">800</span><span class="p">,</span> <span class="n">ci_level</span><span class="p">,</span> <span class="n">ci_func</span><span class="p">)</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">bound_type</span> <span class="o">=</span> <span class="s1">&#39;ci&#39;</span>
-        <span class="k">elif</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;mad&#39;</span><span class="p">]:</span> <span class="c1">#median absolute deviation</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">bound_type</span> <span class="o">=</span> <span class="s1">'ci'</span>
+        <span class="k">elif</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'mad'</span><span class="p">]:</span> <span class="c1">#median absolute deviation</span>
             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
                 <span class="n">dum</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">y_sea_m</span><span class="p">[:,</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">compressed</span><span class="p">())</span>
                 <span class="n">spread_mad</span> <span class="o">=</span> <span class="n">tb</span><span class="o">.</span><span class="n">medAbsDev</span><span class="p">(</span><span class="n">dum</span><span class="p">)</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">bound_low</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">semedian</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-</span><span class="n">spread_mad</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">bound_high</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">semedian</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">+</span><span class="n">spread_mad</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">bound_type</span> <span class="o">=</span> <span class="s1">&#39;mad&#39;</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">bound_type</span> <span class="o">=</span> <span class="s1">'mad'</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">1.</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">window</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">delta</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">window</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">delta</span><span class="p">,</span> \
          <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">semedian</span><span class="p">))</span>
-        <span class="k">if</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;storedata&#39;</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'storedata'</span><span class="p">]:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">datacube</span> <span class="o">=</span> <span class="n">y_sea_m</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;sea(): datacube added as new attribute&#39;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'sea(): datacube added as new attribute'</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Superposed epoch analysis complete&#39;</span><span class="p">)</span></div>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Superposed epoch analysis complete'</span><span class="p">)</span></div>
 
 
 
     <span class="c1">#def sea_norm(self, epoch2, nbins=100, storedata=False, quartiles=True, ci=False, mad=False,</span>
-    <span class="c1">#ci_quan=&#39;median&#39;):</span>
-        <span class="c1">#&quot;&quot;&quot;Method for normalized superposed epoch analysis (creates new object)</span>
+    <span class="c1">#ci_quan='median'):</span>
+        <span class="c1">#"""Method for normalized superposed epoch analysis (creates new object)</span>
 
         <span class="c1">#Examples</span>
         <span class="c1">#Assuming an already instantiated Sea object, xampl</span>
@@ -474,10 +474,10 @@
         <span class="c1">#quartiles calculates the quartiles as the upper and lower bounds (and is default);</span>
         <span class="c1">#ci will find the bootstrapped confidence intervals (and requires ci_quan to be set);</span>
         <span class="c1">#mad will use +/- the median absolute deviation for the bounds;</span>
-        <span class="c1">#ci_quan can be set to &#39;median&#39; or &#39;mean&#39;</span>
+        <span class="c1">#ci_quan can be set to 'median' or 'mean'</span>
 
         <span class="c1">#Output is a new SeaPy object with all Sea methods.</span>
-        <span class="c1">#&quot;&quot;&quot;</span>
+        <span class="c1">#"""</span>
         <span class="c1">#import numpy as np</span>
         <span class="c1">#import numpy.ma as ma</span>
 
@@ -515,7 +515,7 @@
 
         <span class="c1">##Instantiate new SeaPy object</span>
         <span class="c1">#outobj = Sea(self.data, self.times, self.epochs, self.window, self.delta)</span>
-        <span class="c1">#print &#39;New Sea object created&#39;</span>
+        <span class="c1">#print 'New Sea object created'</span>
 
         <span class="c1">##find SEA mean, median and percentiles - exclude NaNs</span>
         <span class="c1">#y_sea_m = ma.masked_where(np.isnan(y_sea), y_sea)</span>
@@ -531,7 +531,7 @@
                 <span class="c1">#outobj.bound_low[i], outobj.bound_high[i] = qul[0], qul[1]</span>
         <span class="c1">#elif ci: #bootstrapped confidence intervals (95%)</span>
             <span class="c1">#from spacepy.poppy import boots_ci</span>
-            <span class="c1">#if ci_quan == &#39;mean&#39;:</span>
+            <span class="c1">#if ci_quan == 'mean':</span>
                 <span class="c1">#ci_func = lambda x: np.mean(x)</span>
             <span class="c1">#else:</span>
                 <span class="c1">#ci_func = lambda x: np.median(x)</span>
@@ -550,16 +550,16 @@
         <span class="c1">#outobj.x = np.linspace(0, nbins, len(outobj.semedian))</span>
         <span class="c1">#if storedata:</span>
             <span class="c1">#outobj.datacube = y_sea_m</span>
-            <span class="c1">#print &#39;sea_norm(): datacube added to new object as attribute&#39;</span>
+            <span class="c1">#print 'sea_norm(): datacube added to new object as attribute'</span>
 
-        <span class="c1">#return &#39;Superposed epoch analysis complete&#39;</span>
+        <span class="c1">#return 'Superposed epoch analysis complete'</span>
 
 <div class="viewcode-block" id="Sea.plot">
 <a class="viewcode-back" href="../../autosummary/spacepy.seapy.Sea.html#spacepy.seapy.Sea.plot">[docs]</a>
-    <span class="k">def</span> <span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">xquan</span> <span class="o">=</span> <span class="s1">&#39;Time Since Epoch&#39;</span><span class="p">,</span> <span class="n">yquan</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">xunits</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
-                <span class="n">yunits</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">epochline</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">usrlimy</span><span class="o">=</span><span class="p">[],</span> <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                <span class="n">loc</span><span class="o">=</span><span class="mi">111</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">transparent</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;#7F7FFF&#39;</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Method called to create basic plot of superposed epoch analysis.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">xquan</span> <span class="o">=</span> <span class="s1">'Time Since Epoch'</span><span class="p">,</span> <span class="n">yquan</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">xunits</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span>
+                <span class="n">yunits</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">epochline</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">usrlimy</span><span class="o">=</span><span class="p">[],</span> <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                <span class="n">loc</span><span class="o">=</span><span class="mi">111</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">transparent</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'#7F7FFF'</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Method called to create basic plot of superposed epoch analysis.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">	==========</span>
@@ -568,7 +568,7 @@
 <span class="sd">        Other Parameters</span>
 <span class="sd">        ================</span>
 <span class="sd">        xquan : str</span>
-<span class="sd">	    (default = &#39;Time since epoch&#39; ) - x-axis label.</span>
+<span class="sd">	    (default = 'Time since epoch' ) - x-axis label.</span>
 <span class="sd">	yquan : str</span>
 <span class="sd">	    default None - yaxus label</span>
 <span class="sd">	xunits : str</span>
@@ -588,34 +588,34 @@
 <span class="sd">        Notes</span>
 <span class="sd">        =====</span>
 <span class="sd">        If both quan and units are supplied, axis label will read</span>
-<span class="sd">        &#39;Quantity Entered By User [Units]&#39;</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        'Quantity Entered By User [Units]'</span>
+<span class="sd">        """</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="k">assert</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;semedian&#39;</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;semean&#39;</span><span class="p">)</span>
+            <span class="k">assert</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'semedian'</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'semean'</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">AssertionError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;No superposed epoch results to plot&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'No superposed epoch results to plot'</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">xunits</span><span class="p">)</span><span class="o">&lt;</span><span class="mi">1</span><span class="p">:</span>
-            <span class="n">xlstr</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{0}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">xquan</span><span class="p">)</span>
+            <span class="n">xlstr</span> <span class="o">=</span> <span class="s1">'</span><span class="si">{0}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">xquan</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">xlstr</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{0}</span><span class="s1"> [</span><span class="si">{1}</span><span class="s1">]&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">xquan</span><span class="p">,</span> <span class="n">xunits</span><span class="p">)</span>
+            <span class="n">xlstr</span> <span class="o">=</span> <span class="s1">'</span><span class="si">{0}</span><span class="s1"> [</span><span class="si">{1}</span><span class="s1">]'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">xquan</span><span class="p">,</span> <span class="n">xunits</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">yquan</span><span class="p">)</span><span class="o">&gt;=</span><span class="mi">1</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">yunits</span><span class="p">)</span><span class="o">&gt;=</span><span class="mi">1</span><span class="p">:</span>
-            <span class="n">ylstr</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{0}</span><span class="s1"> [</span><span class="si">{1}</span><span class="s1">]&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">yquan</span><span class="p">,</span> <span class="n">yunits</span><span class="p">)</span>
+            <span class="n">ylstr</span> <span class="o">=</span> <span class="s1">'</span><span class="si">{0}</span><span class="s1"> [</span><span class="si">{1}</span><span class="s1">]'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">yquan</span><span class="p">,</span> <span class="n">yunits</span><span class="p">)</span>
         <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">yquan</span><span class="p">)</span><span class="o">&gt;=</span><span class="mi">1</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">yunits</span><span class="p">)</span><span class="o">&lt;</span><span class="mi">1</span><span class="p">:</span>
-            <span class="n">ylstr</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{0}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">yquan</span><span class="p">)</span>
+            <span class="n">ylstr</span> <span class="o">=</span> <span class="s1">'</span><span class="si">{0}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">yquan</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">ylstr</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+            <span class="n">ylstr</span> <span class="o">=</span> <span class="s1">''</span>
 
         <span class="n">fig</span><span class="p">,</span> <span class="n">ax0</span> <span class="o">=</span> <span class="n">spplt</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">set_target</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="n">loc</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">transparent</span><span class="p">:</span>
             <span class="n">ax0</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">bound_low</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">bound_high</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span>
-                             <span class="n">edgecolor</span><span class="o">=</span><span class="s1">&#39;none&#39;</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">interpolate</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">)</span>
+                             <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'none'</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">interpolate</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">ax0</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">bound_low</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">bound_high</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span>
-                             <span class="n">edgecolor</span><span class="o">=</span><span class="s1">&#39;none&#39;</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">interpolate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="n">ax0</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">semedian</span><span class="p">,</span> <span class="s1">&#39;k-&#39;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
-        <span class="n">ax0</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">semean</span><span class="p">,</span> <span class="s1">&#39;r--&#39;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.25</span><span class="p">)</span>
+                             <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'none'</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">interpolate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">ax0</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">semedian</span><span class="p">,</span> <span class="s1">'k-'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+        <span class="n">ax0</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">semean</span><span class="p">,</span> <span class="s1">'r--'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.25</span><span class="p">)</span>
         <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="n">xlstr</span><span class="p">)</span>
         <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="n">ylstr</span><span class="p">)</span>
 
@@ -623,7 +623,7 @@
             <span class="n">ax0</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">usrlimy</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">epochline</span><span class="p">:</span>
-            <span class="n">ax0</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">&#39;:&#39;</span><span class="p">)</span>
+            <span class="n">ax0</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">':'</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
             <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
@@ -636,13 +636,13 @@
 
 <div class="viewcode-block" id="Sea2d">
 <a class="viewcode-back" href="../../autosummary/spacepy.seapy.Sea2d.html#spacepy.seapy.Sea2d">[docs]</a>
-<span class="k">class</span> <span class="nc">Sea2d</span><span class="p">(</span><span class="n">SeaBase</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;SeaPy 2D Superposed epoch analysis object</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Sea2d</span><span class="p">(</span><span class="n">SeaBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""SeaPy 2D Superposed epoch analysis object</span>
 
 <span class="sd">    Initialize object with data (n element vector), times(y*n array), </span>
 <span class="sd">    epochs, window (half-width), delta (optional), and </span>
 <span class="sd">    y (two-element vector with max and min of y;optional)</span>
-<span class="sd">    &#39;times&#39; and epochs should be in some useful format</span>
+<span class="sd">    'times' and epochs should be in some useful format</span>
 <span class="sd">    Includes method to perform superposed epoch analysis of input data series</span>
 
 <span class="sd">    Parameters</span>
@@ -675,10 +675,10 @@
 <span class="sd">    =====</span>
 <span class="sd">    Output can be nicely plotted with :meth:`plot`, or for multiple</span>
 <span class="sd">    objects use the :func:`multisea` function</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 <div class="viewcode-block" id="Sea2d.__init__">
 <a class="viewcode-back" href="../../autosummary/spacepy.seapy.Sea2d.html#spacepy.seapy.Sea2d.__init__">[docs]</a>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">times</span><span class="p">,</span> <span class="n">epochs</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mf">3.</span><span class="p">,</span> <span class="n">delta</span><span class="o">=</span><span class="mf">1.</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="p">[]):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">times</span><span class="p">,</span> <span class="n">epochs</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mf">3.</span><span class="p">,</span> <span class="n">delta</span><span class="o">=</span><span class="mf">1.</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="p">[]):</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">Sea2d</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">times</span><span class="p">,</span> <span class="n">epochs</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="n">window</span><span class="p">,</span> \
               <span class="n">delta</span><span class="o">=</span><span class="n">delta</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="p">[])</span>
 
@@ -690,9 +690,9 @@
 
 <div class="viewcode-block" id="Sea2d.sea">
 <a class="viewcode-back" href="../../autosummary/spacepy.seapy.Sea2d.html#spacepy.seapy.Sea2d.sea">[docs]</a>
-    <span class="k">def</span> <span class="nf">sea</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">storedata</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">quartiles</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">mad</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-        <span class="n">ci_quan</span><span class="o">=</span><span class="s1">&#39;median&#39;</span><span class="p">,</span> <span class="n">nmask</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Perform 2D superposed epoch analysis on data in object</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sea</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">storedata</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">quartiles</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">mad</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">ci_quan</span><span class="o">=</span><span class="s1">'median'</span><span class="p">,</span> <span class="n">nmask</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Perform 2D superposed epoch analysis on data in object</span>
 
 <span class="sd">        Uses object attributes obj.data, obj.times, obj.epochs, obj.delta,</span>
 <span class="sd">        obj.window, all of which must be available on instantiation.</span>
@@ -710,12 +710,12 @@
 <span class="sd">        mad : float</span>
 <span class="sd">            will use the median absolute deviation for the spread;</span>
 <span class="sd">        ci_quan : string</span>
-<span class="sd">            can be set to &#39;median&#39; or &#39;mean&#39;</span>
+<span class="sd">            can be set to 'median' or 'mean'</span>
 
 <span class="sd">        Notes</span>
 <span class="sd">        =====</span>
 <span class="sd">        A basic plot can be raised with :meth:`plot`</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1">#ensure all input is np array or correct form</span>
         <span class="n">delt</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">delta</span><span class="p">)</span>
         <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
@@ -738,7 +738,7 @@
         <span class="c1">#find SEA mean, median and percentiles - exclude NaNs</span>
         <span class="c1">#y_sea_m = ma.masked_where(y_sea &lt; 0., y_sea)</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">badval</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;badval&#39;</span><span class="p">]</span>
+            <span class="n">badval</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'badval'</span><span class="p">]</span>
         <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
             <span class="n">badval</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
             <span class="n">y_sea_m</span> <span class="o">=</span> <span class="n">ma</span><span class="o">.</span><span class="n">masked_where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">y_sea</span><span class="p">),</span> <span class="n">y_sea</span><span class="p">)</span>
@@ -771,25 +771,25 @@
 
         <span class="k">if</span> <span class="n">storedata</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">datacube</span> <span class="o">=</span> <span class="n">y_sea_m</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;sea(): datacube added as new attribute&#39;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'sea(): datacube added as new attribute'</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Superposed epoch analysis complete&#39;</span><span class="p">)</span></div>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Superposed epoch analysis complete'</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Sea2d.plot">
 <a class="viewcode-back" href="../../autosummary/spacepy.seapy.Sea2d.html#spacepy.seapy.Sea2d.plot">[docs]</a>
-    <span class="k">def</span> <span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">xquan</span> <span class="o">=</span> <span class="s1">&#39;Time Since Epoch&#39;</span><span class="p">,</span> <span class="n">yquan</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">xunits</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
-                <span class="n">yunits</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">zunits</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">epochline</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">usrlimy</span><span class="o">=</span><span class="p">[],</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">xquan</span> <span class="o">=</span> <span class="s1">'Time Since Epoch'</span><span class="p">,</span> <span class="n">yquan</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">xunits</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span>
+                <span class="n">yunits</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">zunits</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">epochline</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">usrlimy</span><span class="o">=</span><span class="p">[],</span>
                 <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">zlog</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Method called to create basic plot of 2D superposed epoch analysis.</span>
+<span class="w">        </span><span class="sd">"""Method called to create basic plot of 2D superposed epoch analysis.</span>
 
 <span class="sd">        Uses object attributes created by :meth:`sea`.</span>
 
 <span class="sd">        Other Parameters</span>
 <span class="sd">        ================</span>
 <span class="sd">        x(y)quan : str</span>
-<span class="sd">            x(y)-axis label.  (default = &#39;Time since epoch&#39; (None))</span>
+<span class="sd">            x(y)-axis label.  (default = 'Time since epoch' (None))</span>
 <span class="sd">        x(y/z)units : str</span>
 <span class="sd">            x(y/z)-axis units. (default = None (None))</span>
 <span class="sd">        epochline : boolean</span>
@@ -807,25 +807,25 @@
 <span class="sd">        Notes</span>
 <span class="sd">        =====</span>
 <span class="sd">        If both quan and units are supplied, axis label will read</span>
-<span class="sd">        &#39;Quantity Entered By User [Units]&#39;</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        'Quantity Entered By User [Units]'</span>
+<span class="sd">        """</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">dum</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">semedian</span>
         <span class="k">except</span> <span class="ne">AttributeError</span><span class="p">:</span>
-            <span class="k">return</span> <span class="s1">&#39;Error: No superposed epoch results to plot&#39;</span>
+            <span class="k">return</span> <span class="s1">'Error: No superposed epoch results to plot'</span>
 
-        <span class="kn">from</span> <span class="nn">matplotlib.colors</span> <span class="kn">import</span> <span class="n">LogNorm</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogNorm</span>
 
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">xunits</span><span class="p">)</span><span class="o">&lt;</span><span class="mi">1</span><span class="p">:</span>
-            <span class="n">xlstr</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">xquan</span>
+            <span class="n">xlstr</span> <span class="o">=</span> <span class="s1">'</span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">xquan</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">xlstr</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">%s</span><span class="s1"> [</span><span class="si">%s</span><span class="s1">]&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">xquan</span><span class="p">,</span> <span class="n">xunits</span><span class="p">)</span>
+            <span class="n">xlstr</span> <span class="o">=</span> <span class="s1">'</span><span class="si">%s</span><span class="s1"> [</span><span class="si">%s</span><span class="s1">]'</span> <span class="o">%</span> <span class="p">(</span><span class="n">xquan</span><span class="p">,</span> <span class="n">xunits</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">yquan</span><span class="p">)</span><span class="o">&gt;=</span><span class="mi">1</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">yunits</span><span class="p">)</span><span class="o">&gt;=</span><span class="mi">1</span><span class="p">:</span>
-            <span class="n">ylstr</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">%s</span><span class="s1"> [</span><span class="si">%s</span><span class="s1">]&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">yquan</span><span class="p">,</span> <span class="n">yunits</span><span class="p">)</span>
+            <span class="n">ylstr</span> <span class="o">=</span> <span class="s1">'</span><span class="si">%s</span><span class="s1"> [</span><span class="si">%s</span><span class="s1">]'</span> <span class="o">%</span> <span class="p">(</span><span class="n">yquan</span><span class="p">,</span> <span class="n">yunits</span><span class="p">)</span>
         <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">yquan</span><span class="p">)</span><span class="o">&gt;=</span><span class="mi">1</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">yunits</span><span class="p">)</span><span class="o">&lt;</span><span class="mi">1</span><span class="p">:</span>
-            <span class="n">ylstr</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">yquan</span>
+            <span class="n">ylstr</span> <span class="o">=</span> <span class="s1">'</span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">yquan</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">ylstr</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+            <span class="n">ylstr</span> <span class="o">=</span> <span class="s1">''</span>
 
         <span class="n">usry</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span>
         <span class="k">if</span> <span class="n">usrlimy</span><span class="p">:</span>
@@ -850,7 +850,7 @@
             <span class="n">ax0</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">usrlimy</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">epochline</span><span class="p">:</span>
-            <span class="n">ax0</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">&#39;:&#39;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+            <span class="n">ax0</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">':'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
 
         <span class="n">ax0</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
         <span class="n">hc1</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">cax</span><span class="p">)</span>
@@ -868,8 +868,8 @@
 
 <div class="viewcode-block" id="seadict">
 <a class="viewcode-back" href="../../autosummary/spacepy.seapy.html#spacepy.seapy.seadict">[docs]</a>
-<span class="k">def</span> <span class="nf">seadict</span><span class="p">(</span><span class="n">objlist</span><span class="p">,</span> <span class="n">namelist</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Function to create dictionary of SeaPy.Sea objects.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">seadict</span><span class="p">(</span><span class="n">objlist</span><span class="p">,</span> <span class="n">namelist</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Function to create dictionary of SeaPy.Sea objects.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ==========</span>
@@ -880,16 +880,16 @@
 <span class="sd">    ================</span>
 <span class="sd">    namelist = List containing names for y-axes.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">assert</span> <span class="nb">type</span><span class="p">(</span><span class="n">objlist</span><span class="p">)</span> <span class="o">==</span> \
-        <span class="nb">list</span><span class="p">,</span> <span class="s1">&#39;seadict(): Inputs must be in lists&#39;</span>
+        <span class="nb">list</span><span class="p">,</span> <span class="s1">'seadict(): Inputs must be in lists'</span>
     <span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">args</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;</span><span class="si">{0}</span><span class="s1"> -- </span><span class="si">{1}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">args</span><span class="p">))</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'</span><span class="si">{0}</span><span class="s1"> -- </span><span class="si">{1}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">args</span><span class="p">))</span>
 
     <span class="n">nobj</span><span class="p">,</span> <span class="n">nname</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">objlist</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">namelist</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">nobj</span><span class="o">!=</span><span class="n">nname</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;seadict(): Lengths of object list and names list must be equal&#39;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'seadict(): Lengths of object list and names list must be equal'</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">pass</span>
 
@@ -903,9 +903,9 @@
 
 <div class="viewcode-block" id="multisea">
 <a class="viewcode-back" href="../../autosummary/spacepy.seapy.html#spacepy.seapy.multisea">[docs]</a>
-<span class="k">def</span> <span class="nf">multisea</span><span class="p">(</span><span class="n">dictobj</span><span class="p">,</span> <span class="n">n_cols</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">epochline</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">usrlimx</span><span class="o">=</span><span class="p">[],</span> <span class="n">usrlimy</span><span class="o">=</span><span class="p">[],</span>
-    <span class="n">xunits</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">zunits</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">zlog</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Function to create multipanel plot of superposed epoch analyses.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">multisea</span><span class="p">(</span><span class="n">dictobj</span><span class="p">,</span> <span class="n">n_cols</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">epochline</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">usrlimx</span><span class="o">=</span><span class="p">[],</span> <span class="n">usrlimy</span><span class="o">=</span><span class="p">[],</span>
+    <span class="n">xunits</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">zunits</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">zlog</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Function to create multipanel plot of superposed epoch analyses.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ==========</span>
@@ -924,10 +924,10 @@
 <span class="sd">    Returns</span>
 <span class="sd">    =======</span>
 <span class="sd">    Plot of input object median and bounds (ci, mad, quartiles - see sea()).</span>
-<span class="sd">    If keyword &#39;show&#39; is False, output is a plot object.</span>
+<span class="sd">    If keyword 'show' is False, output is a plot object.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">import</span> <span class="nn">matplotlib.ticker</span> <span class="k">as</span> <span class="nn">tik</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.ticker</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tik</span>
 
     <span class="n">keys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">dictobj</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
     <span class="n">pld</span><span class="p">,</span> <span class="n">ply</span><span class="p">,</span> <span class="n">plx</span><span class="p">,</span> <span class="n">ylab</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
@@ -944,7 +944,7 @@
             <span class="n">ply</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dictobj</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="o">.</span><span class="n">y</span><span class="p">)</span> <span class="c1">#ply (Plot Y)</span>
 
     <span class="k">if</span> <span class="n">n_cols</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;multisea(): Multiple column output not yet implemented&#39;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'multisea(): Multiple column output not yet implemented'</span><span class="p">)</span>
         <span class="n">n_fig</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">dictobj</span><span class="p">)</span> <span class="c1">#force single column output for now</span>
         <span class="n">fignum</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="n">n_fig</span><span class="o">+</span><span class="mi">1</span><span class="p">))</span>
         <span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
@@ -956,7 +956,7 @@
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_fig</span><span class="p">):</span>
         <span class="c1">#loop over each subplot</span>
         <span class="c1">#create subplot panel number</span>
-        <span class="n">dum</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">n_fig</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39;1&#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">fignum</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+        <span class="n">dum</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">n_fig</span><span class="p">)</span><span class="o">+</span><span class="s1">'1'</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">fignum</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
         <span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="n">dum</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">pld</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">ndim</span><span class="o">==</span><span class="mi">2</span><span class="p">:</span> <span class="c1">#if semean/median 2D, do colour-plot</span>
             <span class="k">if</span> <span class="n">zlog</span><span class="p">:</span>
@@ -968,14 +968,14 @@
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">zunits</span><span class="p">)</span><span class="o">&gt;=</span><span class="mi">1</span><span class="p">:</span>
                 <span class="n">hc1</span><span class="o">.</span><span class="n">set_label</span><span class="p">(</span><span class="n">zunits</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span> <span class="c1">#else do line plot</span>
-            <span class="n">ax_b</span> <span class="o">=</span> <span class="n">dictobj</span><span class="p">[</span><span class="n">keylist</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xquan</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">yquan</span><span class="o">=</span><span class="n">ylab</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">epochline</span><span class="o">=</span><span class="n">epochline</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="n">dum</span><span class="p">)</span>
+            <span class="n">ax_b</span> <span class="o">=</span> <span class="n">dictobj</span><span class="p">[</span><span class="n">keylist</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xquan</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">yquan</span><span class="o">=</span><span class="n">ylab</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">epochline</span><span class="o">=</span><span class="n">epochline</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="n">dum</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">i</span><span class="o">==</span><span class="n">n_fig</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span>
             <span class="c1">#Add x-label to bottom panel</span>
             <span class="k">if</span> <span class="n">xunits</span><span class="p">:</span>
-                <span class="n">xlab</span> <span class="o">=</span> <span class="s1">&#39;Time since epoch [&#39;</span> <span class="o">+</span> <span class="n">xunits</span> <span class="o">+</span> <span class="s1">&#39;]&#39;</span>
+                <span class="n">xlab</span> <span class="o">=</span> <span class="s1">'Time since epoch ['</span> <span class="o">+</span> <span class="n">xunits</span> <span class="o">+</span> <span class="s1">']'</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">xlab</span> <span class="o">=</span> <span class="s1">&#39;Time since epoch&#39;</span>
+                <span class="n">xlab</span> <span class="o">=</span> <span class="s1">'Time since epoch'</span>
             <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="n">xlab</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">usrlimx</span><span class="p">:</span>
@@ -997,8 +997,8 @@
 
 <div class="viewcode-block" id="readepochs">
 <a class="viewcode-back" href="../../autosummary/spacepy.seapy.html#spacepy.seapy.readepochs">[docs]</a>
-<span class="k">def</span> <span class="nf">readepochs</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="n">iso</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">isofmt</span><span class="o">=</span><span class="s2">&quot;%Y-%m-</span><span class="si">%d</span><span class="s2">T%H:%M:%S&quot;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read epochs from text file assuming YYYY MM DD hh mm ss format</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">readepochs</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="n">iso</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">isofmt</span><span class="o">=</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2">T%H:%M:%S"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Read epochs from text file assuming YYYY MM DD hh mm ss format</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ==========</span>
@@ -1013,9 +1013,9 @@
 <span class="sd">    =======</span>
 <span class="sd">    epochs (type=list)</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">iso</span><span class="o">==</span><span class="kc">False</span><span class="p">:</span>
-        <span class="kn">from</span> <span class="nn">numpy</span> <span class="kn">import</span> <span class="n">loadtxt</span><span class="p">,</span> <span class="n">zeros</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">loadtxt</span><span class="p">,</span> <span class="n">zeros</span>
 
         <span class="n">intime</span> <span class="o">=</span> <span class="n">loadtxt</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
         <span class="n">dum</span> <span class="o">=</span> <span class="n">zeros</span><span class="p">([</span><span class="n">intime</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="mi">6</span><span class="p">])</span>
@@ -1028,7 +1028,7 @@
             <span class="nb">int</span><span class="p">(</span><span class="n">dum</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="mi">2</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">dum</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="mi">3</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">dum</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="mi">4</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">dum</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="mi">5</span><span class="p">]))</span>
             <span class="n">epochs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dtobj</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">fh</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span><span class="s1">&#39;r&#39;</span><span class="p">)</span>
+        <span class="n">fh</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span><span class="s1">'r'</span><span class="p">)</span>
         <span class="n">intime</span> <span class="o">=</span> <span class="n">fh</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
         <span class="n">epochs</span><span class="o">=</span><span class="p">[]</span>
         <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">intime</span><span class="p">:</span>
@@ -1041,9 +1041,9 @@
 
 <div class="viewcode-block" id="sea_signif">
 <a class="viewcode-back" href="../../autosummary/spacepy.seapy.html#spacepy.seapy.sea_signif">[docs]</a>
-<span class="k">def</span> <span class="nf">sea_signif</span><span class="p">(</span><span class="n">obj1</span><span class="p">,</span> <span class="n">obj2</span><span class="p">,</span> <span class="n">test</span><span class="o">=</span><span class="s1">&#39;KS&#39;</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">xquan</span> <span class="o">=</span> <span class="s1">&#39;Time Since Epoch&#39;</span><span class="p">,</span>
-        <span class="n">yquan</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">xunits</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">yunits</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">epochline</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">usrlimy</span><span class="o">=</span><span class="p">[]):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Test for similarity between distributions at each lag in two 1-D SEAs</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">sea_signif</span><span class="p">(</span><span class="n">obj1</span><span class="p">,</span> <span class="n">obj2</span><span class="p">,</span> <span class="n">test</span><span class="o">=</span><span class="s1">'KS'</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">xquan</span> <span class="o">=</span> <span class="s1">'Time Since Epoch'</span><span class="p">,</span>
+        <span class="n">yquan</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">xunits</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">yunits</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">epochline</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">usrlimy</span><span class="o">=</span><span class="p">[]):</span>
+<span class="w">    </span><span class="sd">"""Test for similarity between distributions at each lag in two 1-D SEAs</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ==========</span>
@@ -1056,14 +1056,14 @@
 <span class="sd">    Other Parameters</span>
 <span class="sd">    ================</span>
 <span class="sd">    test</span>
-<span class="sd">        (default = &#39;KS&#39;) Test to apply at each lag:</span>
+<span class="sd">        (default = 'KS') Test to apply at each lag:</span>
 <span class="sd">        KS is 2-smaple Kolmogorov-Smirnov; U is Mann-Whitney U-test</span>
 <span class="sd">    show</span>
 <span class="sd">        (default = True)</span>
 <span class="sd">    xquan</span>
-<span class="sd">        (default = &#39;Time since epoch&#39; (None)) - x-axis label.</span>
+<span class="sd">        (default = 'Time since epoch' (None)) - x-axis label.</span>
 <span class="sd">    yquan</span>
-<span class="sd">        (default = &#39;Time since epoch&#39; (None)) - y-axis label.</span>
+<span class="sd">        (default = 'Time since epoch' (None)) - y-axis label.</span>
 <span class="sd">    xunits</span>
 <span class="sd">        (default = None (None)) - x-axis units.</span>
 <span class="sd">    yunits</span>
@@ -1081,22 +1081,22 @@
 <span class="sd">    &gt;&gt;&gt; obj2.sea(storedata=True)</span>
 <span class="sd">    &gt;&gt;&gt; seapy.sea_signif(obj1, obj2)</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj1</span><span class="p">,</span> <span class="n">Sea</span><span class="p">)</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj2</span><span class="p">,</span> <span class="n">Sea</span><span class="p">)</span>
     <span class="k">except</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;Inputs must both be seapy.Sea() instances of same length&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Inputs must both be seapy.Sea() instances of same length"</span><span class="p">)</span>
 
-    <span class="n">keylist</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">prob</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;KS&#39;</span><span class="p">,</span><span class="s1">&#39;U&#39;</span><span class="p">],</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="n">keylist</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">prob</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'KS'</span><span class="p">,</span><span class="s1">'U'</span><span class="p">],</span> <span class="p">[],</span> <span class="p">[]</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">assert</span> <span class="n">test</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="ow">in</span> <span class="n">keylist</span>
     <span class="k">except</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">&quot;Test &quot;</span><span class="o">+</span><span class="bp">self</span><span class="o">.</span><span class="n">dtype</span><span class="o">+</span><span class="s2">&quot; not implemented, only &quot;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">keylist</span><span class="p">))</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"Test "</span><span class="o">+</span><span class="bp">self</span><span class="o">.</span><span class="n">dtype</span><span class="o">+</span><span class="s2">" not implemented, only "</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">keylist</span><span class="p">))</span>
 
-    <span class="kn">from</span> <span class="nn">scipy.stats</span> <span class="kn">import</span> <span class="n">ks_2samp</span><span class="p">,</span> <span class="n">mannwhitneyu</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">ks_2samp</span><span class="p">,</span> <span class="n">mannwhitneyu</span>
 
-    <span class="k">if</span> <span class="n">test</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">==</span> <span class="s1">&#39;KS&#39;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">test</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'KS'</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">obj1</span><span class="o">.</span><span class="n">datacube</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
                 <span class="n">tD</span><span class="p">,</span> <span class="n">tprobKS2</span> <span class="o">=</span> <span class="n">ks_2samp</span><span class="p">(</span><span class="n">obj1</span><span class="o">.</span><span class="n">datacube</span><span class="p">[:,</span><span class="n">x</span><span class="p">]</span><span class="o">.</span><span class="n">compressed</span><span class="p">(),</span>
@@ -1104,25 +1104,25 @@
                 <span class="n">S</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">tD</span><span class="p">)</span>
                 <span class="n">prob</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">tprobKS2</span><span class="p">)</span>
         <span class="k">except</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="s1">&#39;&#39;&#39;KS significance testing requires datacube attribute</span><span class="se">\n</span>
-<span class="s1">                Run sea() with kwarg storedata&#39;&#39;&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="s1">'''KS significance testing requires datacube attribute</span><span class="se">\n</span>
+<span class="s1">                Run sea() with kwarg storedata'''</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">test</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">==</span> <span class="s1">&#39;U&#39;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">test</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'U'</span><span class="p">:</span>
         <span class="k">for</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">obj1</span><span class="o">.</span><span class="n">datacube</span><span class="o">.</span><span class="n">transpose</span><span class="p">(),</span> <span class="n">obj2</span><span class="o">.</span><span class="n">datacube</span><span class="o">.</span><span class="n">transpose</span><span class="p">()):</span>
             <span class="n">tU</span><span class="p">,</span> <span class="n">tprobU</span> <span class="o">=</span> <span class="n">mannwhitneyu</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
             <span class="n">S</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">tU</span><span class="p">)</span>
             <span class="n">prob</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">tprobU</span><span class="o">*</span><span class="mi">2</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">xunits</span><span class="p">)</span><span class="o">&lt;</span><span class="mi">1</span><span class="p">:</span>
-        <span class="n">xlstr</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{0}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">xquan</span><span class="p">)</span>
+        <span class="n">xlstr</span> <span class="o">=</span> <span class="s1">'</span><span class="si">{0}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">xquan</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">xlstr</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{0}</span><span class="s1"> [</span><span class="si">{1}</span><span class="s1">]&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">xquan</span><span class="p">,</span> <span class="n">xunits</span><span class="p">)</span>
+        <span class="n">xlstr</span> <span class="o">=</span> <span class="s1">'</span><span class="si">{0}</span><span class="s1"> [</span><span class="si">{1}</span><span class="s1">]'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">xquan</span><span class="p">,</span> <span class="n">xunits</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">yquan</span><span class="p">)</span><span class="o">&gt;=</span><span class="mi">1</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">yunits</span><span class="p">)</span><span class="o">&gt;=</span><span class="mi">1</span><span class="p">:</span>
-        <span class="n">ylstr</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{0}</span><span class="s1"> [</span><span class="si">{1}</span><span class="s1">]&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">yquan</span><span class="p">,</span> <span class="n">yunits</span><span class="p">)</span>
+        <span class="n">ylstr</span> <span class="o">=</span> <span class="s1">'</span><span class="si">{0}</span><span class="s1"> [</span><span class="si">{1}</span><span class="s1">]'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">yquan</span><span class="p">,</span> <span class="n">yunits</span><span class="p">)</span>
     <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">yquan</span><span class="p">)</span><span class="o">&gt;=</span><span class="mi">1</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">yunits</span><span class="p">)</span><span class="o">&lt;</span><span class="mi">1</span><span class="p">:</span>
-        <span class="n">ylstr</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{0}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">yquan</span><span class="p">)</span>
+        <span class="n">ylstr</span> <span class="o">=</span> <span class="s1">'</span><span class="si">{0}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">yquan</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">ylstr</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+        <span class="n">ylstr</span> <span class="o">=</span> <span class="s1">''</span>
 
     <span class="c1">#set up plot panels</span>
     <span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
@@ -1132,21 +1132,21 @@
     <span class="n">ax1</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">212</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="p">[</span><span class="n">pos</span><span class="o">.</span><span class="n">bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mf">0.1</span><span class="p">,</span> <span class="n">pos</span><span class="o">.</span><span class="n">bounds</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="mf">0.25</span><span class="p">])</span>
     <span class="c1">#overlay superposed epochs</span>
     <span class="n">ax0</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">obj1</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">obj1</span><span class="o">.</span><span class="n">semedian</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
-    <span class="n">ax0</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">obj1</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">obj1</span><span class="o">.</span><span class="n">bound_high</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;royalblue&#39;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">)</span>
-    <span class="n">ax0</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">obj1</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">obj1</span><span class="o">.</span><span class="n">bound_low</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;royalblue&#39;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">)</span>
-    <span class="n">ax0</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">obj2</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">obj2</span><span class="o">.</span><span class="n">semedian</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;crimson&#39;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
-    <span class="n">ax0</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">obj2</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">obj2</span><span class="o">.</span><span class="n">bound_high</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;crimson&#39;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">)</span>
-    <span class="n">ax0</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">obj2</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">obj2</span><span class="o">.</span><span class="n">bound_low</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;crimson&#39;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">)</span>
+    <span class="n">ax0</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">obj1</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">obj1</span><span class="o">.</span><span class="n">bound_high</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'royalblue'</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">'--'</span><span class="p">)</span>
+    <span class="n">ax0</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">obj1</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">obj1</span><span class="o">.</span><span class="n">bound_low</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'royalblue'</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">'--'</span><span class="p">)</span>
+    <span class="n">ax0</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">obj2</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">obj2</span><span class="o">.</span><span class="n">semedian</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'crimson'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+    <span class="n">ax0</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">obj2</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">obj2</span><span class="o">.</span><span class="n">bound_high</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'crimson'</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">'--'</span><span class="p">)</span>
+    <span class="n">ax0</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">obj2</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">obj2</span><span class="o">.</span><span class="n">bound_low</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'crimson'</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">'--'</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">epochline</span><span class="p">:</span>
-        <span class="n">ax0</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">&#39;:&#39;</span><span class="p">)</span>
+        <span class="n">ax0</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">':'</span><span class="p">)</span>
     <span class="n">ax0</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">ylstr</span><span class="p">)</span>
     <span class="c1">#plot prob in lower panel</span>
-    <span class="n">ax1</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">obj1</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">prob</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;crimson&#39;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">&#39;-&#39;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">drawstyle</span><span class="o">=</span><span class="s1">&#39;steps-mid&#39;</span><span class="p">)</span>
-    <span class="n">ax1</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">obj1</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">obj1</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]],</span> <span class="p">[</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;royalblue&#39;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">&#39;:&#39;</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">obj1</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">prob</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'crimson'</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">'-'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">drawstyle</span><span class="o">=</span><span class="s1">'steps-mid'</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">obj1</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">obj1</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]],</span> <span class="p">[</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">'royalblue'</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">':'</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">epochline</span><span class="p">:</span>
-        <span class="n">ax1</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">&#39;:&#39;</span><span class="p">)</span>
+        <span class="n">ax1</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">':'</span><span class="p">)</span>
     <span class="n">ax1</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="n">xlstr</span><span class="p">)</span>
-    <span class="n">ax1</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Prob. of H0&#39;</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Prob. of H0'</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
         <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
@@ -1163,10 +1163,10 @@
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="../../index.html">
-              <img class="logo" src="../../_static/logo.png" alt="Logo"/>
+              <img class="logo" src="../../_static/logo.png" alt="Logo of SpacePy"/>
             </a></p>
 <search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
@@ -1182,7 +1182,7 @@
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -1203,7 +1203,7 @@
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2011-2024, The SpacePy Team.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.3.7.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
   </body>
 </html>

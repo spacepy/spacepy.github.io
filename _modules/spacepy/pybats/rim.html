@@ -4,15 +4,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>spacepy.pybats.rim &#8212; SpacePy v0.7.0 Manual</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b76e3c8a" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinxdoc.css?v=92e3d466" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=fd3f3429" />
+    <title>spacepy.pybats.rim &#8212; SpacePy v0.8.0 Manual</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinxdoc.css?v=21111a2e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css" />
     
-    <script src="../../../_static/documentation_options.js?v=fe7df9b0"></script>
-    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
         <script type="text/javascript" src="../../../_static/copybutton.js"></script>
     <link rel="icon" href="../../../_static/spacepy_favicon.ico"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -23,7 +23,7 @@
 <a href="../../../index.html"><img src="../../../_static/spacepy_logo.jpg" border="0" alt="spacepy_logo"/></a>
 </div>
 
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -52,27 +52,26 @@
             
   <h1>Source code for spacepy.pybats.rim</h1><div class="highlight"><pre>
 <span></span><span class="ch">#!/usr/bin/env python</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 <span class="sd">Classes, functions, and methods for reading, writing, and plotting output</span>
 <span class="sd">from the Ridley Ionosphere Model (RIM) and the similar legacy code,</span>
 <span class="sd">Ridley Serial.</span>
 
 <span class="sd">Copyright 2010 Los Alamos National Security, LLC.</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 
-<span class="kn">import</span> <span class="nn">os</span>
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">from</span> <span class="nn">spacepy</span> <span class="kn">import</span> <span class="n">deprecated</span>
-<span class="kn">from</span> <span class="nn">spacepy.plot</span> <span class="kn">import</span> <span class="n">set_target</span>
-<span class="kn">from</span> <span class="nn">spacepy.pybats</span> <span class="kn">import</span> <span class="n">PbData</span><span class="p">,</span> <span class="n">dmarray</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">spacepy.plot</span><span class="w"> </span><span class="kn">import</span> <span class="n">set_target</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">spacepy.pybats</span><span class="w"> </span><span class="kn">import</span> <span class="n">PbData</span><span class="p">,</span> <span class="n">dmarray</span>
 
 <div class="viewcode-block" id="get_iono_cb">
 <a class="viewcode-back" href="../../../autosummary/spacepy.pybats.rim.html#spacepy.pybats.rim.get_iono_cb">[docs]</a>
-<span class="k">def</span> <span class="nf">get_iono_cb</span><span class="p">(</span><span class="n">ct_name</span><span class="o">=</span><span class="s1">&#39;bwr&#39;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_iono_cb</span><span class="p">(</span><span class="n">ct_name</span><span class="o">=</span><span class="s1">'bwr'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">    Several custom colorbars used by RIM and AMIE have become standard when</span>
-<span class="sd">    visualizing data from these models.  These are &#39;blue_white_red&#39; and</span>
-<span class="sd">    &#39;white_red&#39;, used for data that have positive and negative values and</span>
+<span class="sd">    visualizing data from these models.  These are 'blue_white_red' and</span>
+<span class="sd">    'white_red', used for data that have positive and negative values and</span>
 <span class="sd">    for data that have only positive values, respectively.  This function</span>
 <span class="sd">    builds and returns these colorbars when called with the initials of the</span>
 <span class="sd">    color table name as the only argument.</span>
@@ -80,44 +79,44 @@
 <span class="sd">    Other Parameters</span>
 <span class="sd">    ================</span>
 <span class="sd">    ct_name : str</span>
-<span class="sd">       Select the color table.  Can be &#39;bwr&#39; for blue-white-red or &#39;wr&#39; for</span>
-<span class="sd">       white-red.  Defaults to &#39;bwr&#39;.</span>
+<span class="sd">       Select the color table.  Can be 'bwr' for blue-white-red or 'wr' for</span>
+<span class="sd">       white-red.  Defaults to 'bwr'.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    ========</span>
-<span class="sd">    &gt;&gt;&gt; bwr_map = get_iono_cb(&#39;bwr&#39;)</span>
-<span class="sd">    &gt;&gt;&gt; wr_map  = get_iono_cb(&#39;wr&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; bwr_map = get_iono_cb('bwr')</span>
+<span class="sd">    &gt;&gt;&gt; wr_map  = get_iono_cb('wr')</span>
 
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
 
-    <span class="kn">from</span> <span class="nn">matplotlib.colors</span> <span class="kn">import</span> <span class="n">LinearSegmentedColormap</span> <span class="k">as</span> <span class="n">lsc</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearSegmentedColormap</span> <span class="k">as</span> <span class="n">lsc</span>
 
-    <span class="k">if</span> <span class="n">ct_name</span><span class="o">==</span><span class="s1">&#39;bwr&#39;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">ct_name</span><span class="o">==</span><span class="s1">'bwr'</span><span class="p">:</span>
         <span class="n">table</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s1">&#39;red&#39;</span><span class="p">:</span>  <span class="p">[(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">.0</span><span class="p">),(</span><span class="mf">.34</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">),(</span><span class="mf">.5</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">),(</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">)],</span>
-            <span class="s1">&#39;green&#39;</span><span class="p">:[(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">),(</span><span class="mf">.35</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">),(</span><span class="mf">.66</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">),(</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">)],</span>
-            <span class="s1">&#39;blue&#39;</span> <span class="p">:[(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">),(</span><span class="mf">.5</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">),(</span><span class="mf">.66</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">),(</span><span class="mf">.85</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">),(</span><span class="mf">1.</span><span class="p">,</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.1</span><span class="p">)]</span>
+            <span class="s1">'red'</span><span class="p">:</span>  <span class="p">[(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">.0</span><span class="p">),(</span><span class="mf">.34</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">),(</span><span class="mf">.5</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">),(</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">)],</span>
+            <span class="s1">'green'</span><span class="p">:[(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">),(</span><span class="mf">.35</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">),(</span><span class="mf">.66</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">),(</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">)],</span>
+            <span class="s1">'blue'</span> <span class="p">:[(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">),(</span><span class="mf">.5</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">),(</span><span class="mf">.66</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">),(</span><span class="mf">.85</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">),(</span><span class="mf">1.</span><span class="p">,</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.1</span><span class="p">)]</span>
             <span class="p">}</span>
-        <span class="n">cmap</span> <span class="o">=</span> <span class="n">lsc</span><span class="p">(</span><span class="s1">&#39;blue_white_red&#39;</span><span class="p">,</span><span class="n">table</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">ct_name</span><span class="o">==</span><span class="s1">&#39;wr&#39;</span><span class="p">:</span>
+        <span class="n">cmap</span> <span class="o">=</span> <span class="n">lsc</span><span class="p">(</span><span class="s1">'blue_white_red'</span><span class="p">,</span><span class="n">table</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">ct_name</span><span class="o">==</span><span class="s1">'wr'</span><span class="p">:</span>
         <span class="n">table</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s1">&#39;red&#39;</span><span class="p">:</span>  <span class="p">[(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">),(</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">)],</span>
-            <span class="s1">&#39;green&#39;</span><span class="p">:[(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">),(</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">)],</span>
-            <span class="s1">&#39;blue&#39;</span> <span class="p">:[(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">),(</span><span class="mf">1.</span><span class="p">,</span><span class="mf">.0</span><span class="p">,</span><span class="mf">.0</span><span class="p">)]</span>
+            <span class="s1">'red'</span><span class="p">:</span>  <span class="p">[(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">),(</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">)],</span>
+            <span class="s1">'green'</span><span class="p">:[(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">),(</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">)],</span>
+            <span class="s1">'blue'</span> <span class="p">:[(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">),(</span><span class="mf">1.</span><span class="p">,</span><span class="mf">.0</span><span class="p">,</span><span class="mf">.0</span><span class="p">)]</span>
             <span class="p">}</span>
-        <span class="n">cmap</span> <span class="o">=</span> <span class="n">lsc</span><span class="p">(</span><span class="s1">&#39;white_red&#39;</span><span class="p">,</span><span class="n">table</span><span class="p">)</span>
+        <span class="n">cmap</span> <span class="o">=</span> <span class="n">lsc</span><span class="p">(</span><span class="s1">'white_red'</span><span class="p">,</span><span class="n">table</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">cmap</span></div>
 
 
 <div class="viewcode-block" id="tex_label">
 <a class="viewcode-back" href="../../../autosummary/spacepy.pybats.rim.html#spacepy.pybats.rim.tex_label">[docs]</a>
-<span class="k">def</span> <span class="nf">tex_label</span><span class="p">(</span><span class="n">varname</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">tex_label</span><span class="p">(</span><span class="n">varname</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">    Many variable names used in the Ridley Ionosphere Model look much better</span>
 <span class="sd">    in LaTeX format with their proper Greek letters.  This function takes</span>
 <span class="sd">    a variable name, and if it is recognized, returns a properly formatted</span>
-<span class="sd">    string that uses MatPlotLib&#39;s MathText functionality to display the</span>
+<span class="sd">    string that uses MatPlotLib's MathText functionality to display the</span>
 <span class="sd">    proper characters.  If it is not recognized, the varname is returned.</span>
 
 <span class="sd">    Parameters</span>
@@ -127,24 +126,24 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    ========</span>
-<span class="sd">    &gt;&gt;&gt;tex_label(&#39;n_phi&#39;)</span>
-<span class="sd">    &#39;\\Phi_{Ionosphere}&#39;</span>
-<span class="sd">    &gt;&gt;&gt;tex_label(&#39;Not Recognized&#39;)</span>
-<span class="sd">    &#39;Not Recognized&#39;</span>
+<span class="sd">    &gt;&gt;&gt;tex_label('n_phi')</span>
+<span class="sd">    '\\Phi_{Ionosphere}'</span>
+<span class="sd">    &gt;&gt;&gt;tex_label('Not Recognized')</span>
+<span class="sd">    'Not Recognized'</span>
 
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
 
-    <span class="k">if</span> <span class="n">varname</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span><span class="o">==</span><span class="s1">&#39;n_&#39;</span> <span class="ow">or</span> <span class="n">varname</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span><span class="o">==</span><span class="s1">&#39;s_&#39;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">varname</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span><span class="o">==</span><span class="s1">'n_'</span> <span class="ow">or</span> <span class="n">varname</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span><span class="o">==</span><span class="s1">'s_'</span><span class="p">:</span>
         <span class="n">varname</span><span class="o">=</span><span class="n">varname</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span>
 
     <span class="n">known</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s1">&#39;phi&#39;</span><span class="p">:</span> <span class="sa">r</span><span class="s1">&#39;$\Phi_</span><span class="si">{Ionosphere}</span><span class="s1">$&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;sigmah&#39;</span><span class="p">:</span><span class="sa">r</span><span class="s1">&#39;$\sigma_</span><span class="si">{Hall}</span><span class="s1">$&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;sigmap&#39;</span><span class="p">:</span><span class="sa">r</span><span class="s1">&#39;$\sigma_</span><span class="si">{Peder}</span><span class="s1">$&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;jr&#39;</span><span class="p">:</span><span class="sa">r</span><span class="s1">&#39;$J_</span><span class="si">{radial}</span><span class="s1">$&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;mA/m^2&#39;</span><span class="p">:</span><span class="sa">r</span><span class="s1">&#39;$\mu A/m^</span><span class="si">{2}</span><span class="s1">$&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;W/m2&#39;</span><span class="p">:</span><span class="sa">r</span><span class="s1">&#39;$W/m^2$&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;eV&#39;</span><span class="p">:</span><span class="s1">&#39;$eV$&#39;</span>
+        <span class="s1">'phi'</span><span class="p">:</span> <span class="sa">r</span><span class="s1">'$\Phi_</span><span class="si">{Ionosphere}</span><span class="s1">$'</span><span class="p">,</span>
+        <span class="s1">'sigmah'</span><span class="p">:</span><span class="sa">r</span><span class="s1">'$\sigma_</span><span class="si">{Hall}</span><span class="s1">$'</span><span class="p">,</span>
+        <span class="s1">'sigmap'</span><span class="p">:</span><span class="sa">r</span><span class="s1">'$\sigma_</span><span class="si">{Peder}</span><span class="s1">$'</span><span class="p">,</span>
+        <span class="s1">'jr'</span><span class="p">:</span><span class="sa">r</span><span class="s1">'$J_</span><span class="si">{radial}</span><span class="s1">$'</span><span class="p">,</span>
+        <span class="s1">'mA/m^2'</span><span class="p">:</span><span class="sa">r</span><span class="s1">'$\mu A/m^</span><span class="si">{2}</span><span class="s1">$'</span><span class="p">,</span>
+        <span class="s1">'W/m2'</span><span class="p">:</span><span class="sa">r</span><span class="s1">'$W/m^2$'</span><span class="p">,</span>
+        <span class="s1">'eV'</span><span class="p">:</span><span class="s1">'$eV$'</span>
         <span class="p">}</span>
 
 
@@ -158,62 +157,62 @@
 
 <div class="viewcode-block" id="Iono">
 <a class="viewcode-back" href="../../../autosummary/spacepy.pybats.rim.Iono.html#spacepy.pybats.rim.Iono">[docs]</a>
-<span class="k">class</span> <span class="nc">Iono</span><span class="p">(</span><span class="n">PbData</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Iono</span><span class="p">(</span><span class="n">PbData</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">    A class for handling 2D output from the Ridley Ionosphere Model.</span>
 <span class="sd">    Instantiate an object as follows:</span>
 
-<span class="sd">    &gt;&gt;&gt; iono = rim.Iono(&#39;filename.idl&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; iono = rim.Iono('filename.idl')</span>
 
 <span class="sd">    ...where filename.idl is the name of a RIM 2D output file.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
 
 <div class="viewcode-block" id="Iono.__init__">
 <a class="viewcode-back" href="../../../autosummary/spacepy.pybats.rim.Iono.html#spacepy.pybats.rim.Iono.__init__">[docs]</a>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">infile</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">infile</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">Iono</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;file&#39;</span><span class="p">]</span><span class="o">=</span><span class="n">infile</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'file'</span><span class="p">]</span><span class="o">=</span><span class="n">infile</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">readascii</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="Iono.readascii">
 <a class="viewcode-back" href="../../../autosummary/spacepy.pybats.rim.Iono.html#spacepy.pybats.rim.Iono.readascii">[docs]</a>
-    <span class="k">def</span> <span class="nf">readascii</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">        Read an ascii &quot;.idl&quot; output file and load the contents into the object.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">readascii</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">        Read an ascii ".idl" output file and load the contents into the object.</span>
+<span class="sd">        '''</span>
 
-        <span class="kn">from</span> <span class="nn">sys</span> <span class="kn">import</span> <span class="n">version_info</span>
-        <span class="kn">import</span> <span class="nn">re</span>
-        <span class="kn">import</span> <span class="nn">datetime</span> <span class="k">as</span> <span class="nn">dt</span>
-        <span class="kn">from</span> <span class="nn">numpy</span> <span class="kn">import</span> <span class="n">zeros</span><span class="p">,</span> <span class="n">reshape</span>
-        <span class="kn">import</span> <span class="nn">gzip</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">sys</span><span class="w"> </span><span class="kn">import</span> <span class="n">version_info</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">zeros</span><span class="p">,</span> <span class="n">reshape</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">gzip</span>
 
         <span class="c1"># slurp entire file.</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;file&#39;</span><span class="p">][</span><span class="o">-</span><span class="mi">3</span><span class="p">:]</span><span class="o">==</span><span class="s1">&#39;.gz&#39;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'file'</span><span class="p">][</span><span class="o">-</span><span class="mi">3</span><span class="p">:]</span><span class="o">==</span><span class="s1">'.gz'</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
-                <span class="n">infile</span> <span class="o">=</span> <span class="n">gzip</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;file&#39;</span><span class="p">],</span><span class="s1">&#39;rt&#39;</span><span class="p">)</span>
+                <span class="n">infile</span> <span class="o">=</span> <span class="n">gzip</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'file'</span><span class="p">],</span><span class="s1">'rt'</span><span class="p">)</span>
             <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span> <span class="c1">#Python2.7 (Windows) compatibility</span>
-                <span class="n">infile</span> <span class="o">=</span> <span class="n">gzip</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;file&#39;</span><span class="p">])</span>
+                <span class="n">infile</span> <span class="o">=</span> <span class="n">gzip</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'file'</span><span class="p">])</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">infile</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;file&#39;</span><span class="p">],</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span>
+            <span class="n">infile</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'file'</span><span class="p">],</span> <span class="s1">'r'</span><span class="p">)</span>
         <span class="n">raw</span> <span class="o">=</span> <span class="n">infile</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
         <span class="n">infile</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
         <span class="c1"># Parse header</span>
-        <span class="n">title</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="n">raw</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">&#39;TITLE</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;title&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">title</span><span class="p">[</span><span class="n">title</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">&#39;&quot;&#39;</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">:</span><span class="n">title</span><span class="o">.</span><span class="n">rindex</span><span class="p">(</span><span class="s1">&#39;&quot;&#39;</span><span class="p">)]</span>
+        <span class="n">title</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="n">raw</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">'TITLE</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'title'</span><span class="p">]</span> <span class="o">=</span> <span class="n">title</span><span class="p">[</span><span class="n">title</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">'"'</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">:</span><span class="n">title</span><span class="o">.</span><span class="n">rindex</span><span class="p">(</span><span class="s1">'"'</span><span class="p">)]</span>
 
-        <span class="n">i</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">&#39;NUMERICAL VALUES</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;nvars&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;ntheta&#39;</span><span class="p">]</span><span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;nphi&#39;</span><span class="p">]</span>  <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">'NUMERICAL VALUES</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'nvars'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'ntheta'</span><span class="p">]</span><span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'nphi'</span><span class="p">]</span>  <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
 
         <span class="c1"># Convenience:</span>
-        <span class="n">nphi</span><span class="p">,</span> <span class="n">ntheta</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;nphi&#39;</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;ntheta&#39;</span><span class="p">]</span>
+        <span class="n">nphi</span><span class="p">,</span> <span class="n">ntheta</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'nphi'</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'ntheta'</span><span class="p">]</span>
 
-        <span class="n">i</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">&#39;TIME</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;time&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">'TIME</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'time'</span><span class="p">]</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span>
             <span class="nb">int</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]),</span>      <span class="c1">#year</span>
             <span class="nb">int</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]),</span>      <span class="c1">#month</span>
             <span class="nb">int</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]),</span>      <span class="c1">#day</span>
@@ -223,39 +222,39 @@
             <span class="nb">int</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">7</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span><span class="o">*</span><span class="mi">1000</span>  <span class="c1">#microsec</span>
             <span class="p">)</span>
 
-        <span class="n">i</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">&#39;SIMULATION</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;iter&#39;</span><span class="p">]</span>    <span class="o">=</span>   <span class="nb">int</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;simtime&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">'SIMULATION</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'iter'</span><span class="p">]</span>    <span class="o">=</span>   <span class="nb">int</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'simtime'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
 
-        <span class="n">i</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">&#39;DIPOLE TILT</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">'DIPOLE TILT</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">tilt</span> <span class="o">=</span> <span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">tilt</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">tilt</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
 
-        <span class="n">i</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">&#39;VARIABLE LIST</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">'VARIABLE LIST</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
         <span class="n">namevar</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">units</span>   <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="n">i</span><span class="o">+</span><span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;nvars&#39;</span><span class="p">]</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
-            <span class="n">match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;\s*\d+\s+([\w\s\W]+)\[([\w\s\W]+)\]&#39;</span><span class="p">,</span><span class="n">raw</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="n">i</span><span class="o">+</span><span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'nvars'</span><span class="p">]</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+            <span class="n">match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s1">'\s*\d+\s+([\w\s\W]+)\[([\w\s\W]+)\]'</span><span class="p">,</span><span class="n">raw</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
             <span class="k">if</span> <span class="n">match</span><span class="p">:</span>
                 <span class="n">name</span> <span class="o">=</span> <span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
                 <span class="n">namevar</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
                 <span class="n">units</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Could not parse </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">raw</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Could not parse </span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">raw</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
 
 
         <span class="c1">### Read all data ###</span>
 
         <span class="c1"># Create data arrays</span>
-        <span class="n">nPts</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;ntheta&#39;</span><span class="p">]</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;nphi&#39;</span><span class="p">]</span>
+        <span class="n">nPts</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'ntheta'</span><span class="p">]</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'nphi'</span><span class="p">]</span>
         <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">namevar</span><span class="p">:</span>
-            <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;n_&#39;</span><span class="o">+</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">dmarray</span><span class="p">(</span><span class="n">zeros</span><span class="p">(</span><span class="n">nPts</span><span class="p">),</span> <span class="p">{</span><span class="s1">&#39;units&#39;</span><span class="p">:</span><span class="n">units</span><span class="p">[</span><span class="n">key</span><span class="p">]})</span>
-            <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;s_&#39;</span><span class="o">+</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">dmarray</span><span class="p">(</span><span class="n">zeros</span><span class="p">(</span><span class="n">nPts</span><span class="p">),</span> <span class="p">{</span><span class="s1">&#39;units&#39;</span><span class="p">:</span><span class="n">units</span><span class="p">[</span><span class="n">key</span><span class="p">]})</span>
-        <span class="n">i</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">&#39;BEGIN NORTHERN HEMISPHERE</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span>
+            <span class="bp">self</span><span class="p">[</span><span class="s1">'n_'</span><span class="o">+</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">dmarray</span><span class="p">(</span><span class="n">zeros</span><span class="p">(</span><span class="n">nPts</span><span class="p">),</span> <span class="p">{</span><span class="s1">'units'</span><span class="p">:</span><span class="n">units</span><span class="p">[</span><span class="n">key</span><span class="p">]})</span>
+            <span class="bp">self</span><span class="p">[</span><span class="s1">'s_'</span><span class="o">+</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">dmarray</span><span class="p">(</span><span class="n">zeros</span><span class="p">(</span><span class="n">nPts</span><span class="p">),</span> <span class="p">{</span><span class="s1">'units'</span><span class="p">:</span><span class="n">units</span><span class="p">[</span><span class="n">key</span><span class="p">]})</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">'BEGIN NORTHERN HEMISPHERE</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span>
 
         <span class="c1"># Some compilers insert line breaks automatically when fortran format</span>
-        <span class="c1"># string is not adequately specified.  Let&#39;s see if that&#39;s the</span>
+        <span class="c1"># string is not adequately specified.  Let's see if that's the</span>
         <span class="c1"># case here: how many lines does it take to cover all variables?</span>
         <span class="n">nvars</span><span class="p">,</span> <span class="n">nvarline</span><span class="p">,</span> <span class="n">nwrap</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">namevar</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>
         <span class="k">while</span> <span class="n">nvarline</span><span class="o">&lt;</span><span class="n">nvars</span><span class="p">:</span>
@@ -269,32 +268,32 @@
             <span class="n">iLine</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="n">j</span><span class="o">*</span><span class="n">nwrap</span>
             <span class="k">for</span> <span class="n">iwrap</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nwrap</span><span class="p">):</span>
                 <span class="n">parts</span> <span class="o">+=</span> <span class="n">raw</span><span class="p">[</span><span class="n">iLine</span><span class="o">+</span><span class="n">iwrap</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
-            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;nvars&#39;</span><span class="p">]):</span>
-                <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;n_&#39;</span><span class="o">+</span><span class="n">namevar</span><span class="p">[</span><span class="n">k</span><span class="p">]][</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">parts</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
-        <span class="n">i</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">&#39;BEGIN SOUTHERN HEMISPHERE</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span>
+            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'nvars'</span><span class="p">]):</span>
+                <span class="bp">self</span><span class="p">[</span><span class="s1">'n_'</span><span class="o">+</span><span class="n">namevar</span><span class="p">[</span><span class="n">k</span><span class="p">]][</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">parts</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">'BEGIN SOUTHERN HEMISPHERE</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span>
         <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nPts</span><span class="p">):</span>
             <span class="n">parts</span> <span class="o">=</span> <span class="p">[]</span>
             <span class="n">iLine</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="n">j</span><span class="o">*</span><span class="n">nwrap</span>
             <span class="k">for</span> <span class="n">iwrap</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nwrap</span><span class="p">):</span>
                 <span class="n">parts</span> <span class="o">+=</span> <span class="n">raw</span><span class="p">[</span><span class="n">iLine</span><span class="o">+</span><span class="n">iwrap</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
-            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;nvars&#39;</span><span class="p">]):</span>
-                <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;s_&#39;</span><span class="o">+</span><span class="n">namevar</span><span class="p">[</span><span class="n">k</span><span class="p">]][</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">parts</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'nvars'</span><span class="p">]):</span>
+                <span class="bp">self</span><span class="p">[</span><span class="s1">'s_'</span><span class="o">+</span><span class="n">namevar</span><span class="p">[</span><span class="n">k</span><span class="p">]][</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">parts</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
 
         <span class="c1"># Create 2-D arrays.</span>
         <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">namevar</span><span class="p">:</span>
-            <span class="n">nkey</span><span class="p">,</span> <span class="n">skey</span> <span class="o">=</span> <span class="s1">&#39;n_&#39;</span><span class="o">+</span><span class="n">key</span><span class="p">,</span> <span class="s1">&#39;s_&#39;</span><span class="o">+</span><span class="n">key</span>
-            <span class="bp">self</span><span class="p">[</span><span class="n">nkey</span><span class="p">]</span> <span class="o">=</span> <span class="n">reshape</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="n">nkey</span><span class="p">],</span> <span class="p">(</span><span class="n">ntheta</span><span class="p">,</span> <span class="n">nphi</span><span class="p">),</span> <span class="n">order</span><span class="o">=</span><span class="s1">&#39;F&#39;</span><span class="p">)</span>
-            <span class="bp">self</span><span class="p">[</span><span class="n">skey</span><span class="p">]</span> <span class="o">=</span> <span class="n">reshape</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="n">skey</span><span class="p">],</span> <span class="p">(</span><span class="n">ntheta</span><span class="p">,</span> <span class="n">nphi</span><span class="p">),</span> <span class="n">order</span><span class="o">=</span><span class="s1">&#39;F&#39;</span><span class="p">)</span>
+            <span class="n">nkey</span><span class="p">,</span> <span class="n">skey</span> <span class="o">=</span> <span class="s1">'n_'</span><span class="o">+</span><span class="n">key</span><span class="p">,</span> <span class="s1">'s_'</span><span class="o">+</span><span class="n">key</span>
+            <span class="bp">self</span><span class="p">[</span><span class="n">nkey</span><span class="p">]</span> <span class="o">=</span> <span class="n">reshape</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="n">nkey</span><span class="p">],</span> <span class="p">(</span><span class="n">ntheta</span><span class="p">,</span> <span class="n">nphi</span><span class="p">),</span> <span class="n">order</span><span class="o">=</span><span class="s1">'F'</span><span class="p">)</span>
+            <span class="bp">self</span><span class="p">[</span><span class="n">skey</span><span class="p">]</span> <span class="o">=</span> <span class="n">reshape</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="n">skey</span><span class="p">],</span> <span class="p">(</span><span class="n">ntheta</span><span class="p">,</span> <span class="n">nphi</span><span class="p">),</span> <span class="n">order</span><span class="o">=</span><span class="s1">'F'</span><span class="p">)</span>
 
         <span class="c1"># Some extra grid info:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">dlon</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;n_psi&#39;</span>  <span class="p">][</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">]</span><span class="o">-</span><span class="bp">self</span><span class="p">[</span><span class="s1">&#39;n_psi&#39;</span>  <span class="p">][</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">dlat</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;n_theta&#39;</span><span class="p">][</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="bp">self</span><span class="p">[</span><span class="s1">&#39;n_theta&#39;</span><span class="p">][</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dlon</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">'n_psi'</span>  <span class="p">][</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">]</span><span class="o">-</span><span class="bp">self</span><span class="p">[</span><span class="s1">'n_psi'</span>  <span class="p">][</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dlat</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">'n_theta'</span><span class="p">][</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="bp">self</span><span class="p">[</span><span class="s1">'n_theta'</span><span class="p">][</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="Iono.calc_j">
 <a class="viewcode-back" href="../../../autosummary/spacepy.pybats.rim.Iono.html#spacepy.pybats.rim.Iono.calc_j">[docs]</a>
-    <span class="k">def</span> <span class="nf">calc_j</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">calc_j</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">        Calculate total horizontal current as related values.  Each will be</span>
 <span class="sd">        stored into *self* using the typical key-value approach.  Calculations</span>
 <span class="sd">        are done for both the northern and southern hemisphere with the</span>
@@ -314,37 +313,37 @@
 
 <span class="sd">        Examples</span>
 <span class="sd">        ========</span>
-<span class="sd">        &gt;&gt;&gt; a = rim.Iono(&#39;spacepy/tests/data/pybats_test/it000321_104510_000.idl.gz&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; a = rim.Iono('spacepy/tests/data/pybats_test/it000321_104510_000.idl.gz')</span>
 <span class="sd">        &gt;&gt;&gt; a.calc_j()</span>
-<span class="sd">        &gt;&gt;&gt; print(a[&#39;n_jphi&#39;])</span>
+<span class="sd">        &gt;&gt;&gt; print(a['n_jphi'])</span>
 
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
 
         <span class="c1"># Loop over hemispheres:</span>
-        <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;n_&#39;</span><span class="p">,</span> <span class="s1">&#39;s_&#39;</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'n_'</span><span class="p">,</span> <span class="s1">'s_'</span><span class="p">):</span>
             <span class="c1"># Calculate total horizontal current</span>
-            <span class="bp">self</span><span class="p">[</span><span class="n">h</span><span class="o">+</span><span class="s1">&#39;j&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span>  <span class="bp">self</span><span class="p">[</span><span class="n">h</span><span class="o">+</span><span class="s1">&#39;jx&#39;</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span>
-                                  <span class="o">+</span> <span class="bp">self</span><span class="p">[</span><span class="n">h</span><span class="o">+</span><span class="s1">&#39;jy&#39;</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span>
-                                  <span class="o">+</span> <span class="bp">self</span><span class="p">[</span><span class="n">h</span><span class="o">+</span><span class="s1">&#39;jz&#39;</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span> <span class="p">)</span>
+            <span class="bp">self</span><span class="p">[</span><span class="n">h</span><span class="o">+</span><span class="s1">'j'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span>  <span class="bp">self</span><span class="p">[</span><span class="n">h</span><span class="o">+</span><span class="s1">'jx'</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span>
+                                  <span class="o">+</span> <span class="bp">self</span><span class="p">[</span><span class="n">h</span><span class="o">+</span><span class="s1">'jy'</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span>
+                                  <span class="o">+</span> <span class="bp">self</span><span class="p">[</span><span class="n">h</span><span class="o">+</span><span class="s1">'jz'</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span> <span class="p">)</span>
 
             <span class="c1"># Calculate total azimuthal current (i.e., electrojets):</span>
-            <span class="bp">self</span><span class="p">[</span><span class="n">h</span><span class="o">+</span><span class="s1">&#39;jphi&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="n">h</span><span class="o">+</span><span class="s1">&#39;jy&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="mf">180.</span> <span class="o">*</span> <span class="bp">self</span><span class="p">[</span><span class="n">h</span><span class="o">+</span><span class="s1">&#39;psi&#39;</span><span class="p">])</span> \
-                <span class="o">-</span> <span class="bp">self</span><span class="p">[</span><span class="n">h</span><span class="o">+</span><span class="s1">&#39;jx&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="mf">180.</span> <span class="o">*</span> <span class="bp">self</span><span class="p">[</span><span class="n">h</span><span class="o">+</span><span class="s1">&#39;psi&#39;</span><span class="p">])</span>
+            <span class="bp">self</span><span class="p">[</span><span class="n">h</span><span class="o">+</span><span class="s1">'jphi'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="n">h</span><span class="o">+</span><span class="s1">'jy'</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="mf">180.</span> <span class="o">*</span> <span class="bp">self</span><span class="p">[</span><span class="n">h</span><span class="o">+</span><span class="s1">'psi'</span><span class="p">])</span> \
+                <span class="o">-</span> <span class="bp">self</span><span class="p">[</span><span class="n">h</span><span class="o">+</span><span class="s1">'jx'</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="mf">180.</span> <span class="o">*</span> <span class="bp">self</span><span class="p">[</span><span class="n">h</span><span class="o">+</span><span class="s1">'psi'</span><span class="p">])</span>
 
         <span class="k">return</span> <span class="kc">True</span></div>
 
 
 <div class="viewcode-block" id="Iono.calc_I">
 <a class="viewcode-back" href="../../../autosummary/spacepy.pybats.rim.Iono.html#spacepy.pybats.rim.Iono.calc_I">[docs]</a>
-    <span class="k">def</span> <span class="nf">calc_I</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">calc_I</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">        Integrate radial current to get the following values:</span>
 <span class="sd">        I:     The total radial current over one hemisphere.</span>
 <span class="sd">        Iup:   The total upward current over one hemisphere.</span>
 <span class="sd">        Idown: The total downward current over one hemisphere.</span>
 
 <span class="sd">        Values are stored in the object with the prefix ``n_`` or ``s_``</span>
-<span class="sd">        to indicate the hemisphere and may be accessed via self[&#39;n_I&#39;], etc.</span>
+<span class="sd">        to indicate the hemisphere and may be accessed via self['n_I'], etc.</span>
 
 <span class="sd">        Values are stored in units of mega Amps.</span>
 
@@ -355,11 +354,11 @@
 
 <span class="sd">        Examples</span>
 <span class="sd">        ========</span>
-<span class="sd">        &gt;&gt;&gt; a = rim.Iono(&#39;spacepy/tests/data/pybats_test/it000321_104510_000.idl.gz&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; a = rim.Iono('spacepy/tests/data/pybats_test/it000321_104510_000.idl.gz')</span>
 <span class="sd">        &gt;&gt;&gt; a.calc_I()</span>
-<span class="sd">        &gt;&gt;&gt; print(a[&#39;n_Iup&#39;])</span>
+<span class="sd">        &gt;&gt;&gt; print(a['n_Iup'])</span>
 
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
 
         <span class="c1"># Calculate some physically meaningful values/units</span>
         <span class="n">units</span> <span class="o">=</span> <span class="mf">1E-6</span><span class="o">*</span><span class="mf">1E-6</span>  <span class="c1"># micro amps to amps, amps to MegaAmps</span>
@@ -369,33 +368,33 @@
 
         <span class="c1"># -----NORTHERN HEMISPHERE-----</span>
         <span class="c1"># Get relevant values:</span>
-        <span class="n">colat</span>     <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;n_theta&#39;</span><span class="p">]</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="mf">180.</span>
-        <span class="n">integrand</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;n_jr&#39;</span><span class="p">]</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">colat</span><span class="p">)</span><span class="o">*</span><span class="n">dTheta</span><span class="o">*</span><span class="n">dPhi</span>
-        <span class="c1"># Get locations of &quot;up&quot; and &quot;down&quot;</span>
-        <span class="n">loc_up</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;n_jr&#39;</span><span class="p">]</span><span class="o">&gt;</span><span class="mi">0</span>
-        <span class="n">loc_do</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;n_jr&#39;</span><span class="p">]</span><span class="o">&lt;</span><span class="mi">0</span>
-        <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;n_I&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="n">units</span><span class="o">*</span><span class="n">R</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">integrand</span><span class="p">)</span>
-        <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;n_Iup&#39;</span><span class="p">]</span>   <span class="o">=</span> <span class="n">units</span><span class="o">*</span><span class="n">R</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">integrand</span><span class="p">[</span><span class="n">loc_up</span><span class="p">])</span>
-        <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;n_Idown&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">units</span><span class="o">*</span><span class="n">R</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">integrand</span><span class="p">[</span><span class="n">loc_do</span><span class="p">])</span>
+        <span class="n">colat</span>     <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">'n_theta'</span><span class="p">]</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="mf">180.</span>
+        <span class="n">integrand</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">'n_jr'</span><span class="p">]</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">colat</span><span class="p">)</span><span class="o">*</span><span class="n">dTheta</span><span class="o">*</span><span class="n">dPhi</span>
+        <span class="c1"># Get locations of "up" and "down"</span>
+        <span class="n">loc_up</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">'n_jr'</span><span class="p">]</span><span class="o">&gt;</span><span class="mi">0</span>
+        <span class="n">loc_do</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">'n_jr'</span><span class="p">]</span><span class="o">&lt;</span><span class="mi">0</span>
+        <span class="bp">self</span><span class="p">[</span><span class="s1">'n_I'</span><span class="p">]</span>     <span class="o">=</span> <span class="n">units</span><span class="o">*</span><span class="n">R</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">integrand</span><span class="p">)</span>
+        <span class="bp">self</span><span class="p">[</span><span class="s1">'n_Iup'</span><span class="p">]</span>   <span class="o">=</span> <span class="n">units</span><span class="o">*</span><span class="n">R</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">integrand</span><span class="p">[</span><span class="n">loc_up</span><span class="p">])</span>
+        <span class="bp">self</span><span class="p">[</span><span class="s1">'n_Idown'</span><span class="p">]</span> <span class="o">=</span> <span class="n">units</span><span class="o">*</span><span class="n">R</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">integrand</span><span class="p">[</span><span class="n">loc_do</span><span class="p">])</span>
 
         <span class="c1"># -----SOUTHERN HEMISPHERE-----</span>
         <span class="c1"># Get relevant values:</span>
-        <span class="n">colat</span>     <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;s_theta&#39;</span><span class="p">]</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="mf">180.</span>
-        <span class="n">integrand</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;s_jr&#39;</span><span class="p">]</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">colat</span><span class="p">)</span><span class="o">*</span><span class="n">dTheta</span><span class="o">*</span><span class="n">dPhi</span>
-        <span class="c1"># Get locations of &quot;up&quot; and &quot;down&quot;</span>
-        <span class="n">loc_up</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;s_jr&#39;</span><span class="p">]</span><span class="o">&gt;</span><span class="mi">0</span>
-        <span class="n">loc_do</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;s_jr&#39;</span><span class="p">]</span><span class="o">&lt;</span><span class="mi">0</span>
-        <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;s_I&#39;</span><span class="p">]</span>     <span class="o">=</span> <span class="n">units</span><span class="o">*</span><span class="n">R</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">integrand</span><span class="p">)</span>
-        <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;s_Iup&#39;</span><span class="p">]</span>   <span class="o">=</span> <span class="n">units</span><span class="o">*</span><span class="n">R</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">integrand</span><span class="p">[</span><span class="n">loc_up</span><span class="p">])</span>
-        <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;s_Idown&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">units</span><span class="o">*</span><span class="n">R</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">integrand</span><span class="p">[</span><span class="n">loc_do</span><span class="p">])</span></div>
+        <span class="n">colat</span>     <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">'s_theta'</span><span class="p">]</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="mf">180.</span>
+        <span class="n">integrand</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">'s_jr'</span><span class="p">]</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">colat</span><span class="p">)</span><span class="o">*</span><span class="n">dTheta</span><span class="o">*</span><span class="n">dPhi</span>
+        <span class="c1"># Get locations of "up" and "down"</span>
+        <span class="n">loc_up</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">'s_jr'</span><span class="p">]</span><span class="o">&gt;</span><span class="mi">0</span>
+        <span class="n">loc_do</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">'s_jr'</span><span class="p">]</span><span class="o">&lt;</span><span class="mi">0</span>
+        <span class="bp">self</span><span class="p">[</span><span class="s1">'s_I'</span><span class="p">]</span>     <span class="o">=</span> <span class="n">units</span><span class="o">*</span><span class="n">R</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">integrand</span><span class="p">)</span>
+        <span class="bp">self</span><span class="p">[</span><span class="s1">'s_Iup'</span><span class="p">]</span>   <span class="o">=</span> <span class="n">units</span><span class="o">*</span><span class="n">R</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">integrand</span><span class="p">[</span><span class="n">loc_up</span><span class="p">])</span>
+        <span class="bp">self</span><span class="p">[</span><span class="s1">'s_Idown'</span><span class="p">]</span> <span class="o">=</span> <span class="n">units</span><span class="o">*</span><span class="n">R</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">integrand</span><span class="p">[</span><span class="n">loc_do</span><span class="p">])</span></div>
 
 
 <div class="viewcode-block" id="Iono.add_cont">
 <a class="viewcode-back" href="../../../autosummary/spacepy.pybats.rim.Iono.html#spacepy.pybats.rim.Iono.add_cont">[docs]</a>
-    <span class="k">def</span> <span class="nf">add_cont</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">maxz</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">lines</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_cont</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">maxz</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">lines</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
                  <span class="n">cmap</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">add_cbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="mi">111</span><span class="p">,</span>
                  <span class="n">xticksize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">yticksize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">max_colat</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">        Create a polar contour of variable *var*.  Plot will be either drawn</span>
 <span class="sd">        on a new matplotlib figure and axes, or you can specify a plot target</span>
 <span class="sd">        using the *target* kwarg.</span>
@@ -436,11 +435,11 @@
 <span class="sd">        max_colat : real</span>
 <span class="sd">            Set the co-latitude range of the plot, in degrees.  Defaults to 40.</span>
 <span class="sd">        cmap : str</span>
-<span class="sd">            Set the colormap.  Default is to use Matplotlib&#39;s &quot;Reds&quot; for data</span>
-<span class="sd">            that is strictly positive and &quot;Seismic&quot; for diverging data.</span>
+<span class="sd">            Set the colormap.  Default is to use Matplotlib's "Reds" for data</span>
+<span class="sd">            that is strictly positive and "Seismic" for diverging data.</span>
 <span class="sd">            Alternatively, legacy Ridley Ionosphere Model color maps can be</span>
-<span class="sd">            loaded using &quot;l_wr&quot; (white red) or &quot;l_bwr&quot; (blue-white-red),</span>
-<span class="sd">            where the &quot;l\\_&quot; prefix indicates legacy and not Matplotlib color maps.</span>
+<span class="sd">            loaded using "l_wr" (white red) or "l_bwr" (blue-white-red),</span>
+<span class="sd">            where the "l\\_" prefix indicates legacy and not Matplotlib color maps.</span>
 <span class="sd">        add_cbar : bool</span>
 <span class="sd">            Add colorbar to plot.  Default is **False** which will</span>
 <span class="sd">            not add one to the plot.</span>
@@ -453,13 +452,13 @@
 
 <span class="sd">        Extra keywords are passed to the contourf routine.</span>
 
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="c1"># Get only what we need to decrease runtime.</span>
-        <span class="kn">from</span> <span class="nn">math</span> <span class="kn">import</span> <span class="n">pi</span>
-        <span class="kn">from</span> <span class="nn">numpy</span> <span class="kn">import</span> <span class="n">linspace</span>
-        <span class="kn">from</span> <span class="nn">matplotlib.colors</span> <span class="kn">import</span> <span class="n">Normalize</span>
-        <span class="kn">from</span> <span class="nn">matplotlib.ticker</span> <span class="kn">import</span> <span class="n">MaxNLocator</span><span class="p">,</span> <span class="n">MultipleLocator</span>
-        <span class="kn">from</span> <span class="nn">matplotlib.pyplot</span> <span class="kn">import</span> <span class="n">clabel</span><span class="p">,</span> <span class="n">colorbar</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">pi</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">linspace</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">Normalize</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.ticker</span><span class="w"> </span><span class="kn">import</span> <span class="n">MaxNLocator</span><span class="p">,</span> <span class="n">MultipleLocator</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="kn">import</span> <span class="n">clabel</span><span class="p">,</span> <span class="n">colorbar</span>
 
         <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">set_target</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">polar</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="n">loc</span><span class="p">)</span>
 
@@ -467,12 +466,12 @@
 
         <span class="c1"># user defined variables may not have hemisphere marking.</span>
         <span class="c1"># Assume nothern hemi in those cases.</span>
-        <span class="k">if</span> <span class="n">hemi</span><span class="o">!=</span><span class="s1">&#39;n_&#39;</span> <span class="ow">and</span> <span class="n">hemi</span><span class="o">!=</span><span class="s1">&#39;s_&#39;</span><span class="p">:</span> <span class="n">hemi</span> <span class="o">=</span> <span class="s1">&#39;n_&#39;</span>
+        <span class="k">if</span> <span class="n">hemi</span><span class="o">!=</span><span class="s1">'n_'</span> <span class="ow">and</span> <span class="n">hemi</span><span class="o">!=</span><span class="s1">'s_'</span><span class="p">:</span> <span class="n">hemi</span> <span class="o">=</span> <span class="s1">'n_'</span>
 
         <span class="c1"># Set levels and ticks:</span>
         <span class="k">if</span> <span class="n">label</span><span class="o">==</span><span class="kc">None</span><span class="p">:</span>
             <span class="n">label</span><span class="o">=</span><span class="n">tex_label</span><span class="p">(</span><span class="n">var</span><span class="p">)</span>
-        <span class="n">lt_labels</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;06&#39;</span><span class="p">,</span>    <span class="n">label</span><span class="p">,</span> <span class="s1">&#39;18&#39;</span><span class="p">,</span>   <span class="s1">&#39;00&#39;</span><span class="p">]</span>
+        <span class="n">lt_labels</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'06'</span><span class="p">,</span>    <span class="n">label</span><span class="p">,</span> <span class="s1">'18'</span><span class="p">,</span>   <span class="s1">'00'</span><span class="p">]</span>
         <span class="n">xticks</span>    <span class="o">=</span> <span class="p">[</span>   <span class="mi">0</span><span class="p">,</span>   <span class="n">pi</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span>   <span class="n">pi</span><span class="p">,</span> <span class="mi">3</span><span class="o">*</span><span class="n">pi</span><span class="o">/</span><span class="mi">2</span><span class="p">]</span>
         <span class="n">lct</span> <span class="o">=</span> <span class="n">MultipleLocator</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
         <span class="n">minz</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
@@ -490,19 +489,19 @@
         <span class="c1"># Get color map if not given:</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">cmap</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="mf">0.0</span><span class="p">:</span>
-                <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;Reds&#39;</span>
+                <span class="n">cmap</span><span class="o">=</span><span class="s1">'Reds'</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;seismic&#39;</span>
+                <span class="n">cmap</span><span class="o">=</span><span class="s1">'seismic'</span>
         <span class="c1"># Search for legacy maps:</span>
-        <span class="k">elif</span> <span class="s1">&#39;l_&#39;</span> <span class="ow">in</span> <span class="n">cmap</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="s1">'l_'</span> <span class="ow">in</span> <span class="n">cmap</span><span class="p">:</span>
             <span class="n">cmap</span><span class="o">=</span><span class="n">get_iono_cb</span><span class="p">(</span><span class="n">cmap</span><span class="p">[</span><span class="mi">2</span><span class="p">:])</span>
 
         <span class="c1"># Set the latitude based on hemisphere:</span>
-        <span class="n">theta</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="n">hemi</span><span class="o">+</span><span class="s1">&#39;theta&#39;</span><span class="p">]</span>
-        <span class="k">if</span> <span class="s1">&#39;s_&#39;</span> <span class="ow">in</span> <span class="n">hemi</span><span class="p">:</span> <span class="n">theta</span> <span class="o">=</span> <span class="mi">180</span><span class="o">-</span><span class="bp">self</span><span class="p">[</span><span class="n">hemi</span><span class="o">+</span><span class="s1">&#39;theta&#39;</span><span class="p">]</span>
+        <span class="n">theta</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="n">hemi</span><span class="o">+</span><span class="s1">'theta'</span><span class="p">]</span>
+        <span class="k">if</span> <span class="s1">'s_'</span> <span class="ow">in</span> <span class="n">hemi</span><span class="p">:</span> <span class="n">theta</span> <span class="o">=</span> <span class="mi">180</span><span class="o">-</span><span class="bp">self</span><span class="p">[</span><span class="n">hemi</span><span class="o">+</span><span class="s1">'theta'</span><span class="p">]</span>
 
         <span class="c1"># Create contour:</span>
-        <span class="n">cnt1</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">contourf</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="n">hemi</span><span class="o">+</span><span class="s1">&#39;psi&#39;</span><span class="p">]</span><span class="o">*</span><span class="n">pi</span><span class="o">/</span><span class="mf">180.0</span><span class="o">+</span><span class="n">pi</span><span class="o">/</span><span class="mf">2.</span><span class="p">,</span> <span class="n">theta</span><span class="p">,</span>
+        <span class="n">cnt1</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">contourf</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="n">hemi</span><span class="o">+</span><span class="s1">'psi'</span><span class="p">]</span><span class="o">*</span><span class="n">pi</span><span class="o">/</span><span class="mf">180.0</span><span class="o">+</span><span class="n">pi</span><span class="o">/</span><span class="mf">2.</span><span class="p">,</span> <span class="n">theta</span><span class="p">,</span>
                            <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="n">var</span><span class="p">]),</span> <span class="n">levs</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">crange</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">,</span>
                            <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="c1"># Set xtick label size, increase font of top label.</span>
@@ -512,14 +511,14 @@
 
         <span class="k">if</span> <span class="n">lines</span><span class="p">:</span>
             <span class="n">nk</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">n</span><span class="o">/</span><span class="mf">3.0</span><span class="p">))</span>
-            <span class="n">cnt2</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="n">hemi</span><span class="o">+</span><span class="s1">&#39;psi&#39;</span><span class="p">]</span><span class="o">*</span><span class="n">pi</span><span class="o">/</span><span class="mf">180.0</span><span class="o">+</span><span class="n">pi</span><span class="o">/</span><span class="mf">2.</span><span class="p">,</span> <span class="n">theta</span><span class="p">,</span>
-                              <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="n">var</span><span class="p">]),</span> <span class="n">nk</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">)</span>
-            <span class="c1">#clabel(cnt2,fmt=&#39;%3i&#39;,fontsize=10)</span>
+            <span class="n">cnt2</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="n">hemi</span><span class="o">+</span><span class="s1">'psi'</span><span class="p">]</span><span class="o">*</span><span class="n">pi</span><span class="o">/</span><span class="mf">180.0</span><span class="o">+</span><span class="n">pi</span><span class="o">/</span><span class="mf">2.</span><span class="p">,</span> <span class="n">theta</span><span class="p">,</span>
+                              <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="n">var</span><span class="p">]),</span> <span class="n">nk</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="s1">'k'</span><span class="p">)</span>
+            <span class="c1">#clabel(cnt2,fmt='%3i',fontsize=10)</span>
 
         <span class="k">if</span> <span class="n">add_cbar</span><span class="p">:</span>
             <span class="n">cbarticks</span> <span class="o">=</span> <span class="n">MaxNLocator</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
             <span class="n">cbar</span> <span class="o">=</span> <span class="n">colorbar</span><span class="p">(</span><span class="n">cnt1</span><span class="p">,</span> <span class="n">ticks</span><span class="o">=</span><span class="n">cbarticks</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.75</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mf">0.08</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
-            <span class="n">cbar</span><span class="o">.</span><span class="n">set_label</span><span class="p">(</span><span class="n">tex_label</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;units&#39;</span><span class="p">]))</span>
+            <span class="n">cbar</span><span class="o">.</span><span class="n">set_label</span><span class="p">(</span><span class="n">tex_label</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'units'</span><span class="p">]))</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">cbar</span><span class="o">=</span><span class="kc">False</span>
         <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="n">xticks</span><span class="p">)</span>
@@ -528,12 +527,12 @@
         <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="n">max_colat</span><span class="p">])</span>
 
         <span class="c1"># Use text function to manually add pretty ticks.</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">set_yticklabels</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">)</span> <span class="c1"># old ticks off.</span>
-        <span class="n">opts</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;size&#39;</span><span class="p">:</span><span class="n">yticksize</span><span class="p">,</span> <span class="s1">&#39;rotation&#39;</span><span class="p">:</span><span class="o">-</span><span class="mi">45</span><span class="p">,</span> <span class="s1">&#39;ha&#39;</span><span class="p">:</span><span class="s1">&#39;center&#39;</span><span class="p">,</span> <span class="s1">&#39;va&#39;</span><span class="p">:</span><span class="s1">&#39;center&#39;</span><span class="p">}</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_yticklabels</span><span class="p">(</span><span class="s1">''</span><span class="p">)</span> <span class="c1"># old ticks off.</span>
+        <span class="n">opts</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'size'</span><span class="p">:</span><span class="n">yticksize</span><span class="p">,</span> <span class="s1">'rotation'</span><span class="p">:</span><span class="o">-</span><span class="mi">45</span><span class="p">,</span> <span class="s1">'ha'</span><span class="p">:</span><span class="s1">'center'</span><span class="p">,</span> <span class="s1">'va'</span><span class="p">:</span><span class="s1">'center'</span><span class="p">}</span>
         <span class="k">for</span> <span class="n">theta</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">80.</span><span class="p">,</span><span class="mf">70.</span><span class="p">,</span><span class="mf">60.</span><span class="p">]:</span>
-            <span class="n">txt</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{:02.0f}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span><span class="o">+</span><span class="sa">r</span><span class="s1">&#39;$^{\circ}$&#39;</span>
-            <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">pi</span><span class="o">/</span><span class="mf">4.</span><span class="p">,</span> <span class="mf">90.</span><span class="o">-</span><span class="n">theta</span><span class="p">,</span> <span class="n">txt</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;w&#39;</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s1">&#39;heavy&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">opts</span><span class="p">)</span>
-            <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">pi</span><span class="o">/</span><span class="mf">4.</span><span class="p">,</span> <span class="mf">90.</span><span class="o">-</span><span class="n">theta</span><span class="p">,</span> <span class="n">txt</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s1">&#39;light&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">opts</span><span class="p">)</span>
+            <span class="n">txt</span> <span class="o">=</span> <span class="s1">'</span><span class="si">{:02.0f}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span><span class="o">+</span><span class="sa">r</span><span class="s1">'$^{\circ}$'</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">pi</span><span class="o">/</span><span class="mf">4.</span><span class="p">,</span> <span class="mf">90.</span><span class="o">-</span><span class="n">theta</span><span class="p">,</span> <span class="n">txt</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'w'</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s1">'heavy'</span><span class="p">,</span> <span class="o">**</span><span class="n">opts</span><span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">pi</span><span class="o">/</span><span class="mf">4.</span><span class="p">,</span> <span class="mf">90.</span><span class="o">-</span><span class="n">theta</span><span class="p">,</span> <span class="n">txt</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s1">'light'</span><span class="p">,</span> <span class="o">**</span><span class="n">opts</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span><span class="p">,</span> <span class="n">cnt1</span><span class="p">,</span> <span class="n">cbar</span></div>
 </div>
@@ -541,58 +540,58 @@
 
 <div class="viewcode-block" id="OvalDebugFile">
 <a class="viewcode-back" href="../../../autosummary/spacepy.pybats.rim.OvalDebugFile.html#spacepy.pybats.rim.OvalDebugFile">[docs]</a>
-<span class="k">class</span> <span class="nc">OvalDebugFile</span><span class="p">(</span><span class="n">PbData</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">OvalDebugFile</span><span class="p">(</span><span class="n">PbData</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">    The auroral oval calculations in RIM may spit out special debug files that</span>
 <span class="sd">    are extremely useful.  This class handles reading and plotting the data</span>
 <span class="sd">    contained within those files.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
 
 <div class="viewcode-block" id="OvalDebugFile.__init__">
 <a class="viewcode-back" href="../../../autosummary/spacepy.pybats.rim.OvalDebugFile.html#spacepy.pybats.rim.OvalDebugFile.__init__">[docs]</a>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">infile</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">infile</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">OvalDebugFile</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;file&#39;</span><span class="p">]</span><span class="o">=</span><span class="n">infile</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'file'</span><span class="p">]</span><span class="o">=</span><span class="n">infile</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_readascii</span><span class="p">()</span></div>
 
 
-    <span class="k">def</span> <span class="nf">_readascii</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_readascii</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">        Loads data &amp; populates object upon instantiation.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
 
-        <span class="kn">import</span> <span class="nn">datetime</span> <span class="k">as</span> <span class="nn">dt</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
 
         <span class="c1"># Slurp in lines:</span>
-        <span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;file&#39;</span><span class="p">])</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'file'</span><span class="p">])</span>
         <span class="n">lines</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
         <span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
         <span class="c1"># Parse header to get longitude in radians:</span>
         <span class="n">l</span> <span class="o">=</span> <span class="n">lines</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-        <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;lon&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">l</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;=&#39;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="mf">180.</span>
+        <span class="bp">self</span><span class="p">[</span><span class="s1">'lon'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">l</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'='</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="mf">180.</span>
         <span class="n">l</span> <span class="o">=</span> <span class="n">lines</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 
         <span class="c1"># Some helper vars:</span>
-        <span class="n">nLons</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;lon&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">size</span>
+        <span class="n">nLons</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">'lon'</span><span class="p">]</span><span class="o">.</span><span class="n">size</span>
         <span class="n">nLine</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
 
         <span class="c1"># Create container arrays:</span>
-        <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;time&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">nLine</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
-        <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;oval&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span> <span class="p">(</span><span class="n">nLine</span><span class="p">,</span> <span class="n">nLons</span><span class="p">)</span> <span class="p">)</span>
+        <span class="bp">self</span><span class="p">[</span><span class="s1">'time'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">nLine</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+        <span class="bp">self</span><span class="p">[</span><span class="s1">'oval'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span> <span class="p">(</span><span class="n">nLine</span><span class="p">,</span> <span class="n">nLons</span><span class="p">)</span> <span class="p">)</span>
 
         <span class="c1"># Parse rest of file:</span>
         <span class="k">for</span> <span class="n">j</span><span class="p">,</span><span class="n">l</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">lines</span><span class="p">):</span>
-            <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;time&#39;</span><span class="p">][</span><span class="n">j</span><span class="p">]</span>   <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">l</span><span class="p">[:</span><span class="mi">19</span><span class="p">],</span> <span class="s1">&#39;%Y %m </span><span class="si">%d</span><span class="s1"> %H %M %S&#39;</span><span class="p">)</span>
-            <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;oval&#39;</span><span class="p">][</span><span class="n">j</span><span class="p">,:]</span> <span class="o">=</span> <span class="n">l</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">7</span><span class="p">:]</span>
+            <span class="bp">self</span><span class="p">[</span><span class="s1">'time'</span><span class="p">][</span><span class="n">j</span><span class="p">]</span>   <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">l</span><span class="p">[:</span><span class="mi">19</span><span class="p">],</span> <span class="s1">'%Y %m </span><span class="si">%d</span><span class="s1"> %H %M %S'</span><span class="p">)</span>
+            <span class="bp">self</span><span class="p">[</span><span class="s1">'oval'</span><span class="p">][</span><span class="n">j</span><span class="p">,:]</span> <span class="o">=</span> <span class="n">l</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">7</span><span class="p">:]</span>
 
 
 <div class="viewcode-block" id="OvalDebugFile.get_oval">
 <a class="viewcode-back" href="../../../autosummary/spacepy.pybats.rim.OvalDebugFile.html#spacepy.pybats.rim.OvalDebugFile.get_oval">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_oval</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="n">interp</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_oval</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="n">interp</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">        Given a datetime, *time*, interpolate the oval position to that time.</span>
-<span class="sd">        If *time* is outside the range of self[&#39;time&#39;], an exception will be</span>
+<span class="sd">        If *time* is outside the range of self['time'], an exception will be</span>
 <span class="sd">        raised.  Linear interpolation is used unless kwarg *interp* is False.</span>
 <span class="sd">        In that case, the value of the oval nearest to *time* will be used</span>
 <span class="sd">        without interpolation.</span>
@@ -618,42 +617,42 @@
 <span class="sd">        Examples</span>
 <span class="sd">        ========</span>
 <span class="sd">        &gt;&gt;&gt;</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
 
-        <span class="kn">from</span> <span class="nn">matplotlib.dates</span> <span class="kn">import</span> <span class="n">date2num</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.dates</span><span class="w"> </span><span class="kn">import</span> <span class="n">date2num</span>
 
-        <span class="c1"># If *time* is outside the bounds of self[&#39;time&#39;], raise exception</span>
+        <span class="c1"># If *time* is outside the bounds of self['time'], raise exception</span>
         <span class="c1"># to avoid extrapolation.</span>
-        <span class="k">if</span> <span class="n">time</span><span class="o">&lt;</span><span class="bp">self</span><span class="p">[</span><span class="s1">&#39;time&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="ow">or</span> <span class="n">time</span><span class="o">&gt;</span><span class="bp">self</span><span class="p">[</span><span class="s1">&#39;time&#39;</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Given time outside object range &#39;</span> <span class="o">+</span>
-                             <span class="s1">&#39;and requires extrapolation&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">time</span><span class="o">&lt;</span><span class="bp">self</span><span class="p">[</span><span class="s1">'time'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="ow">or</span> <span class="n">time</span><span class="o">&gt;</span><span class="bp">self</span><span class="p">[</span><span class="s1">'time'</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Given time outside object range '</span> <span class="o">+</span>
+                             <span class="s1">'and requires extrapolation'</span><span class="p">)</span>
 
         <span class="c1"># Turn datetimes into numbers.</span>
         <span class="n">time</span>     <span class="o">=</span> <span class="n">date2num</span><span class="p">(</span><span class="n">time</span><span class="p">)</span>
-        <span class="n">ovaltime</span> <span class="o">=</span> <span class="n">date2num</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="s1">&#39;time&#39;</span><span class="p">])</span>
+        <span class="n">ovaltime</span> <span class="o">=</span> <span class="n">date2num</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="s1">'time'</span><span class="p">])</span>
 
         <span class="c1"># Start by obtaining the indices of the time array that bound</span>
-        <span class="n">index</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="s1">&#39;time&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+        <span class="n">index</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="s1">'time'</span><span class="p">]</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
         <span class="n">i1</span> <span class="o">=</span> <span class="n">index</span><span class="p">[</span><span class="n">time</span><span class="o">&gt;=</span><span class="n">ovaltime</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="c1"># Value before time</span>
         <span class="n">i2</span> <span class="o">=</span> <span class="n">index</span><span class="p">[</span><span class="n">time</span><span class="o">&lt;=</span><span class="n">ovaltime</span><span class="p">][</span> <span class="mi">0</span><span class="p">]</span> <span class="c1"># Value after time</span>
 
         <span class="c1"># Check for exact matches:</span>
         <span class="n">dT1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">ovaltime</span><span class="p">[</span><span class="n">i1</span><span class="p">]</span><span class="o">-</span><span class="n">time</span><span class="p">)</span>
         <span class="n">dT2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">ovaltime</span><span class="p">[</span><span class="n">i2</span><span class="p">]</span><span class="o">-</span><span class="n">time</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">dT1</span><span class="o">==</span><span class="mi">0</span><span class="p">:</span> <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;oval&#39;</span><span class="p">][</span><span class="n">i1</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">dT2</span><span class="o">==</span><span class="mi">0</span><span class="p">:</span> <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;oval&#39;</span><span class="p">][</span><span class="n">i2</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">dT1</span><span class="o">==</span><span class="mi">0</span><span class="p">:</span> <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="s1">'oval'</span><span class="p">][</span><span class="n">i1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">dT2</span><span class="o">==</span><span class="mi">0</span><span class="p">:</span> <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="s1">'oval'</span><span class="p">][</span><span class="n">i2</span><span class="p">]</span>
 
         <span class="c1"># If no interpolation, just send back nearest neighbor:</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">interp</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">dT1</span><span class="o">&lt;</span><span class="n">dT2</span><span class="p">:</span>
-                <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;oval&#39;</span><span class="p">][</span><span class="n">i1</span><span class="p">]</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="s1">'oval'</span><span class="p">][</span><span class="n">i1</span><span class="p">]</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;oval&#39;</span><span class="p">][</span><span class="n">i2</span><span class="p">]</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="s1">'oval'</span><span class="p">][</span><span class="n">i2</span><span class="p">]</span>
 
         <span class="c1"># If interpolation, get slope and y-intercept vectors:</span>
         <span class="n">dT</span> <span class="o">=</span> <span class="n">ovaltime</span><span class="p">[</span><span class="n">i2</span><span class="p">]</span><span class="o">-</span><span class="n">ovaltime</span><span class="p">[</span><span class="n">i1</span><span class="p">]</span>
-        <span class="n">m</span>  <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="s1">&#39;oval&#39;</span><span class="p">][</span><span class="n">i2</span><span class="p">]</span><span class="o">-</span><span class="bp">self</span><span class="p">[</span><span class="s1">&#39;oval&#39;</span><span class="p">][</span><span class="n">i1</span><span class="p">])</span><span class="o">/</span><span class="n">dT</span>
-        <span class="n">b</span>  <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;oval&#39;</span><span class="p">][</span><span class="n">i2</span><span class="p">]</span> <span class="o">-</span> <span class="n">m</span><span class="o">*</span><span class="n">ovaltime</span><span class="p">[</span><span class="n">i2</span><span class="p">]</span>
+        <span class="n">m</span>  <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="s1">'oval'</span><span class="p">][</span><span class="n">i2</span><span class="p">]</span><span class="o">-</span><span class="bp">self</span><span class="p">[</span><span class="s1">'oval'</span><span class="p">][</span><span class="n">i1</span><span class="p">])</span><span class="o">/</span><span class="n">dT</span>
+        <span class="n">b</span>  <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">'oval'</span><span class="p">][</span><span class="n">i2</span><span class="p">]</span> <span class="o">-</span> <span class="n">m</span><span class="o">*</span><span class="n">ovaltime</span><span class="p">[</span><span class="n">i2</span><span class="p">]</span>
 
         <span class="c1"># Interpolate and return:</span>
         <span class="k">return</span> <span class="n">m</span><span class="o">*</span><span class="n">time</span> <span class="o">+</span> <span class="n">b</span></div>
@@ -662,8 +661,8 @@
 
 <div class="viewcode-block" id="OvalDebugFile.add_oval_line">
 <a class="viewcode-back" href="../../../autosummary/spacepy.pybats.rim.OvalDebugFile.html#spacepy.pybats.rim.OvalDebugFile.add_oval_line">[docs]</a>
-    <span class="k">def</span> <span class="nf">add_oval_line</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_oval_line</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">        Adds the location of the auroral oval at time *time* as a line plot on to</span>
 <span class="sd">        *target*, which must be a Matplotlib figure/axes.</span>
 
@@ -678,7 +677,7 @@
 <span class="sd">        time : integer or datetime</span>
 <span class="sd">           Sets the time at which to plot the line.  If an integer is used,</span>
 <span class="sd">           the integer is used to index the internal array naively.  If a</span>
-<span class="sd">           datetime object is given and is within the bounds of self[&#39;time&#39;],</span>
+<span class="sd">           datetime object is given and is within the bounds of self['time'],</span>
 <span class="sd">           the oval location will be interpolated to *time*.  Control of the</span>
 <span class="sd">           interpolation happens via the *interp* keyword.</span>
 
@@ -708,15 +707,15 @@
 <span class="sd">        Examples</span>
 <span class="sd">        ========</span>
 <span class="sd">        &gt;&gt;&gt;</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
 
-        <span class="kn">import</span> <span class="nn">datetime</span> <span class="k">as</span> <span class="nn">dt</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
 
         <span class="c1"># Handle kwargs not being handed to plot:</span>
         <span class="n">target</span><span class="o">=</span><span class="kc">None</span><span class="p">;</span> <span class="n">loc</span><span class="o">=</span><span class="mi">111</span><span class="p">;</span> <span class="n">interp</span><span class="o">=</span><span class="kc">True</span>
-        <span class="k">if</span> <span class="s1">&#39;target&#39;</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span> <span class="n">target</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;target&#39;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="s1">&#39;interp&#39;</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span> <span class="n">interp</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;interp&#39;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="s1">&#39;loc&#39;</span>    <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span> <span class="n">loc</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;loc&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s1">'target'</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span> <span class="n">target</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'target'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s1">'interp'</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span> <span class="n">interp</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'interp'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s1">'loc'</span>    <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span> <span class="n">loc</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'loc'</span><span class="p">)</span>
 
         <span class="c1"># Set plot targets:</span>
         <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">set_target</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">polar</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="n">loc</span><span class="p">)</span>
@@ -725,12 +724,12 @@
         <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">time</span><span class="p">)</span> <span class="o">==</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">:</span>
             <span class="n">oval</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_oval</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">interp</span><span class="o">=</span><span class="n">interp</span><span class="p">)</span>
         <span class="k">elif</span> <span class="nb">type</span><span class="p">(</span><span class="n">time</span><span class="p">)</span> <span class="o">==</span> <span class="nb">int</span><span class="p">:</span>
-            <span class="n">oval</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;oval&#39;</span><span class="p">][</span><span class="n">time</span><span class="p">]</span>
+            <span class="n">oval</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">'oval'</span><span class="p">][</span><span class="n">time</span><span class="p">]</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">&#39;Unrecognized type for *time*:&#39;</span><span class="o">+</span><span class="nb">type</span><span class="p">(</span><span class="n">time</span><span class="p">))</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'Unrecognized type for *time*:'</span><span class="o">+</span><span class="nb">type</span><span class="p">(</span><span class="n">time</span><span class="p">))</span>
 
         <span class="c1"># Plot oval:</span>
-        <span class="n">line</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="s1">&#39;lon&#39;</span><span class="p">]</span><span class="o">+</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="mf">2.</span><span class="p">,</span> <span class="n">oval</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="n">line</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="s1">'lon'</span><span class="p">]</span><span class="o">+</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="mf">2.</span><span class="p">,</span> <span class="n">oval</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span><span class="p">,</span> <span class="n">line</span></div>
 </div>
@@ -742,10 +741,10 @@
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="../../../index.html">
-              <img class="logo" src="../../../_static/logo.png" alt="Logo"/>
+              <img class="logo" src="../../../_static/logo.png" alt="Logo of SpacePy"/>
             </a></p>
 <search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
@@ -761,7 +760,7 @@
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -783,7 +782,7 @@
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2011-2024, The SpacePy Team.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.3.7.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
   </body>
 </html>

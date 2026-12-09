@@ -3,17 +3,17 @@
 <html lang="en" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>spacepy.irbempy.Shieldose2 &#8212; SpacePy v0.7.0 Manual</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b76e3c8a" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=92e3d466" />
-    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+    <title>spacepy.irbempy.Shieldose2 &#8212; SpacePy v0.8.0 Manual</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=21111a2e" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     
-    <script src="../_static/documentation_options.js?v=fe7df9b0"></script>
-    <script src="../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
         <script type="text/javascript" src="../_static/copybutton.js"></script>
     <link rel="icon" href="../_static/spacepy_favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -26,7 +26,7 @@
 <a href="../index.html"><img src="../_static/spacepy_logo.jpg" border="0" alt="spacepy_logo"/></a>
 </div>
 
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -62,25 +62,25 @@
 <h1>spacepy.irbempy.Shieldose2<a class="headerlink" href="#spacepy-irbempy-shieldose2" title="Link to this heading">¶</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="spacepy.irbempy.Shieldose2">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">spacepy.irbempy.</span></span><span class="sig-name descname"><span class="pre">Shieldose2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/spacepy/irbempy.html#Shieldose2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#spacepy.irbempy.Shieldose2" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spacepy.irbempy.</span></span><span class="sig-name descname"><span class="pre">Shieldose2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/spacepy/irbempy.html#Shieldose2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#spacepy.irbempy.Shieldose2" title="Link to this definition">¶</a></dt>
 <dd><p>A class for performing dose calculations using Shieldose2</p>
 <p class="rubric">Notes</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.5.0.</span></p>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">spacepy.irbempy</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">spacepy.toolbox</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.irbempy</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.toolbox</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">dosemod</span> <span class="o">=</span> <span class="n">spacepy</span><span class="o">.</span><span class="n">irbempy</span><span class="o">.</span><span class="n">Shieldose2</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">dosemod</span><span class="o">.</span><span class="n">set_shielding</span><span class="p">(</span><span class="n">depths</span><span class="o">=</span><span class="n">spacepy</span><span class="o">.</span><span class="n">toolbox</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">45</span><span class="p">),</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;mm&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dosemod</span><span class="o">.</span><span class="n">set_shielding</span><span class="p">(</span><span class="n">depths</span><span class="o">=</span><span class="n">spacepy</span><span class="o">.</span><span class="n">toolbox</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">45</span><span class="p">),</span> <span class="n">units</span><span class="o">=</span><span class="s1">'mm'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">e_spec</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">E</span><span class="p">:</span> <span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">E</span><span class="o">/</span><span class="mf">0.3</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">e_grid</span> <span class="o">=</span> <span class="n">spacepy</span><span class="o">.</span><span class="n">toolbox</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="mf">0.01</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">dosemod</span><span class="o">.</span><span class="n">set_flux</span><span class="p">(</span><span class="n">e_spec</span><span class="p">(</span><span class="n">e_grid</span><span class="p">),</span> <span class="n">e_grid</span><span class="p">,</span> <span class="n">species</span><span class="o">=</span><span class="s1">&#39;e&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dosemod</span><span class="o">.</span><span class="n">set_flux</span><span class="p">(</span><span class="n">e_spec</span><span class="p">(</span><span class="n">e_grid</span><span class="p">),</span> <span class="n">e_grid</span><span class="p">,</span> <span class="n">species</span><span class="o">=</span><span class="s1">'e'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">dosemod</span><span class="o">.</span><span class="n">get_dose</span><span class="p">(</span><span class="n">detector</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">nucmeth</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">spacepy.plot</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">spacepy</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">style</span><span class="p">(</span><span class="s1">&#39;spacepy&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">dosemod</span><span class="o">.</span><span class="n">plot_dose</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;e&#39;</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.plot</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spacepy</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">style</span><span class="p">(</span><span class="s1">'spacepy'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dosemod</span><span class="o">.</span><span class="n">plot_dose</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="p">[</span><span class="s1">'e'</span><span class="p">])</span>
 </pre></div>
 </div>
 <dl class="py method">
@@ -101,11 +101,7 @@
 <td><p>Set the flux/fluence spectrum for a given incident species</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#spacepy.irbempy.Shieldose2.set_shielding" title="spacepy.irbempy.Shieldose2.set_shielding"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_shielding</span></code></a>([depths, units])</p></td>
-<td><p><dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p></p></dd>
-</dl>
-</p></td>
+<td><p></p></td>
 </tr>
 </tbody>
 </table>
@@ -121,20 +117,24 @@
 <span class="sig-name descname"><span class="pre">get_dose</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detector</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nucmeth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fluence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'NASA'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/spacepy/irbempy.html#Shieldose2.get_dose"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#spacepy.irbempy.Shieldose2.get_dose" title="Link to this definition">¶</a></dt>
 <dd><p>Calculate dose (given shielding/incident flux)</p>
 <p>Shielding calculation results are stored in <code class="docutils literal notranslate"><span class="pre">results</span></code>.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 0.8.0: </span>Fix case where trapped and untrapped spectra have
+different number of energies.</p>
+</div>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>detector</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code></a>, optional</span></dt><dd><p>Detector type, default is Silicon (type 3). Detector
+<dt><strong>detector</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code></a>, optional</span></dt><dd><p>Detector type, default is Silicon (type 3). Detector
 materials options are: 1-Aluminium; 2-Graphite; 3-Silicon;
 4-Air; 5-Bone; 6-Calcium Fluoride; 7-Gallium Arsenide;
 8-Lithium Fluoride; 9-Silicon Dioxide; 10-Tissue; 11-Water</p>
 </dd>
-<dt><strong>nucmeth</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code></a>, optional</span></dt><dd><p>Nuclear interactions settings. Option 1 (default), no nuclear
+<dt><strong>nucmeth</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code></a>, optional</span></dt><dd><p>Nuclear interactions settings. Option 1 (default), no nuclear
 attenuation for protons in Al. 2. Nuclear attenuation, local
 charged secondary energy deposition. 3. As 2. but with approx.
 exponential distribution of neutron dose.</p>
 </dd>
-<dt><strong>fluence</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code></a>, optional</span></dt><dd><p>If the detector type is Silicon, the results contain an
+<dt><strong>fluence</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code></a>, optional</span></dt><dd><p>If the detector type is Silicon, the results contain an
 estimate of the integral fluence at each depth of shielding.
 This is calculated from the Silicon dose with an empirical
 conversion factor. The default is ‘nasa’ (aka ‘wenaas’).
@@ -147,14 +147,14 @@ C.4.1 of NASA-HDBK-4002 for details.</p>
 <p class="rubric">Examples</p>
 <p>Example calculation of dose-depth curve, compare to figure 3 in
 <a class="reference external" href="https://www.vdl.afrl.af.mil/programs/ae9ap9/files/techreports/20160513_Aerospace_OBrien_ATR-2016-01756_effects_kernels.pdf">https://www.vdl.afrl.af.mil/programs/ae9ap9/files/techreports/20160513_Aerospace_OBrien_ATR-2016-01756_effects_kernels.pdf</a></p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">spacepy.irbempy</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">spacepy.plot</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">spacepy</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">style</span><span class="p">(</span><span class="s1">&#39;default&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.irbempy</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.plot</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spacepy</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">style</span><span class="p">(</span><span class="s1">'default'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">dosemod</span> <span class="o">=</span> <span class="n">spacepy</span><span class="o">.</span><span class="n">irbempy</span><span class="o">.</span><span class="n">Shieldose2</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">dosemod</span><span class="o">.</span><span class="n">get_dose</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">dosemod</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">tree</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">dosemod</span><span class="o">.</span><span class="n">plot_dose</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;e&#39;</span><span class="p">,</span> <span class="s1">&#39;brems&#39;</span><span class="p">,</span> <span class="s1">&#39;p_un&#39;</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dosemod</span><span class="o">.</span><span class="n">plot_dose</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="p">[</span><span class="s1">'e'</span><span class="p">,</span> <span class="s1">'brems'</span><span class="p">,</span> <span class="s1">'p_un'</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -167,22 +167,22 @@ C.4.1 of NASA-HDBK-4002 for details.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>source</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">list</span></code></a> of <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code></a></span></dt><dd><p>List of dose contributions to plot. Supported options are:
+<dt><strong>source</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">list</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code></a></span></dt><dd><p>List of dose contributions to plot. Supported options are:
 e (electrons); brems (Bremsstrahlung); p_tr (trapped
 protons); p_un (untrapped protons); tot (total dose). If
 both ‘e’ and ‘brems’ are present in the list they will be
 summed and plotted.</p>
 </dd>
-<dt><strong>target</strong><span class="classifier"><a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="(in Matplotlib v3.9.2)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">matplotlib.axes.Axes</span></code></a> or <a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.html#matplotlib.figure.Figure" title="(in Matplotlib v3.9.2)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">matplotlib.figure.Figure</span></code></a>, optional</span></dt><dd><p>The target object for plotting. Default is to create a new
+<dt><strong>target</strong><span class="classifier"><a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="(in Matplotlib v3.11.2)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">matplotlib.axes.Axes</span></code></a> or <a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.html#matplotlib.figure.Figure" title="(in Matplotlib v3.11.2)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">matplotlib.figure.Figure</span></code></a>, optional</span></dt><dd><p>The target object for plotting. Default is to create a new
 figure with a single subplot. If <code class="docutils literal notranslate"><span class="pre">Axes</span></code>, will draw into
 that subplot (and will not draw a legend or figure title);
 if <code class="docutils literal notranslate"><span class="pre">Figure</span></code>, will make a single subplot (and not set
 figure title). Handled by <a class="reference internal" href="spacepy.plot.utils.html#spacepy.plot.utils.set_target" title="spacepy.plot.utils.set_target"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_target</span></code></a>.</p>
 </dd>
-<dt><strong>loc</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code></a>, optional</span></dt><dd><p>The subplot triple that specifies the location of the axes object.
+<dt><strong>loc</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code></a>, optional</span></dt><dd><p>The subplot triple that specifies the location of the axes object.
 Defaults to matplotlib default (111).</p>
 </dd>
-<dt><strong>add_legend</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code></a></span></dt><dd><p>If True (default) add a legend to the figure.</p>
+<dt><strong>add_legend</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code></a></span></dt><dd><p>If True (default) add a legend to the figure.</p>
 </dd>
 </dl>
 </dd>
@@ -200,16 +200,16 @@ Defaults to matplotlib default (111).</p>
 </dd>
 <dt><strong>energy</strong><span class="classifier">array-like</span></dt><dd><p>A 1D array of energies (same length as flux)</p>
 </dd>
-<dt><strong>species</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code></a>, optional</span></dt><dd><p>Code for supplied species. Options are: ‘e’ (electrons);
+<dt><strong>species</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code></a>, optional</span></dt><dd><p>Code for supplied species. Options are: ‘e’ (electrons);
 ‘p_tr’ (trapped protons); ‘p_un’ (untrapped protons/solar
 energetic protons)</p>
 </dd>
-<dt><strong>tau</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code></a>, optional</span></dt><dd><p>Simulation interval in seconds. If flux input is given
+<dt><strong>tau</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code></a>, optional</span></dt><dd><p>Simulation interval in seconds. If flux input is given
 and assumed constant over the interval, tau should be set
 to the desired duration. If fluence input is given, this
 should be set to 1 (default).</p>
 </dd>
-<dt><strong>mult</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code></a>, optional</span></dt><dd><p>Multiplier to convert from [1/energy] to [1/MeV], if energies
+<dt><strong>mult</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code></a>, optional</span></dt><dd><p>Multiplier to convert from [1/energy] to [1/MeV], if energies
 are in keV and flux is [1/keV] then mult=1000. Default is 1.</p>
 </dd>
 </dl>
@@ -226,7 +226,7 @@ are in keV and flux is [1/keV] then mult=1000. Default is 1.</p>
 <dt><strong>depths</strong><span class="classifier">array-like</span></dt><dd><p>Array of layer depths (not thicknesses) in given units.
 Must be monotonically increasing.</p>
 </dd>
-<dt><strong>units</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code></a></span></dt><dd><p>Options are “mil” (thousandths of a inch; default),
+<dt><strong>units</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code></a></span></dt><dd><p>Options are “mil” (thousandths of a inch; default),
 “g/cm2” (density), or “mm” (millimeters). The shielding
 is assumed to be aluminium-equivalent.</p>
 </dd>
@@ -261,10 +261,10 @@ Updated by <a class="reference internal" href="#spacepy.irbempy.Shieldose2.set_f
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="../index.html">
-              <img class="logo" src="../_static/logo.png" alt="Logo"/>
+              <img class="logo" src="../_static/logo.png" alt="Logo of SpacePy"/>
             </a></p>
   <div>
     <h3><a href="../index.html">Table of Contents</a></h3>
@@ -316,7 +316,7 @@ Updated by <a class="reference internal" href="#spacepy.irbempy.Shieldose2.set_f
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -343,7 +343,7 @@ Updated by <a class="reference internal" href="#spacepy.irbempy.Shieldose2.set_f
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2011-2024, The SpacePy Team.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.3.7.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
   </body>
 </html>

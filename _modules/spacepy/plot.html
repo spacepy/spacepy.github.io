@@ -4,15 +4,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>spacepy.plot &#8212; SpacePy v0.7.0 Manual</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b76e3c8a" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=92e3d466" />
-    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=fd3f3429" />
+    <title>spacepy.plot &#8212; SpacePy v0.8.0 Manual</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=21111a2e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
     
-    <script src="../../_static/documentation_options.js?v=fe7df9b0"></script>
-    <script src="../../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
         <script type="text/javascript" src="../../_static/copybutton.js"></script>
     <link rel="icon" href="../../_static/spacepy_favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -23,7 +23,7 @@
 <a href="../../index.html"><img src="../../_static/spacepy_logo.jpg" border="0" alt="spacepy_logo"/></a>
 </div>
 
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -53,7 +53,7 @@
 <span></span><span class="ch">#!/usr/bin/env python</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">plot: SpacePy plotting routines</span>
 
 <span class="sd">This package aims to make getting publication ready plots easier.</span>
@@ -78,8 +78,8 @@
 <span class="sd">of color, it may be better to use one of the alternatives::</span>
 
 <span class="sd">    import spacepy.plot as splot</span>
-<span class="sd">    splot.style(&#39;altgrid&#39;) # inverts background from default so it&#39;s white</span>
-<span class="sd">    splot.style(&#39;polar&#39;) # designed for filled polar plots</span>
+<span class="sd">    splot.style('altgrid') # inverts background from default so it's white</span>
+<span class="sd">    splot.style('polar') # designed for filled polar plots</span>
 <span class="sd">    splot.revert_style() # put the style back to matplotlib defaults</span>
 
 <span class="sd">Authors: Brian Larsen and Steve Morley</span>
@@ -92,29 +92,29 @@
 <span class="sd">Most of the functionality in the plot module is made available directly </span>
 <span class="sd">through the *plot* namespace. However, the plot module does contain</span>
 <span class="sd">several submodules listed below</span>
-<span class="sd">&quot;&quot;&quot;</span>
-<span class="kn">from</span> <span class="nn">collections.abc</span> <span class="kn">import</span> <span class="n">Mapping</span>
-<span class="kn">import</span> <span class="nn">os</span>
-<span class="kn">import</span> <span class="nn">warnings</span>
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">import</span> <span class="nn">matplotlib</span> <span class="k">as</span> <span class="nn">mpl</span>
-<span class="kn">from</span> <span class="nn">matplotlib.patches</span> <span class="kn">import</span> <span class="n">Wedge</span>
-<span class="kn">from</span> <span class="nn">matplotlib</span> <span class="kn">import</span> <span class="n">__version__</span> <span class="k">as</span> <span class="n">mplv</span>
-<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
-<span class="kn">from</span> <span class="nn">spacepy</span> <span class="kn">import</span> <span class="n">__path__</span> <span class="k">as</span> <span class="n">basepath</span>
-<span class="kn">from</span> <span class="nn">spacepy.datamodel</span> <span class="kn">import</span> <span class="n">dmcopy</span>
-<span class="kn">import</span> <span class="nn">spacepy.datamanager</span> <span class="k">as</span> <span class="nn">dman</span>
-<span class="kn">from</span> <span class="nn">..</span> <span class="kn">import</span> <span class="n">config</span>
-<span class="kn">from</span> <span class="nn">.spectrogram</span> <span class="kn">import</span> <span class="o">*</span>
-<span class="kn">from</span> <span class="nn">.utils</span> <span class="kn">import</span> <span class="o">*</span>
-<span class="kn">from</span> <span class="nn">.carrington</span> <span class="kn">import</span> <span class="o">*</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mpl</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Wedge</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">__version__</span> <span class="k">as</span> <span class="n">mplv</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">spacepy</span><span class="w"> </span><span class="kn">import</span> <span class="n">__path__</span> <span class="k">as</span> <span class="n">basepath</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">spacepy.datamodel</span><span class="w"> </span><span class="kn">import</span> <span class="n">dmcopy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.datamanager</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dman</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">config</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.spectrogram</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.utils</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.carrington</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 
 <div class="viewcode-block" id="plot">
 <a class="viewcode-back" href="../../autosummary/spacepy.plot.html#spacepy.plot.plot">[docs]</a>
-<span class="k">def</span> <span class="nf">plot</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;Convenience wrapper for matplotlib&#39;s plot function</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''Convenience wrapper for matplotlib's plot function</span>
 
-<span class="sd">    As with matplotlib&#39;s plot function, *args* is a variable length</span>
+<span class="sd">    As with matplotlib's plot function, *args* is a variable length</span>
 <span class="sd">    argument, allowing for multiple *x*, *y* pairs, each with optional </span>
 <span class="sd">    format string. For full details, see matplotlib.pyplot.plot</span>
 
@@ -127,16 +127,16 @@
 <span class="sd">    **kwargs : other keywords</span>
 <span class="sd">        Other keywords to pass to matplotlib.pyplot.plot</span>
 
-<span class="sd">    &#39;&#39;&#39;</span>
-    <span class="k">if</span> <span class="s1">&#39;smartTimeTicks&#39;</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-        <span class="n">sTT</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;smartTimeTicks&#39;</span><span class="p">]</span>
-        <span class="k">del</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;smartTimeTicks&#39;</span><span class="p">]</span>
+<span class="sd">    '''</span>
+    <span class="k">if</span> <span class="s1">'smartTimeTicks'</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+        <span class="n">sTT</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'smartTimeTicks'</span><span class="p">]</span>
+        <span class="k">del</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'smartTimeTicks'</span><span class="p">]</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">sTT</span> <span class="o">=</span> <span class="kc">False</span>
-    <span class="k">if</span> <span class="s1">&#39;figsize&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-        <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;figsize&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">6</span><span class="p">)</span>
-        <span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;figsize&#39;</span><span class="p">])</span>
-        <span class="k">del</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;figsize&#39;</span><span class="p">]</span>
+    <span class="k">if</span> <span class="s1">'figsize'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+        <span class="n">kwargs</span><span class="p">[</span><span class="s1">'figsize'</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">6</span><span class="p">)</span>
+        <span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">'figsize'</span><span class="p">])</span>
+        <span class="k">del</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'figsize'</span><span class="p">]</span>
     <span class="n">pobj</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">sTT</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
         <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span>
@@ -146,21 +146,21 @@
 
 <div class="viewcode-block" id="available">
 <a class="viewcode-back" href="../../autosummary/spacepy.plot.html#spacepy.plot.available">[docs]</a>
-<span class="k">def</span> <span class="nf">available</span><span class="p">(</span><span class="n">returnvals</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;List the available plot styles provided by spacepy.plot</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">available</span><span class="p">(</span><span class="n">returnvals</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''List the available plot styles provided by spacepy.plot</span>
 
 <span class="sd">    Note that some of the available styles have multiple aliases.</span>
 <span class="sd">    To apply an available style, use `spacepy.plot.style`.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-    <span class="n">spacepystyle</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;</span><span class="si">{0}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">basepath</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="s1">&#39;data&#39;</span><span class="p">,</span> <span class="s1">&#39;spacepy.mplstyle&#39;</span><span class="p">)</span>
-    <span class="n">spacepyaltstyle</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;</span><span class="si">{0}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">basepath</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="s1">&#39;data&#39;</span><span class="p">,</span> <span class="s1">&#39;spacepy_altgrid.mplstyle&#39;</span><span class="p">)</span>
-    <span class="n">polarstyle</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;</span><span class="si">{0}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">basepath</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="s1">&#39;data&#39;</span><span class="p">,</span> <span class="s1">&#39;spacepy_polar.mplstyle&#39;</span><span class="p">)</span>
-    <span class="n">lookdict</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;default&#39;</span><span class="p">:</span> <span class="n">spacepystyle</span><span class="p">,</span>
-                <span class="s1">&#39;spacepy&#39;</span><span class="p">:</span> <span class="n">spacepystyle</span><span class="p">,</span>
-                <span class="s1">&#39;spacepy_altgrid&#39;</span><span class="p">:</span> <span class="n">spacepyaltstyle</span><span class="p">,</span>
-                <span class="s1">&#39;altgrid&#39;</span><span class="p">:</span> <span class="n">spacepyaltstyle</span><span class="p">,</span>
-                <span class="s1">&#39;spacepy_polar&#39;</span><span class="p">:</span> <span class="n">polarstyle</span><span class="p">,</span>
-                <span class="s1">&#39;polar&#39;</span><span class="p">:</span> <span class="n">polarstyle</span>
+<span class="sd">    '''</span>
+    <span class="n">spacepystyle</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'</span><span class="si">{0}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">basepath</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="s1">'data'</span><span class="p">,</span> <span class="s1">'spacepy.mplstyle'</span><span class="p">)</span>
+    <span class="n">spacepyaltstyle</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'</span><span class="si">{0}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">basepath</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="s1">'data'</span><span class="p">,</span> <span class="s1">'spacepy_altgrid.mplstyle'</span><span class="p">)</span>
+    <span class="n">polarstyle</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'</span><span class="si">{0}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">basepath</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="s1">'data'</span><span class="p">,</span> <span class="s1">'spacepy_polar.mplstyle'</span><span class="p">)</span>
+    <span class="n">lookdict</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'default'</span><span class="p">:</span> <span class="n">spacepystyle</span><span class="p">,</span>
+                <span class="s1">'spacepy'</span><span class="p">:</span> <span class="n">spacepystyle</span><span class="p">,</span>
+                <span class="s1">'spacepy_altgrid'</span><span class="p">:</span> <span class="n">spacepyaltstyle</span><span class="p">,</span>
+                <span class="s1">'altgrid'</span><span class="p">:</span> <span class="n">spacepyaltstyle</span><span class="p">,</span>
+                <span class="s1">'spacepy_polar'</span><span class="p">:</span> <span class="n">polarstyle</span><span class="p">,</span>
+                <span class="s1">'polar'</span><span class="p">:</span> <span class="n">polarstyle</span>
                <span class="p">}</span>
     <span class="k">if</span> <span class="n">returnvals</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">lookdict</span>
@@ -170,21 +170,21 @@
 
 <div class="viewcode-block" id="style">
 <a class="viewcode-back" href="../../autosummary/spacepy.plot.html#spacepy.plot.style">[docs]</a>
-<span class="k">def</span> <span class="nf">style</span><span class="p">(</span><span class="n">look</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;plasma&#39;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">    Apply SpacePy&#39;s matplotlib style settings from a known style sheet.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">style</span><span class="p">(</span><span class="n">look</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'plasma'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Apply SpacePy's matplotlib style settings from a known style sheet.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    look : str, optional</span>
 <span class="sd">        Name of style. For a list of available style names, see</span>
 <span class="sd">        `spacepy.plot.available`. If not specified, will use default</span>
-<span class="sd">        ``&quot;spacepy&quot;`` style.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">        ``"spacepy"`` style.</span>
+<span class="sd">    '''</span>
     <span class="n">lookdict</span> <span class="o">=</span> <span class="n">available</span><span class="p">(</span><span class="n">returnvals</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">usestyle</span> <span class="o">=</span> <span class="n">lookdict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">look</span><span class="p">,</span> <span class="n">lookdict</span><span class="p">[</span><span class="s1">&#39;default&#39;</span><span class="p">])</span>
+    <span class="n">usestyle</span> <span class="o">=</span> <span class="n">lookdict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">look</span><span class="p">,</span> <span class="n">lookdict</span><span class="p">[</span><span class="s1">'default'</span><span class="p">])</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">usestyle</span><span class="p">)</span>
-    <span class="n">mpl</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">&#39;image.cmap&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">cmap</span></div>
+    <span class="n">mpl</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'image.cmap'</span><span class="p">]</span> <span class="o">=</span> <span class="n">cmap</span></div>
 
 
 <span class="c1">#save current rcParams before applying spacepy style</span>
@@ -192,11 +192,11 @@
 
 <div class="viewcode-block" id="revert_style">
 <a class="viewcode-back" href="../../autosummary/spacepy.plot.html#spacepy.plot.revert_style">[docs]</a>
-<span class="k">def</span> <span class="nf">revert_style</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;Revert plot style settings to those in use prior to importing spacepy.plot</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">revert_style</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">'''Revert plot style settings to those in use prior to importing spacepy.plot</span>
+<span class="sd">    '''</span>
     <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
-        <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">&quot;ignore&quot;</span><span class="p">)</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">oldParams</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">mpl</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">oldParams</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
@@ -206,10 +206,10 @@
 
 <div class="viewcode-block" id="dual_half_circle">
 <a class="viewcode-back" href="../../autosummary/spacepy.plot.html#spacepy.plot.dual_half_circle">[docs]</a>
-<span class="k">def</span> <span class="nf">dual_half_circle</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">),</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-                     <span class="n">sun_direction</span><span class="o">=</span><span class="s1">&#39;right&#39;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;w&#39;</span><span class="p">,</span><span class="s1">&#39;k&#39;</span><span class="p">),</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">dual_half_circle</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">),</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+                     <span class="n">sun_direction</span><span class="o">=</span><span class="s1">'right'</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="p">(</span><span class="s1">'w'</span><span class="p">,</span><span class="s1">'k'</span><span class="p">),</span>
                      <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Plot two half circles to a plot with the specified face colors and</span>
 <span class="sd">    rotation. This is normal to use to denote the sun direction in</span>
 <span class="sd">    magnetospheric science plots.</span>
@@ -221,8 +221,8 @@
 <span class="sd">    radius : float</span>
 <span class="sd">        Radius of the circles, defualt 1.0</span>
 <span class="sd">    sun_direction : string or float</span>
-<span class="sd">        The rotation direction of the first (white) circle. Options are [&#39;down&#39;,</span>
-<span class="sd">        &#39;down right&#39;, &#39;right&#39;, &#39;up left&#39;, &#39;up right&#39;, &#39;up&#39;, &#39;down left&#39;, &#39;left&#39;]</span>
+<span class="sd">        The rotation direction of the first (white) circle. Options are ['down',</span>
+<span class="sd">        'down right', 'right', 'up left', 'up right', 'up', 'down left', 'left']</span>
 <span class="sd">        or an angle in degrees counter-clockwise from up. Default right.</span>
 <span class="sd">    ax : matplotlib.axes</span>
 <span class="sd">        Axis to plot the circles on.</span>
@@ -242,15 +242,15 @@
 <span class="sd">    &gt;&gt;&gt; import spacepy.plot</span>
 <span class="sd">    &gt;&gt;&gt; spacepy.plot.dual_half_circle()</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">sun_dict</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;left&#39;</span><span class="p">:</span><span class="mi">90</span><span class="p">,</span>
-                <span class="s1">&#39;right&#39;</span><span class="p">:</span><span class="o">-</span><span class="mi">90</span><span class="p">,</span>
-                <span class="s1">&#39;up&#39;</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span>
-                <span class="s1">&#39;down&#39;</span><span class="p">:</span><span class="mi">180</span><span class="p">,</span>
-                <span class="s1">&#39;up right&#39;</span><span class="p">:</span><span class="o">-</span><span class="mi">45</span><span class="p">,</span>
-                <span class="s1">&#39;up left&#39;</span><span class="p">:</span><span class="mi">45</span><span class="p">,</span>
-                <span class="s1">&#39;down right&#39;</span><span class="p">:</span><span class="mi">45</span><span class="o">+</span><span class="mi">180</span><span class="p">,</span>
-                <span class="s1">&#39;down left&#39;</span><span class="p">:</span><span class="o">-</span><span class="mi">45</span><span class="o">+</span><span class="mi">180</span><span class="p">,</span>
+<span class="sd">    """</span>
+    <span class="n">sun_dict</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'left'</span><span class="p">:</span><span class="mi">90</span><span class="p">,</span>
+                <span class="s1">'right'</span><span class="p">:</span><span class="o">-</span><span class="mi">90</span><span class="p">,</span>
+                <span class="s1">'up'</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span>
+                <span class="s1">'down'</span><span class="p">:</span><span class="mi">180</span><span class="p">,</span>
+                <span class="s1">'up right'</span><span class="p">:</span><span class="o">-</span><span class="mi">45</span><span class="p">,</span>
+                <span class="s1">'up left'</span><span class="p">:</span><span class="mi">45</span><span class="p">,</span>
+                <span class="s1">'down right'</span><span class="p">:</span><span class="mi">45</span><span class="o">+</span><span class="mi">180</span><span class="p">,</span>
+                <span class="s1">'down left'</span><span class="p">:</span><span class="o">-</span><span class="mi">45</span><span class="o">+</span><span class="mi">180</span><span class="p">,</span>
                 <span class="p">}</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">angle</span> <span class="o">=</span> <span class="n">sun_dict</span><span class="p">[</span><span class="n">sun_direction</span><span class="p">]</span>
@@ -258,7 +258,7 @@
         <span class="k">try</span><span class="p">:</span>
             <span class="n">angle</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">sun_direction</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-            <span class="k">raise</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Sun_direction was not understood, must be a float or </span><span class="si">{0}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">sun_dict</span><span class="o">.</span><span class="n">keys</span><span class="p">())))</span>
+            <span class="k">raise</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Sun_direction was not understood, must be a float or </span><span class="si">{0}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">sun_dict</span><span class="o">.</span><span class="n">keys</span><span class="p">())))</span>
                 
     <span class="n">theta1</span><span class="p">,</span> <span class="n">theta2</span> <span class="o">=</span> <span class="n">angle</span><span class="p">,</span> <span class="n">angle</span> <span class="o">+</span> <span class="mi">180</span>
     <span class="k">if</span> <span class="n">ax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -273,9 +273,9 @@
 
 <div class="viewcode-block" id="levelPlot">
 <a class="viewcode-back" href="../../autosummary/spacepy.plot.html#spacepy.plot.levelPlot">[docs]</a>
-<span class="k">def</span> <span class="nf">levelPlot</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">target</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Draw a step-plot with up to 5 levels following a color cycle (e.g. Kp index &quot;stoplight&quot;)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">levelPlot</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">target</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Draw a step-plot with up to 5 levels following a color cycle (e.g. Kp index "stoplight")</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -308,25 +308,25 @@
 <span class="sd">    &gt;&gt;&gt; import spacepy.plot as splot</span>
 <span class="sd">    &gt;&gt;&gt; import spacepy.time as spt</span>
 <span class="sd">    &gt;&gt;&gt; import spacepy.omni as om</span>
-<span class="sd">    &gt;&gt;&gt; tt = spt.tickrange(&#39;2012/09/28&#39;,&#39;2012/10/2&#39;, 3/24.)</span>
+<span class="sd">    &gt;&gt;&gt; tt = spt.tickrange('2012/09/28','2012/10/2', 3/24.)</span>
 <span class="sd">    &gt;&gt;&gt; omni = om.get_omni(tt)</span>
-<span class="sd">    &gt;&gt;&gt; splot.levelPlot(omni, var=&#39;Kp&#39;, time=&#39;UTC&#39;, colors=[&#39;seagreen&#39;, &#39;orange&#39;, &#39;crimson&#39;])</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    &gt;&gt;&gt; splot.levelPlot(omni, var='Kp', time='UTC', colors=['seagreen', 'orange', 'crimson'])</span>
+<span class="sd">    """</span>
     <span class="c1">#assume dict-like/key-access, before moving to array-like</span>
     <span class="k">if</span> <span class="n">var</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">usearr</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">var</span><span class="p">]</span>
         <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="s1">&#39;Key &quot;</span><span class="si">{1}</span><span class="s1">&quot; not present in data&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">var</span><span class="p">))</span>
+            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="s1">'Key "</span><span class="si">{1}</span><span class="s1">" not present in data'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">var</span><span class="p">))</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="c1">#var is None, so make sure we don&#39;t have a dict-like</span>
+        <span class="c1">#var is None, so make sure we don't have a dict-like</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
             <span class="n">usearr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">&#39;Data appears to be dict-like without a key being given&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'Data appears to be dict-like without a key being given'</span><span class="p">)</span>
     <span class="n">tflag</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="k">if</span> <span class="n">time</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="kn">import</span> <span class="nn">scipy.stats</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">scipy.stats</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">times</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">time</span><span class="p">]</span>
         <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">IndexError</span><span class="p">):</span>
@@ -348,26 +348,26 @@
     <span class="k">if</span> <span class="ow">not</span> <span class="n">colors</span><span class="p">:</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">levels</span><span class="p">)</span><span class="o">&lt;=</span><span class="mi">3</span><span class="p">:</span>
             <span class="c1">#traffic light colours that are distinct to protanopes and deuteranopes</span>
-            <span class="n">colors</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;lime&#39;</span><span class="p">,</span> <span class="s1">&#39;yellow&#39;</span><span class="p">,</span> <span class="s1">&#39;crimson&#39;</span><span class="p">,</span> <span class="s1">&#39;saddlebrown&#39;</span><span class="p">]</span>
+            <span class="n">colors</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'lime'</span><span class="p">,</span> <span class="s1">'yellow'</span><span class="p">,</span> <span class="s1">'crimson'</span><span class="p">,</span> <span class="s1">'saddlebrown'</span><span class="p">]</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">colors</span> <span class="o">=</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">&#39;axes.color_cycle&#39;</span><span class="p">]</span>
+            <span class="n">colors</span> <span class="o">=</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.color_cycle'</span><span class="p">]</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">colors</span><span class="p">)</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">levels</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">AssertionError</span><span class="p">:</span>
             <span class="c1">#cycle the given colors, if not enough are given</span>
             <span class="n">colors</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">colors</span><span class="p">)</span><span class="o">*</span><span class="nb">int</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="nb">len</span><span class="p">(</span><span class="n">levels</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">colors</span><span class="p">))</span>
-    <span class="k">if</span> <span class="s1">&#39;alpha&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-        <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;alpha&#39;</span><span class="p">]</span><span class="o">=</span><span class="mf">0.75</span>
-    <span class="k">if</span> <span class="s1">&#39;legend&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s1">'alpha'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+        <span class="n">kwargs</span><span class="p">[</span><span class="s1">'alpha'</span><span class="p">]</span><span class="o">=</span><span class="mf">0.75</span>
+    <span class="k">if</span> <span class="s1">'legend'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
         <span class="n">legend</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">legend</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;legend&#39;</span><span class="p">]</span>
-        <span class="k">del</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;legend&#39;</span><span class="p">]</span>
+        <span class="n">legend</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'legend'</span><span class="p">]</span>
+        <span class="k">del</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">'legend'</span><span class="p">]</span>
     <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">set_target</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
     <span class="n">subset</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dmcopy</span><span class="p">(</span><span class="n">usearr</span><span class="p">))</span>
 
-    <span class="k">def</span> <span class="nf">fill_between_steps</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fill_between_steps</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="n">y2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">y1</span><span class="p">)</span>
         <span class="n">stepsxx</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="mi">2</span><span class="p">)[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
         <span class="n">stepsyy</span> <span class="o">=</span> <span class="n">y1</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
@@ -378,14 +378,14 @@
     <span class="n">idx</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">inds</span> <span class="o">=</span> <span class="n">usearr</span><span class="o">&gt;</span><span class="n">levels</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">subset</span><span class="p">[</span><span class="n">inds</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
-    <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;label&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="sa">u</span><span class="s1">&#39;≤</span><span class="si">{0}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">levels</span><span class="p">[</span><span class="n">idx</span><span class="p">])</span>
+    <span class="n">kwargs</span><span class="p">[</span><span class="s1">'label'</span><span class="p">]</span> <span class="o">=</span> <span class="sa">u</span><span class="s1">'≤</span><span class="si">{0}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">levels</span><span class="p">[</span><span class="n">idx</span><span class="p">])</span>
     <span class="n">fill_between_steps</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">times</span><span class="p">,</span> <span class="n">subset</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-    <span class="c1">#for each of the &quot;between&quot; thresholds</span>
+    <span class="c1">#for each of the "between" thresholds</span>
     <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="n">levels</span><span class="p">)):</span>
         <span class="n">subset</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dmcopy</span><span class="p">(</span><span class="n">usearr</span><span class="p">))</span>
         <span class="n">inds</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bitwise_or</span><span class="p">(</span><span class="n">usearr</span><span class="o">&lt;=</span><span class="n">levels</span><span class="p">[</span><span class="n">idx</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">usearr</span><span class="o">&gt;</span><span class="n">levels</span><span class="p">[</span><span class="n">idx</span><span class="p">])</span>
         <span class="n">subset</span><span class="p">[</span><span class="n">inds</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
-        <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;label&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="sa">u</span><span class="s1">&#39;&gt;</span><span class="si">{0}</span><span class="s1">,≤</span><span class="si">{1}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">levels</span><span class="p">[</span><span class="n">idx</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">levels</span><span class="p">[</span><span class="n">idx</span><span class="p">])</span>
+        <span class="n">kwargs</span><span class="p">[</span><span class="s1">'label'</span><span class="p">]</span> <span class="o">=</span> <span class="sa">u</span><span class="s1">'&gt;</span><span class="si">{0}</span><span class="s1">,≤</span><span class="si">{1}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">levels</span><span class="p">[</span><span class="n">idx</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">levels</span><span class="p">[</span><span class="n">idx</span><span class="p">])</span>
         <span class="n">fill_between_steps</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">times</span><span class="p">,</span> <span class="n">subset</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="n">idx</span><span class="p">],</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">30</span><span class="o">-</span><span class="p">(</span><span class="n">idx</span><span class="o">*</span><span class="mi">2</span><span class="p">),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
     <span class="c1">#last</span>
     <span class="n">idx</span> <span class="o">+=</span> <span class="mi">1</span>
@@ -393,7 +393,7 @@
         <span class="n">inds</span> <span class="o">=</span> <span class="n">usearr</span><span class="o">&lt;=</span><span class="n">levels</span><span class="p">[</span><span class="n">idx</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
         <span class="n">subset</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dmcopy</span><span class="p">(</span><span class="n">usearr</span><span class="p">))</span>
         <span class="n">subset</span><span class="p">[</span><span class="n">inds</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
-        <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;label&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;&gt;</span><span class="si">{0}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">levels</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+        <span class="n">kwargs</span><span class="p">[</span><span class="s1">'label'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'&gt;</span><span class="si">{0}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">levels</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
         <span class="n">fill_between_steps</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">times</span><span class="p">,</span> <span class="n">subset</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="n">idx</span><span class="p">],</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">30</span><span class="o">-</span><span class="p">(</span><span class="n">idx</span><span class="o">*</span><span class="mi">2</span><span class="p">),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
     <span class="k">except</span><span class="p">:</span>
         <span class="k">pass</span>
@@ -405,12 +405,12 @@
         <span class="k">except</span> <span class="p">(</span><span class="ne">IndexError</span><span class="p">,</span> <span class="ne">KeyError</span><span class="p">):</span>
             <span class="c1">#using data array to index, so should just use time</span>
             <span class="n">applySmartTimeTicks</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">time</span><span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">which</span><span class="o">=</span><span class="s1">&#39;minor&#39;</span><span class="p">)</span> <span class="c1">#minor grid usually looks bad on these...</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">which</span><span class="o">=</span><span class="s1">'minor'</span><span class="p">)</span> <span class="c1">#minor grid usually looks bad on these...</span>
 
     <span class="k">if</span> <span class="n">legend</span><span class="p">:</span>
         <span class="n">ncols</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">levels</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span>
         <span class="k">if</span> <span class="n">ncols</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">:</span> <span class="n">ncols</span> <span class="o">=</span> <span class="n">ncols</span><span class="o">//</span><span class="mi">2</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s1">&#39;upper left&#39;</span><span class="p">,</span> <span class="n">ncol</span><span class="o">=</span><span class="n">ncols</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s1">'upper left'</span><span class="p">,</span> <span class="n">ncol</span><span class="o">=</span><span class="n">ncols</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">ax</span></div>
 
@@ -420,10 +420,10 @@
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="../../index.html">
-              <img class="logo" src="../../_static/logo.png" alt="Logo"/>
+              <img class="logo" src="../../_static/logo.png" alt="Logo of SpacePy"/>
             </a></p>
 <search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
@@ -439,7 +439,7 @@
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -460,7 +460,7 @@
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2011-2024, The SpacePy Team.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.3.7.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
   </body>
 </html>

@@ -3,17 +3,17 @@
 <html lang="en" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>spacepy.irbempy &#8212; SpacePy v0.7.0 Manual</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b76e3c8a" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=92e3d466" />
-    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+    <title>spacepy.irbempy &#8212; SpacePy v0.8.0 Manual</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=21111a2e" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     
-    <script src="../_static/documentation_options.js?v=fe7df9b0"></script>
-    <script src="../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
         <script type="text/javascript" src="../_static/copybutton.js"></script>
     <link rel="icon" href="../_static/spacepy_favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -26,7 +26,7 @@
 <a href="../index.html"><img src="../_static/spacepy_logo.jpg" border="0" alt="spacepy_logo"/></a>
 </div>
 
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -117,8 +117,7 @@ and the following options exist.</p>
 </section>
 <section id="extmag">
 <h2>extMag<a class="headerlink" href="#extmag" title="Link to this heading">¶</a></h2>
-<blockquote>
-<div><ul class="simple">
+<ul class="simple">
 <li><p>‘0’ = No external field model</p></li>
 <li><p>‘MEAD’ = Mead and Fairfield</p></li>
 <li><p>‘T87SHORT’ = Tsyganenko 1987 short (inner magnetosphere)</p></li>
@@ -132,30 +131,35 @@ and the following options exist.</p>
 <li><p>‘T01STORM’ = Tsyganenko 2001 model for active conditions</p></li>
 <li><p>‘T05’ = Tsyganenko and Sitnov 2005 model</p></li>
 <li><p>‘ALEX’ = Alexeev model</p></li>
-<li><p>‘TS07’ = Tsyganenko and Sitnov 2007 model</p></li>
+<li><p>‘TS07’ = Tsyganenko and Sitnov 2007 model (2015 version)</p></li>
 </ul>
-</div></blockquote>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 0.8.0: </span></p>
+<ul class="simple">
+<li><p>‘TS07D2017’ = Tsyganenko and Sitnov 2007 model (2017 version)</p></li>
+<li><p>’T89CBOBERG’ = Tsyganenko 1989C with Boberg [1995] extension</p></li>
+</ul>
+</div>
 <p>Many of these models have limits placed on the valid range of input parameters,
 and outside these limits invalid (NaN) values will be returned.</p>
-<blockquote>
-<div><ul class="simple">
-<li><p>MEAD      : Mead &amp; Fairfield [1975] (uses 0&lt;=Kp&lt;=9 - Valid for rGEO&lt;=17. Re)</p></li>
+<ul class="simple">
+<li><p>MEAD: Mead &amp; Fairfield [1975] (uses 0&lt;=Kp&lt;=9 - Valid for rGEO&lt;=17. Re)</p></li>
 <li><p>T87SHORT: Tsyganenko short [1987] (uses 0&lt;=Kp&lt;=9 - Valid for rGEO&lt;=30. Re)</p></li>
-<li><p>T87LONG : Tsyganenko long [1987] (uses 0&lt;=Kp&lt;=9 - Valid for rGEO&lt;=70. Re)</p></li>
-<li><p>T89        : Tsyganenko [1989] (uses 0&lt;=Kp&lt;=9 - Valid for rGEO&lt;=70. Re)</p></li>
-<li><p>OPQUIET : Olson &amp; Pfitzer quiet [1977] (default - Valid for rGEO&lt;=15. Re)</p></li>
+<li><p>T87LONG: Tsyganenko long [1987] (uses 0&lt;=Kp&lt;=9 - Valid for rGEO&lt;=70. Re)</p></li>
+<li><p>T89: Tsyganenko [1989] (uses 0&lt;=Kp&lt;=6 - Valid for rGEO&lt;=70. Re)</p></li>
+<li><p>OPQUIET: Olson &amp; Pfitzer quiet [1977] (default - Valid for rGEO&lt;=15. Re)</p></li>
 <li><dl class="simple">
-<dt>OPDYN<span class="classifier">Olson &amp; Pfitzer dynamic [1988] (uses 5.&lt;=dens&lt;=50., 300.&lt;=velo&lt;=500.,</span></dt><dd><p>-100.&lt;=Dst&lt;=20. - Valid for rGEO&lt;=60. Re)</p>
+<dt>OPDYN: Olson &amp; Pfitzer dynamic [1988] (uses 5.&lt;=dens&lt;=50., 300.&lt;=velo&lt;=500.,</dt><dd><p>-100.&lt;=Dst&lt;=20. - Valid for rGEO&lt;=60. Re)</p>
 </dd>
 </dl>
 </li>
 <li><dl class="simple">
-<dt>T96<span class="classifier">Tsyganenko [1996] (uses -100.&lt;=Dst (nT)&lt;=20., 0.5&lt;=Pdyn (nPa)&lt;10.,</span></dt><dd><p>|ByIMF| (nT)&lt;=10., |BzIMF| (nT)&lt;=10. - Valid for rGEO&lt;=40. Re)</p>
+<dt>T96: Tsyganenko [1996] (uses -100.&lt;=Dst (nT)&lt;=20., 0.5&lt;=Pdyn (nPa)&lt;10.,</dt><dd><p>|ByIMF| (nT)&lt;=10., |BzIMF| (nT)&lt;=10. - Valid for rGEO&lt;=40. Re)</p>
 </dd>
 </dl>
 </li>
 <li><dl class="simple">
-<dt>OSTA<span class="classifier">Ostapenko &amp; Maltsev [1997] (uses dst,Pdyn,BzIMF, Kp)</span></dt><dd><p>T01QUIET: Tsyganenko [2002a,b] (uses -50.&lt;Dst (nT)&lt;20., 0.5&lt;Pdyn (nPa)&lt;=5.,
+<dt>OSTA: Ostapenko &amp; Maltsev [1997] (uses dst,Pdyn,BzIMF, Kp)</dt><dd><p>T01QUIET: Tsyganenko [2002a,b] (uses -50.&lt;Dst (nT)&lt;20., 0.5&lt;Pdyn (nPa)&lt;=5.,
 |ByIMF| (nT)&lt;=5., |BzIMF| (nT)&lt;=5., 0.&lt;=G1&lt;=10., 0.&lt;=G2&lt;=10. - Valid for xGSM&gt;=-15. Re)</p>
 </dd>
 </dl>
@@ -166,19 +170,19 @@ and outside these limits invalid (NaN) values will be returned.</p>
 </dl>
 </li>
 <li><dl class="simple">
-<dt>T05<span class="classifier">Tsyganenko &amp; Sitnov [2005] storm  (uses Dst, Pdyn, ByIMF, BzIMF,</span></dt><dd><p>W1, W2, W3, W4, W5, W6 - no upper or lower limit for inputs - Valid for xGSM&gt;=-15. Re)</p>
+<dt>T05: Tsyganenko &amp; Sitnov [2005] storm  (uses Dst, Pdyn, ByIMF, BzIMF,</dt><dd><p>W1, W2, W3, W4, W5, W6 - no upper or lower limit for inputs - Valid for xGSM&gt;=-15. Re)</p>
 </dd>
 </dl>
 </li>
-<li><p>TS07   : Tsyganenko and Sitnov [2007] model. Uses specially calculated coefficient files.</p></li>
+<li><p>TS07: Tsyganenko and Sitnov [2007] model, 2015 version. Uses specially calculated coefficient files.</p></li>
+<li><p>TS07D2017: Tsyganenko and Sitnov [2007] model, 2017 version. Uses specially calculated coefficient files.</p></li>
+<li><p>T89CBOBERG: Tsyganenko [1989], Boberg [1995] extensions (uses 0&lt;=Kp&lt;=9 and Dst)</p></li>
 </ul>
-</div></blockquote>
 </section>
 <section id="authors">
 <h2>Authors<a class="headerlink" href="#authors" title="Link to this heading">¶</a></h2>
 <p>Josef Koller, Steve Morley</p>
 <p>Copyright 2010 Los Alamos National Security, LLC.</p>
-</section>
 <p class="rubric">Functions</p>
 <table class="autosummary longtable docutils align-default">
 <tbody>
@@ -224,7 +228,10 @@ and outside these limits invalid (NaN) values will be returned.</p>
 <tr class="row-even"><td><p><a class="reference internal" href="#spacepy.irbempy.prep_irbem" title="spacepy.irbempy.prep_irbem"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prep_irbem</span></code></a>([ticks, loci, alpha, extMag, ...])</p></td>
 <td><p>Prepare inputs for direct IRBEM-LIB calls.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#spacepy.irbempy.updateTS07Coeffs" title="spacepy.irbempy.updateTS07Coeffs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">updateTS07Coeffs</span></code></a>([path, force, verbose])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#spacepy.irbempy.trace_fieldline" title="spacepy.irbempy.trace_fieldline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">trace_fieldline</span></code></a>(ticks, loci[, rad, extMag, ...])</p></td>
+<td><p>Trace field lines; return field line properties and coordinates of trace</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#spacepy.irbempy.updateTS07Coeffs" title="spacepy.irbempy.updateTS07Coeffs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">updateTS07Coeffs</span></code></a>([path, force, verbose])</p></td>
 <td><p>Update coefficients for TS07 magnetic field model</p></td>
 </tr>
 </tbody>
@@ -250,7 +257,7 @@ and outside these limits invalid (NaN) values will be returned.</p>
 <dt><strong>- K (numeric)</strong><span class="classifier">value of second invariant (K) for search</span></dt><dd></dd>
 <dt><strong>- extMag (string)</strong><span class="classifier">optional; will choose the external magnetic field model</span></dt><dd><p>possible values [‘0’, ‘MEAD’, ‘T87SHORT’, ‘T87LONG’, ‘T89’,
 ‘OPQUIET’, ‘OPDYN’, ‘T96’, ‘OSTA’, ‘T01QUIET’, ‘T01STORM’,
-‘T05’, ‘ALEX’, ‘TS07’]</p>
+‘T05’, ‘ALEX’, ‘TS07’, ‘TS07D2017’, ‘T89CBOBERG’]</p>
 </dd>
 <dt><strong>- options (optional list or array of integers length=5)</strong><span class="classifier">explained in Lstar</span></dt><dd></dd>
 <dt><strong>- omni values as dictionary (optional)</strong><span class="classifier">if not provided, will use lookup table</span></dt><dd></dd>
@@ -272,9 +279,9 @@ and outside these limits invalid (NaN) values will be returned.</p>
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">spacepy</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">Ticktock</span><span class="p">([</span><span class="s1">&#39;2002-09-01T04:00:00&#39;</span><span class="p">],</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">loci</span> <span class="o">=</span> <span class="n">spacepy</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">Coords</span><span class="p">([</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="s1">&#39;GSM&#39;</span><span class="p">,</span> <span class="s1">&#39;car&#39;</span><span class="p">,</span> <span class="n">use_irbem</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">spacepy</span><span class="o">.</span><span class="n">irbempy</span><span class="o">.</span><span class="n">AlphaOfK</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">loci</span><span class="p">,</span> <span class="mf">0.11</span><span class="p">,</span> <span class="n">extMag</span><span class="o">=</span><span class="s1">&#39;T89&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">spacepy</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">Ticktock</span><span class="p">([</span><span class="s1">'2002-09-01T04:00:00'</span><span class="p">],</span> <span class="s1">'ISO'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">loci</span> <span class="o">=</span> <span class="n">spacepy</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">Coords</span><span class="p">([</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="s1">'GSM'</span><span class="p">,</span> <span class="s1">'car'</span><span class="p">,</span> <span class="n">use_irbem</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spacepy</span><span class="o">.</span><span class="n">irbempy</span><span class="o">.</span><span class="n">AlphaOfK</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">loci</span><span class="p">,</span> <span class="mf">0.11</span><span class="p">,</span> <span class="n">extMag</span><span class="o">=</span><span class="s1">'T89'</span><span class="p">)</span>
 <span class="go">48.984375</span>
 </pre></div>
 </div>
@@ -300,9 +307,9 @@ this will convert between systems GDZ, GEO, GSM, GSE, SM, GEI, MAG, SPH, RLL</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">c</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]],</span> <span class="s1">&#39;GEO&#39;</span><span class="p">,</span> <span class="s1">&#39;car&#39;</span><span class="p">,</span> <span class="n">use_irbem</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">c</span><span class="o">.</span><span class="n">ticks</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">([</span><span class="s1">&#39;2002-02-02T12:00:00&#39;</span><span class="p">,</span> <span class="s1">&#39;2002-02-02T12:10:00&#39;</span><span class="p">],</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">coord_trans</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="s1">&#39;GSM&#39;</span><span class="p">,</span> <span class="s1">&#39;car&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">c</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]],</span> <span class="s1">'GEO'</span><span class="p">,</span> <span class="s1">'car'</span><span class="p">,</span> <span class="n">use_irbem</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">c</span><span class="o">.</span><span class="n">ticks</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">([</span><span class="s1">'2002-02-02T12:00:00'</span><span class="p">,</span> <span class="s1">'2002-02-02T12:10:00'</span><span class="p">],</span> <span class="s1">'ISO'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">coord_trans</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="s1">'GSM'</span><span class="p">,</span> <span class="s1">'car'</span><span class="p">)</span>
 <span class="go">array([[ 2.8639301 , -0.01848784,  0.89306361],</span>
 <span class="go">[ 1.9124434 ,  0.07209424,  0.58082929]])</span>
 </pre></div>
@@ -326,7 +333,7 @@ Blocal, Bmirr and the GEO (cartesian) coordinates of the mirror point</p>
 <dt><strong>extMag</strong><span class="classifier">str</span></dt><dd><p>optional; will choose the external magnetic field model
 possible values [‘0’, ‘MEAD’, ‘T87SHORT’, ‘T87LONG’, ‘T89’,
 OPQUIET’, ‘OPDYN’, ‘T96’, ‘OSTA’, ‘T01QUIET’, ‘T01STORM’,
-‘T05’, ‘ALEX’, ‘TS07’]</p>
+‘T05’, ‘ALEX’, ‘TS07’, ‘TS07D2017’, ‘T89CBOBERG’]</p>
 </dd>
 <dt><strong>options</strong><span class="classifier">array-like (optional)</span></dt><dd><p>length=5 : explained in Lstar</p>
 </dd>
@@ -352,14 +359,14 @@ OPQUIET’, ‘OPDYN’, ‘T96’, ‘OSTA’, ‘T01QUIET’, ‘T01STORM’,
 <p>The resulting Bmirr is a one-dimensional array in time if alpha is a singleton, otherwise
 it is two-dimensional</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">([</span><span class="s1">&#39;2002-02-02T12:00:00&#39;</span><span class="p">,</span> <span class="s1">&#39;2002-02-02T12:10:00&#39;</span><span class="p">],</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]],</span> <span class="s1">&#39;GEO&#39;</span><span class="p">,</span> <span class="s1">&#39;car&#39;</span><span class="p">,</span> <span class="n">use_irbem</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">([</span><span class="s1">'2002-02-02T12:00:00'</span><span class="p">,</span> <span class="s1">'2002-02-02T12:10:00'</span><span class="p">],</span> <span class="s1">'ISO'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]],</span> <span class="s1">'GEO'</span><span class="p">,</span> <span class="s1">'car'</span><span class="p">,</span> <span class="n">use_irbem</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">ib</span><span class="o">.</span><span class="n">find_Bmirror</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="n">y</span><span class="p">,[</span><span class="mi">90</span><span class="p">,</span><span class="mi">80</span><span class="p">,</span><span class="mi">60</span><span class="p">,</span><span class="mi">10</span><span class="p">])</span>
-<span class="go">{&#39;Blocal&#39;: array([978.62167212, 3399.44983792]),</span>
-<span class="go"> &#39;Bmirr&#39;: array([[978.62167212, 1009.04166504, 1304.81635975, 32451.54718886],</span>
+<span class="go">{'Blocal': array([978.62167212, 3399.44983792]),</span>
+<span class="go"> 'Bmirr': array([[978.62167212, 1009.04166504, 1304.81635975, 32451.54718886],</span>
 <span class="go">                 [3399.44983792, 3505.1329238, 4532.49001884, nan]]),</span>
-<span class="go"> &#39;loci&#39;: Coords([[0.6877979690266218, -0.11552153465118173, 0.9162488420030738],</span>
-<span class="go">                [nan, nan, nan]], &#39;GEO&#39;, &#39;car&#39;)}</span>
+<span class="go"> 'loci': Coords([[0.6877979690266218, -0.11552153465118173, 0.9162488420030738],</span>
+<span class="go">                [nan, nan, nan]], 'GEO', 'car')}</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -380,7 +387,7 @@ equatorial pitch angle. Therefore find_LCDS_K should be used for obtaining the L
 <dt><strong>- alpha (numeric)</strong><span class="classifier">equatorial pitch angle for search</span></dt><dd></dd>
 <dt><strong>- extMag (string)</strong><span class="classifier">optional; will choose the external magnetic field model</span></dt><dd><p>possible values [‘0’, ‘MEAD’, ‘T87SHORT’, ‘T87LONG’, ‘T89’,
 ‘OPQUIET’, ‘OPDYN’, ‘T96’, ‘OSTA’, ‘T01QUIET’, ‘T01STORM’,
-‘T05’, ‘ALEX’, ‘TS07’]</p>
+‘T05’, ‘ALEX’, ‘TS07’, ‘TS07D2017’, ‘T89CBOBERG’]</p>
 </dd>
 <dt><strong>- options (optional list or array of integers length=5)</strong><span class="classifier">explained in Lstar</span></dt><dd></dd>
 <dt><strong>- omni values as dictionary (optional)</strong><span class="classifier">if not provided, will use lookup table</span></dt><dd></dd>
@@ -402,8 +409,8 @@ equatorial pitch angle. Therefore find_LCDS_K should be used for obtaining the L
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">spacepy</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">Ticktock</span><span class="p">([</span><span class="s1">&#39;2002-02-02T12:00:00&#39;</span><span class="p">],</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">spacepy</span><span class="o">.</span><span class="n">irbempy</span><span class="o">.</span><span class="n">find_LCDS</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="n">extMag</span><span class="o">=</span><span class="s1">&#39;T89&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">spacepy</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">Ticktock</span><span class="p">([</span><span class="s1">'2002-02-02T12:00:00'</span><span class="p">],</span> <span class="s1">'ISO'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spacepy</span><span class="o">.</span><span class="n">irbempy</span><span class="o">.</span><span class="n">find_LCDS</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="n">extMag</span><span class="o">=</span><span class="s1">'T89'</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -421,7 +428,7 @@ to a given tolerance in R (radial distance along GSM equator at local midnight).
 <dt><strong>- K (numeric)</strong><span class="classifier">K (modified 2nd adiabatic invariant) for search</span></dt><dd></dd>
 <dt><strong>- extMag (string)</strong><span class="classifier">optional; will choose the external magnetic field model</span></dt><dd><p>possible values [‘0’, ‘MEAD’, ‘T87SHORT’, ‘T87LONG’, ‘T89’,
 ‘OPQUIET’, ‘OPDYN’, ‘T96’, ‘OSTA’, ‘T01QUIET’, ‘T01STORM’,
-‘T05’, ‘ALEX’, ‘TS07’]</p>
+‘T05’, ‘ALEX’, ‘TS07’, ‘TS07D2017’, ‘T89CBOBERG’]</p>
 </dd>
 <dt><strong>- options (optional list or array of integers length=5)</strong><span class="classifier">explained in Lstar</span></dt><dd></dd>
 <dt><strong>- omni values as dictionary (optional)</strong><span class="classifier">if not provided, will use lookup table</span></dt><dd></dd>
@@ -443,8 +450,8 @@ to a given tolerance in R (radial distance along GSM equator at local midnight).
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">spacepy</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">Ticktock</span><span class="p">([</span><span class="s1">&#39;2002-02-02T12:00:00&#39;</span><span class="p">],</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">spacepy</span><span class="o">.</span><span class="n">irbempy</span><span class="o">.</span><span class="n">find_LCDS_K</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="n">extMag</span><span class="o">=</span><span class="s1">&#39;T89&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">spacepy</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">Ticktock</span><span class="p">([</span><span class="s1">'2002-02-02T12:00:00'</span><span class="p">],</span> <span class="s1">'ISO'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spacepy</span><span class="o">.</span><span class="n">irbempy</span><span class="o">.</span><span class="n">find_LCDS_K</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="n">extMag</span><span class="o">=</span><span class="s1">'T89'</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -461,7 +468,7 @@ Bmin and the GEO (cartesian) coordinates of the magnetic equator</p>
 <dt><strong>- loci (Coords class)</strong><span class="classifier">containing spatial information</span></dt><dd></dd>
 <dt><strong>- extMag (string)</strong><span class="classifier">optional; will choose the external magnetic field model</span></dt><dd><p>possible values [‘0’, ‘MEAD’, ‘T87SHORT’, ‘T87LONG’, ‘T89’,
 ‘OPQUIET’, ‘OPDYN’, ‘T96’, ‘OSTA’, ‘T01QUIET’, ‘T01STORM’,
-‘T05’, ‘ALEX’, ‘TS07’]</p>
+‘T05’, ‘ALEX’, ‘TS07’, ‘TS07D2017’, ‘T89CBOBERG’]</p>
 </dd>
 <dt><strong>- options (optional list or array of integers length=5)</strong><span class="classifier">explained in Lstar</span></dt><dd></dd>
 <dt><strong>- omni values as dictionary (optional)</strong><span class="classifier">if not provided, will use lookup table</span></dt><dd></dd>
@@ -487,14 +494,14 @@ Bfootvec - Components of B-field at footpoint in cartesian GEO coordinates [nT]<
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">([</span><span class="s1">&#39;2002-02-02T12:00:00&#39;</span><span class="p">,</span> <span class="s1">&#39;2002-02-02T12:10:00&#39;</span><span class="p">],</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]],</span> <span class="s1">&#39;GEO&#39;</span><span class="p">,</span> <span class="s1">&#39;car&#39;</span><span class="p">,</span> <span class="n">use_irbem</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">([</span><span class="s1">'2002-02-02T12:00:00'</span><span class="p">,</span> <span class="s1">'2002-02-02T12:10:00'</span><span class="p">],</span> <span class="s1">'ISO'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]],</span> <span class="s1">'GEO'</span><span class="p">,</span> <span class="s1">'car'</span><span class="p">,</span> <span class="n">use_irbem</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">spacepy</span><span class="o">.</span><span class="n">irbempy</span><span class="o">.</span><span class="n">find_footpoint</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
-<span class="go">{&#39;Bfoot&#39;: array([ 47559.04643444,  47542.84688657]),</span>
-<span class="go"> &#39;Bfootvec&#39;: array([[-38428.07217246,   4497.31549786, -27657.19291928],</span>
+<span class="go">{'Bfoot': array([ 47559.04643444,  47542.84688657]),</span>
+<span class="go"> 'Bfootvec': array([[-38428.07217246,   4497.31549786, -27657.19291928],</span>
 <span class="go">       [-38419.08514332,   4501.45390964, -27641.14866517]]),</span>
-<span class="go"> &#39;loci&#39;: Coords( [[ 99.31443778  55.71415787 -10.21888955]</span>
-<span class="go"> [ 99.99397026  55.70716296 -10.22797462]] ), dtype=GDZ,sph, units=[&#39;km&#39;, &#39;deg&#39;, &#39;deg&#39;]}</span>
+<span class="go"> 'loci': Coords( [[ 99.31443778  55.71415787 -10.21888955]</span>
+<span class="go"> [ 99.99397026  55.70716296 -10.22797462]] ), dtype=GDZ,sph, units=['km', 'deg', 'deg']}</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -511,7 +518,7 @@ Bmin and the GEO (cartesian) coordinates of the magnetic equator</p>
 <dt><strong>- loci (Coords class)</strong><span class="classifier">containing spatial information</span></dt><dd></dd>
 <dt><strong>- extMag (string)</strong><span class="classifier">optional; will choose the external magnetic field model</span></dt><dd><p>possible values [‘0’, ‘MEAD’, ‘T87SHORT’, ‘T87LONG’, ‘T89’,
 ‘OPQUIET’, ‘OPDYN’, ‘T96’, ‘OSTA’, ‘T01QUIET’, ‘T01STORM’,
-‘T05’, ‘ALEX’, ‘TS07’]</p>
+‘T05’, ‘ALEX’, ‘TS07’, ‘TS07D2017’, ‘T89CBOBERG’]</p>
 </dd>
 <dt><strong>- options (optional list or array of integers length=5)</strong><span class="classifier">explained in Lstar</span></dt><dd></dd>
 <dt><strong>- omni values as dictionary (optional)</strong><span class="classifier">if not provided, will use lookup table</span></dt><dd></dd>
@@ -532,12 +539,12 @@ Bmin and the GEO (cartesian) coordinates of the magnetic equator</p>
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">([</span><span class="s1">&#39;2002-02-02T12:00:00&#39;</span><span class="p">,</span> <span class="s1">&#39;2002-02-02T12:10:00&#39;</span><span class="p">],</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]],</span> <span class="s1">&#39;GEO&#39;</span><span class="p">,</span> <span class="s1">&#39;car&#39;</span><span class="p">,</span> <span class="n">use_irbem</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">([</span><span class="s1">'2002-02-02T12:00:00'</span><span class="p">,</span> <span class="s1">'2002-02-02T12:10:00'</span><span class="p">],</span> <span class="s1">'ISO'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]],</span> <span class="s1">'GEO'</span><span class="p">,</span> <span class="s1">'car'</span><span class="p">,</span> <span class="n">use_irbem</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">op</span><span class="o">.</span><span class="n">find_magequator</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="n">y</span><span class="p">)</span>
-<span class="go">{&#39;Bmin&#39;: array([  945.63652413,  3373.64496167]),</span>
-<span class="go">    &#39;loci&#39;: Coords( [[ 2.99938371  0.00534151 -0.03213603]</span>
-<span class="go">    [ 2.00298822 -0.0073077   0.04584859]] ), dtype=GEO,car, units=[&#39;Re&#39;, &#39;Re&#39;, &#39;Re&#39;]}</span>
+<span class="go">{'Bmin': array([  945.63652413,  3373.64496167]),</span>
+<span class="go">    'loci': Coords( [[ 2.99938371  0.00534151 -0.03213603]</span>
+<span class="go">    [ 2.00298822 -0.0073077   0.04584859]] ), dtype=GEO,car, units=['Re', 'Re', 'Re']}</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -567,14 +574,14 @@ Bmin and the GEO (cartesian) coordinates of the magnetic equator</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">spacepy</span><span class="o">.</span><span class="n">irbempy</span><span class="o">.</span><span class="n">get_aep8</span><span class="p">()</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">spacepy.time</span> <span class="k">as</span> <span class="nn">spt</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">spacepy.coordinates</span> <span class="k">as</span> <span class="nn">spc</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">spacepy.irbempy</span> <span class="k">as</span> <span class="nn">ib</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">spt</span><span class="o">.</span><span class="n">Ticktock</span><span class="p">([</span><span class="s1">&#39;2017-02-02T12:00:00&#39;</span><span class="p">],</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">spc</span><span class="o">.</span><span class="n">Coords</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="s1">&#39;GEO&#39;</span><span class="p">,</span> <span class="s1">&#39;car&#39;</span><span class="p">,</span> <span class="n">use_irbem</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.time</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">spt</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.coordinates</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">spc</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.irbempy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ib</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">spt</span><span class="o">.</span><span class="n">Ticktock</span><span class="p">([</span><span class="s1">'2017-02-02T12:00:00'</span><span class="p">],</span> <span class="s1">'ISO'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">spc</span><span class="o">.</span><span class="n">Coords</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="s1">'GEO'</span><span class="p">,</span> <span class="s1">'car'</span><span class="p">,</span> <span class="n">use_irbem</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">y</span><span class="o">.</span><span class="n">ticks</span> <span class="o">=</span> <span class="n">t</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">energy</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="c1">#MeV</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">ib</span><span class="o">.</span><span class="n">get_AEP8</span><span class="p">(</span><span class="n">energy</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s1">&#39;max&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ib</span><span class="o">.</span><span class="n">get_AEP8</span><span class="p">(</span><span class="n">energy</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s1">'max'</span><span class="p">)</span>
 <span class="go">1932209.4427359989</span>
 </pre></div>
 </div>
@@ -595,7 +602,8 @@ result.</p>
 <dt><strong>- extMag (string)</strong><span class="classifier">optional; will choose the external magnetic</span></dt><dd><p>field model possible values [‘0’, ‘MEAD’,
 ‘T87SHORT’, ‘T87LONG’, ‘T89’, ‘OPQUIET’,
 ‘OPDYN’, ‘T96’, ‘OSTA’, ‘T01QUIET’,
-‘T01STORM’, ‘T05’, ‘ALEX’, ‘TS07’]</p>
+‘T01STORM’, ‘T05’, ‘ALEX’, ‘TS07’, ‘TS07D2017’,
+‘T89CBOBERG’]</p>
 </dd>
 <dt><strong>- options (optional list or array of integers length=5)</strong><span class="classifier">explained in Lstar</span></dt><dd></dd>
 <dt><strong>- omni values as dictionary (optional)</strong><span class="classifier">if not provided, will</span></dt><dd><p>use OMNI module to
@@ -621,14 +629,14 @@ look up</p>
 <p>Most parameterized external field models are subject to limits on the valid
 range of input parameters and will return NaN if evaluated outside the bounds.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">spacepy.time</span> <span class="k">as</span> <span class="nn">spt</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">spacepy.coordinates</span> <span class="k">as</span> <span class="nn">spc</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">spacepy.irbempy</span> <span class="k">as</span> <span class="nn">ib</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">spt</span><span class="o">.</span><span class="n">Ticktock</span><span class="p">([</span><span class="s1">&#39;2002-02-02T12:00:00&#39;</span><span class="p">,</span> <span class="s1">&#39;2002-02-02T12:10:00&#39;</span><span class="p">],</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">spc</span><span class="o">.</span><span class="n">Coords</span><span class="p">([[</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]],</span> <span class="s1">&#39;GEO&#39;</span><span class="p">,</span> <span class="s1">&#39;car&#39;</span><span class="p">,</span> <span class="n">use_irbem</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.time</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">spt</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.coordinates</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">spc</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">spacepy.irbempy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ib</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">spt</span><span class="o">.</span><span class="n">Ticktock</span><span class="p">([</span><span class="s1">'2002-02-02T12:00:00'</span><span class="p">,</span> <span class="s1">'2002-02-02T12:10:00'</span><span class="p">],</span> <span class="s1">'ISO'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">spc</span><span class="o">.</span><span class="n">Coords</span><span class="p">([[</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]],</span> <span class="s1">'GEO'</span><span class="p">,</span> <span class="s1">'car'</span><span class="p">,</span> <span class="n">use_irbem</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">ib</span><span class="o">.</span><span class="n">get_Bfield</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="n">y</span><span class="p">)</span>
-<span class="go">{&#39;Blocal&#39;: array([  976.42565251,  3396.25991675]),</span>
-<span class="go">   &#39;Bvec&#39;: array([[ -5.01738885e-01,  -1.65104338e+02,   9.62365503e+02],</span>
+<span class="go">{'Blocal': array([  976.42565251,  3396.25991675]),</span>
+<span class="go">   'Bvec': array([[ -5.01738885e-01,  -1.65104338e+02,   9.62365503e+02],</span>
 <span class="go">   [  3.33497974e+02,  -5.42111173e+02,   3.33608693e+03]])}</span>
 </pre></div>
 </div>
@@ -646,7 +654,7 @@ range of input parameters and will return NaN if evaluated outside the bounds.</
 <dt><strong>- alpha (list or ndarray)</strong><span class="classifier">pitch angles in degrees</span></dt><dd></dd>
 <dt><strong>- extMag (string)</strong><span class="classifier">optional; will choose the external magnetic field model</span></dt><dd><p>possible values [‘0’, ‘MEAD’, ‘T87SHORT’, ‘T87LONG’, ‘T89’,
 ‘OPQUIET’, ‘OPDYN’, ‘T96’, ‘OSTA’, ‘T01QUIET’, ‘T01STORM’,
-‘T05’, ‘ALEX’, ‘TS07’]</p>
+‘T05’, ‘ALEX’, ‘TS07’, ‘TS07D2017’, ‘T89CBOBERG’]</p>
 </dd>
 <dt><strong>- intMag (string)</strong><span class="classifier">optional: select the internal field model</span></dt><dd><p>possible values [‘IGRF’,’EDIP’,’JC’,’GSFC’,’DUN’,’CDIP’]
 For full details see get_Lstar</p>
@@ -682,7 +690,7 @@ are not provided, then no drift shell splitting is calculated and “Blocal” i
 </dd>
 <dt><strong>- extMag (string)</strong><span class="classifier">optional; will choose the external magnetic field model</span></dt><dd><p>possible values [‘0’, ‘MEAD’, ‘T87SHORT’, ‘T87LONG’, ‘T89’,
 ‘OPQUIET’, ‘OPDYN’, ‘T96’, ‘OSTA’, ‘T01QUIET’, ‘T01STORM’,
-‘T05’, ‘ALEX’, ‘TS07’]</p>
+‘T05’, ‘ALEX’, ‘TS07’, ‘TS07D2017’, ‘T89CBOBERG’]</p>
 </dd>
 <dt><strong>- options (optional list or array of integers length=5)</strong><span class="classifier">explained below</span></dt><dd></dd>
 <dt><strong>- omni values as dictionary (optional)</strong><span class="classifier">if not provided, will use lookup table</span></dt><dd></dd>
@@ -811,15 +819,15 @@ dphi=(2pi)/(25*[options(4th element)+1])</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">([</span><span class="s1">&#39;2002-02-02T12:00:00&#39;</span><span class="p">,</span> <span class="s1">&#39;2002-02-02T12:10:00&#39;</span><span class="p">],</span> <span class="s1">&#39;ISO&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]],</span> <span class="s1">&#39;GEO&#39;</span><span class="p">,</span> <span class="s1">&#39;car&#39;</span><span class="p">,</span> <span class="n">use_irbem</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">Ticktock</span><span class="p">([</span><span class="s1">'2002-02-02T12:00:00'</span><span class="p">,</span> <span class="s1">'2002-02-02T12:10:00'</span><span class="p">],</span> <span class="s1">'ISO'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]],</span> <span class="s1">'GEO'</span><span class="p">,</span> <span class="s1">'car'</span><span class="p">,</span> <span class="n">use_irbem</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">spacepy</span><span class="o">.</span><span class="n">irbempy</span><span class="o">.</span><span class="n">Lstar</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="n">y</span><span class="p">)</span>
-<span class="go">{&#39;Blocal&#39;: array([ 1020.40493286,  3446.08845227]),</span>
-<span class="go">    &#39;Bmin&#39;: array([ 1019.98404311,  3437.63865243]),</span>
-<span class="go">    &#39;Lm&#39;: array([ 3.08948304,  2.06022102]),</span>
-<span class="go">    &#39;Lstar&#39;: array([ 2.97684043,  1.97868577]),</span>
-<span class="go">    &#39;MLT&#39;: array([ 23.5728333 ,  23.57287944]),</span>
-<span class="go">    &#39;Xj&#39;: array([ 0.00112884,  0.00286955])}</span>
+<span class="go">{'Blocal': array([ 1020.40493286,  3446.08845227]),</span>
+<span class="go">    'Bmin': array([ 1019.98404311,  3437.63865243]),</span>
+<span class="go">    'Lm': array([ 3.08948304,  2.06022102]),</span>
+<span class="go">    'Lstar': array([ 2.97684043,  1.97868577]),</span>
+<span class="go">    'MLT': array([ 23.5728333 ,  23.57287944]),</span>
+<span class="go">    'Xj': array([ 0.00112884,  0.00286955])}</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -843,7 +851,7 @@ dphi=(2pi)/(25*[options(4th element)+1])</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">get_dtype</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
-<span class="go">(&#39;GSE&#39;, &#39;car&#39;)</span>
+<span class="go">('GSE', 'car')</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -876,6 +884,51 @@ dphi=(2pi)/(25*[options(4th element)+1])</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="spacepy.irbempy.trace_fieldline">
+<span class="sig-prename descclassname"><span class="pre">spacepy.irbempy.</span></span><span class="sig-name descname"><span class="pre">trace_fieldline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ticks</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loci</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rad</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extMag</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'T01STORM'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[1,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">0]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omnivals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/spacepy/irbempy.html#trace_fieldline"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#spacepy.irbempy.trace_fieldline" title="Link to this definition">¶</a></dt>
+<dd><p>Trace field lines; return field line properties and coordinates of trace</p>
+<p>Calls <code class="docutils literal notranslate"><span class="pre">trace_field_line2_1</span></code> from IRBEM.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 0.8.0.</span></p>
+</div>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>ticks</strong><span class="classifier"><a class="reference internal" href="spacepy.time.Ticktock.html#spacepy.time.Ticktock" title="spacepy.time.Ticktock"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Ticktock</span></code></a></span></dt><dd><p>Times for the trace</p>
+</dd>
+<dt><strong>loci</strong><span class="classifier"><a class="reference internal" href="spacepy.coordinates.Coords.html#spacepy.coordinates.Coords" title="spacepy.coordinates.Coords"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Coords</span></code></a></span></dt><dd><p>Starting location of the trace; one for each element of <code class="docutils literal notranslate"><span class="pre">ticks</span></code></p>
+</dd>
+<dt><strong>rad</strong><span class="classifier">float</span></dt><dd><p>radius in Re to trace to</p>
+</dd>
+<dt><strong>extMag</strong><span class="classifier">str, default <code class="docutils literal notranslate"><span class="pre">'T01STORM'</span></code></span></dt><dd><p>External magnetic field model; possible values <code class="docutils literal notranslate"><span class="pre">['0',</span> <span class="pre">'MEAD',</span>
+<span class="pre">'T87SHORT',</span> <span class="pre">'T87LONG',</span> <span class="pre">'T89',</span> <span class="pre">'OPQUIET',</span> <span class="pre">'OPDYN',</span> <span class="pre">'T96',</span>
+<span class="pre">'OSTA',</span> <span class="pre">'T01QUIET',</span> <span class="pre">'T01STORM',</span> <span class="pre">'T05',</span> <span class="pre">'ALEX',</span> <span class="pre">'TS07',</span> <span class="pre">'TS07D2017',</span>
+<span class="pre">'T89CBOBERG']</span></code>.</p>
+</dd>
+<dt><strong>options</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Sequence</span></code></a>, optional</span></dt><dd><p>list or array of integers (length=5);  explained in <a class="reference internal" href="#spacepy.irbempy.get_Lstar" title="spacepy.irbempy.get_Lstar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_Lstar</span></code></a></p>
+</dd>
+<dt><strong>omnivals</strong><span class="classifier">dict, optional</span></dt><dd><p>OMNI values. If not provided, will use lookup table. See
+<a class="reference internal" href="#spacepy.irbempy.get_Lstar" title="spacepy.irbempy.get_Lstar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_Lstar</span></code></a> for further explanation.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>list of dict</dt><dd><dl class="simple">
+<dt>One element per element of <code class="docutils literal notranslate"><span class="pre">ticks</span></code>. Each result contains keys:</dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">loci</span></code>: GEO coordinates of the fieldline trace</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Blocal</span></code>: local B field for each element of <code class="docutils literal notranslate"><span class="pre">loci</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Bmin</span></code>, <code class="docutils literal notranslate"><span class="pre">Lm</span></code>, and <code class="docutils literal notranslate"><span class="pre">Xj</span></code> parameters of the field line</p></li>
+</ul>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="spacepy.irbempy.updateTS07Coeffs">
 <span class="sig-prename descclassname"><span class="pre">spacepy.irbempy.</span></span><span class="sig-name descname"><span class="pre">updateTS07Coeffs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/spacepy/irbempy.html#updateTS07Coeffs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#spacepy.irbempy.updateTS07Coeffs" title="Link to this definition">¶</a></dt>
 <dd><p>Update coefficients for TS07 magnetic field model</p>
@@ -901,16 +954,17 @@ Defaults to time of query (i.e. latest available).</p>
 </dd></dl>
 
 </section>
+</section>
 
 
             <div class="clearer"></div>
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="../index.html">
-              <img class="logo" src="../_static/logo.png" alt="Logo"/>
+              <img class="logo" src="../_static/logo.png" alt="Logo of SpacePy"/>
             </a></p>
   <div>
     <h3><a href="../index.html">Table of Contents</a></h3>
@@ -918,7 +972,7 @@ Defaults to time of query (i.e. latest available).</p>
 <li><a class="reference internal" href="#">spacepy.irbempy</a><ul>
 <li><a class="reference internal" href="#options">Options</a></li>
 <li><a class="reference internal" href="#extmag">extMag</a></li>
-<li><a class="reference internal" href="#authors">Authors</a></li>
+<li><a class="reference internal" href="#authors">Authors</a><ul>
 <li><a class="reference internal" href="#spacepy.irbempy.AlphaOfK"><code class="docutils literal notranslate"><span class="pre">AlphaOfK()</span></code></a></li>
 <li><a class="reference internal" href="#spacepy.irbempy.coord_trans"><code class="docutils literal notranslate"><span class="pre">coord_trans()</span></code></a></li>
 <li><a class="reference internal" href="#spacepy.irbempy.find_Bmirror"><code class="docutils literal notranslate"><span class="pre">find_Bmirror()</span></code></a></li>
@@ -933,7 +987,10 @@ Defaults to time of query (i.e. latest available).</p>
 <li><a class="reference internal" href="#spacepy.irbempy.get_dtype"><code class="docutils literal notranslate"><span class="pre">get_dtype()</span></code></a></li>
 <li><a class="reference internal" href="#spacepy.irbempy.prep_ctypes"><code class="docutils literal notranslate"><span class="pre">prep_ctypes()</span></code></a></li>
 <li><a class="reference internal" href="#spacepy.irbempy.prep_irbem"><code class="docutils literal notranslate"><span class="pre">prep_irbem()</span></code></a></li>
+<li><a class="reference internal" href="#spacepy.irbempy.trace_fieldline"><code class="docutils literal notranslate"><span class="pre">trace_fieldline()</span></code></a></li>
 <li><a class="reference internal" href="#spacepy.irbempy.updateTS07Coeffs"><code class="docutils literal notranslate"><span class="pre">updateTS07Coeffs()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -970,7 +1027,7 @@ Defaults to time of query (i.e. latest available).</p>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -996,7 +1053,7 @@ Defaults to time of query (i.e. latest available).</p>
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2011-2024, The SpacePy Team.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.3.7.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
   </body>
 </html>
